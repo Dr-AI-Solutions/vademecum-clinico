@@ -937,6 +937,1572 @@
       "posologia_pediatrica_texto": "No aplica en APS.",
       "observaciones": "CONTRAINDICADA si PAS < 90 mmHg, bradicardia/taquicardia extrema, sospecha de infarto de ventrículo derecho o uso reciente de sildenafil/tadalafilo (< 24-48 h).",
       "calc_pediatrica": null
+    },
+    {
+      "id": "furosemida",
+      "principio_activo": "Furosemida",
+      "generic_en": "furosemide",
+      "categoria": "Cardiovascular / Nefrología (Diurético de asa)",
+      "patologias": [
+        "Insuficiencia cardíaca aguda",
+        "Edema pulmonar agudo",
+        "Síndrome nefrótico",
+        "Ascitis",
+        "Hiperkalemia",
+        "Sobrecarga de volumen"
+      ],
+      "indicaciones": "Diurético de asa de alta eficacia para congestión pulmonar/sistémica, sobrecarga de volumen y excreción renal de potasio.",
+      "posologia_adulto": "Ambulatorio: 20-40 mg cada 12-24 h VO. ICA / EPA: 40 mg EV en bolo (o equivalente a 1-2 veces su dosis oral diaria); evaluar débito urinario a las 2 h (meta > 100-150 mL/h) y duplicar si insuficiente.",
+      "posologia_pediatrica_texto": "1 a 2 mg/kg/dosis EV o VO cada 6-12 horas (máx. 6 mg/kg/día).",
+      "observaciones": "Controlar ELP (hipokalemia, hiponatremia, alcalosis metabólica hipoclorémica) y función renal. No usar de entrada en hipercalcemia antes de rehidratar ni en AKI prerrenal por VEC bajo.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "espironolactona",
+      "principio_activo": "Espironolactona",
+      "generic_en": "spironolactone",
+      "categoria": "Cardiovascular / Hepatología (Antagonista receptor mineralocorticoide)",
+      "patologias": [
+        "Insuficiencia cardíaca con FE reducida",
+        "Ascitis",
+        "Daño hepático crónico",
+        "Hipertensión arterial resistente",
+        "Proteinuria"
+      ],
+      "indicaciones": "Diurético ahorrador de potasio con beneficio en sobrevida en IC-FEr y tratamiento de primera línea en ascitis cirrótica.",
+      "posologia_adulto": "IC-FEr / Proteinuria: 25 mg cada 24 h VO (máx. 50 mg/día). Ascitis cirrótica: iniciar 100 mg cada 24 h VO (junto a Furosemida 40 mg en relación 100:40).",
+      "posologia_pediatrica_texto": "1 a 3 mg/kg/día VO dividido cada 12-24 horas.",
+      "observaciones": "CONTRAINDICADA si VFG < 30-45 mL/min o Kalemia > 5,0 mEq/L. Vigilar hiperkalemia y ginecomastia.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "carvedilol",
+      "principio_activo": "Carvedilol",
+      "generic_en": "carvedilol",
+      "categoria": "Cardiovascular (Betabloqueador no selectivo + alfa-1)",
+      "patologias": [
+        "Insuficiencia cardíaca con FE reducida",
+        "Hipertensión portal",
+        "Profilaxis hemorragia variceal",
+        "Fibrilación auricular crónica"
+      ],
+      "indicaciones": "Betabloqueador de elección en IC-FEr y profilaxis primaria/secundaria de hemorragia variceal en cirrosis.",
+      "posologia_adulto": "IC-FEr: iniciar 3,125 mg cada 12 h VO y titular cada 2 semanas hasta 25 mg cada 12 h. Hipertensión portal: 6,25 mg cada 12 h VO.",
+      "posologia_pediatrica_texto": "Uso por cardiología infantil.",
+      "observaciones": "Evitar en EPOC severo o asma (preferir Bisoprolol). No iniciar durante descompensación aguda/shock; en HDA variceal iniciar recién al día 5-6 tras suspender terlipresina.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "bisoprolol",
+      "principio_activo": "Bisoprolol",
+      "generic_en": "bisoprolol",
+      "categoria": "Cardiovascular (Betabloqueador cardioselectivo beta-1)",
+      "patologias": [
+        "Insuficiencia cardíaca con FE reducida",
+        "Fibrilación auricular crónica",
+        "Cardiopatía coronaria"
+      ],
+      "indicaciones": "Betabloqueador beta-1 selectivo para IC-FEr y control de frecuencia cardíaca crónica.",
+      "posologia_adulto": "Iniciar 1,25 mg cada 24 h VO; titular progresivamente según FC (meta 60-70 lpm) y PA hasta 10 mg/día.",
+      "posologia_pediatrica_texto": "No recomendado de rutina en pediatría.",
+      "observaciones": "Preferido sobre carvedilol en pacientes con EPOC o asma por su selectividad beta-1. Suspender o reducir en shock cardiogénico o edema pulmonar agudo.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "empagliflozina",
+      "principio_activo": "Empagliflozina",
+      "generic_en": "empagliflozin",
+      "categoria": "Cardiovascular / Nefrología / Metabólico (iSGLT2)",
+      "patologias": [
+        "Insuficiencia cardíaca (FEr y FEp)",
+        "Enfermedad renal crónica",
+        "Diabetes mellitus tipo 2",
+        "SIADH refractario"
+      ],
+      "indicaciones": "Inhibidor SGLT2 con protección cardiorrenal demostrada en IC y ERC con o sin diabetes.",
+      "posologia_adulto": "10 mg cada 24 horas VO (en SIADH refractario en hospitalizado se ha utilizado hasta 25 mg/día).",
+      "posologia_pediatrica_texto": "≥ 10 años en DM2: 10 mg cada 24 horas VO.",
+      "observaciones": "No iniciar si VFG < 20 mL/min. SUSPENDER en hospitalizados agudos, ayuno prolongado, sepsis o cirugía por riesgo de cetoacidosis diabética euglicémica. Vigilar infecciones micóticas genitales.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "sacubitrilo-valsartan",
+      "principio_activo": "Sacubitrilo / Valsartán",
+      "generic_en": "sacubitril valsartan",
+      "categoria": "Cardiovascular (ARNI)",
+      "patologias": [
+        "Insuficiencia cardíaca con FE reducida"
+      ],
+      "indicaciones": "Inhibidor dual de neprilisina y receptor de angiotensina II de primera línea en IC-FEr (FEVI ≤ 40%).",
+      "posologia_adulto": "Iniciar 49/51 mg cada 12 horas VO (o 24/26 mg c/12 h si virgen a IECA/ARA-II o VFG baja); titular cada 2-4 semanas hasta 97/103 mg cada 12 horas.",
+      "posologia_pediatrica_texto": "Uso por cardiología infantil.",
+      "observaciones": "Exige período de lavado (washout) de 36 horas tras suspender Enalapril/IECA por riesgo de angioedema. Contraindicado si VFG < 15 mL/min, hiperkalemia o embarazo.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "amiodarona",
+      "principio_activo": "Amiodarona",
+      "generic_en": "amiodarone",
+      "categoria": "Cardiovascular (Antiarrítmico Clase III)",
+      "patologias": [
+        "Fibrilación auricular con RVR",
+        "Taquicardia ventricular",
+        "Cardioversión farmacológica",
+        "Reanimación cardiopulmonar"
+      ],
+      "indicaciones": "Antiarrítmico de elección en FA con disfunción sistólica (FEVI < 40%) o cardiopatía estructural, y en taquicardia ventricular estable.",
+      "posologia_adulto": "Agudo EV: 150 mg en 100 mL SG 5% a pasar en 15-30 min (o 300 mg carga), seguido de BIC 600-900 mg en 24 h (máx. 1500 mg/24 h). Oral mantención: 200 mg c/8-12 h por 3 semanas, luego 200 mg/día.",
+      "posologia_pediatrica_texto": "5 mg/kg EV en 20-60 min en taquiarritmias refractarias.",
+      "observaciones": "Prolonga QTc. En uso crónico monitorizar TSH/T4L y transaminasas (GOT/GPT) cada 3-6 meses, más Rx tórax/función pulmonar anual.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "lanatosido-c",
+      "principio_activo": "Lanatósido C (Cedilanid)",
+      "generic_en": "lanatoside c",
+      "categoria": "Cardiovascular (Digitálico parenteral)",
+      "patologias": [
+        "Fibrilación auricular con RVR",
+        "Flutter auricular",
+        "Insuficiencia cardíaca descompensada con FA"
+      ],
+      "indicaciones": "Control de frecuencia ventricular en FA rápida con disfunción sistólica (FEVI < 40%) o hipotensión límite donde están contraindicados BB y BCC.",
+      "posologia_adulto": "0,4 mg EV lento (en 5 minutos); reevaluar en 30 min y repetir 0,4 mg si persiste FC > 110 lpm (dosis máxima 1,2 mg/día).",
+      "posologia_pediatrica_texto": "No usado de rutina en pediatría general.",
+      "observaciones": "Inicio de acción a los 30 min. Ajustar en falla renal y vigilar hipokalemia (potencia toxicidad digitálica). Contraindicado en FA preexcitada (WPW).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "labetalol",
+      "principio_activo": "Labetalol",
+      "generic_en": "labetalol",
+      "categoria": "Cardiovascular (Betabloqueador + alfa-bloqueador EV)",
+      "patologias": [
+        "ACV isquémico (pre/post trombólisis)",
+        "ACV hemorrágico",
+        "Emergencia hipertensiva",
+        "Preeclampsia severa"
+      ],
+      "indicaciones": "Antihipertensivo parenteral titulado de elección en emergencias neurológicas (ACV) y obstétricas.",
+      "posologia_adulto": "Bolo de 10 a 20 mg EV lento a pasar en 2 minutos; repetir cada 10 min según respuesta (o BIC 2 mg/min tras bolo inicial en post-trombólisis).",
+      "posologia_pediatrica_texto": "0,2 a 1 mg/kg/dosis EV lento (máx. 20 mg/dosis).",
+      "observaciones": "Metas tensionales: ACV isquémico candidato a trombólisis ≤ 185/110 mmHg (≤ 180/105 post-trombólisis); ACV hemorrágico PAS 120-140 mmHg. Contraindicado en asma, BAV 2°-3° y bradicardia severa.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "noradrenalina",
+      "principio_activo": "Noradrenalina (Norepinefrina)",
+      "generic_en": "norepinephrine",
+      "categoria": "Urgencia / UPC (Vasopresor alfa-1 / beta-1)",
+      "patologias": [
+        "Shock séptico",
+        "Shock cardiogénico",
+        "Shock distributivo"
+      ],
+      "indicaciones": "Vasopresor de primera línea en shock séptico y shock cardiogénico con hipotensión severa.",
+      "posologia_adulto": "Preparar 8 mg (2 ampollas de 4 mg/4 mL) en 250 mL SG 5% o SF 0,9%. Iniciar BIC a 0,05 mcg/kg/min y titular cada 5 min para meta PAM 65-70 mmHg.",
+      "posologia_pediatrica_texto": "0,05 a 0,3 mcg/kg/min en infusión continua.",
+      "observaciones": "Puede iniciarse transitoriamente por vía venosa periférica proximal de buen calibre mientras se instala CVC. Corregir hipovolemia simultáneamente.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "dobutamina",
+      "principio_activo": "Dobutamina",
+      "generic_en": "dobutamine",
+      "categoria": "Urgencia / UPC (Inótropo beta-1)",
+      "patologias": [
+        "Shock cardiogénico",
+        "Insuficiencia cardíaca aguda perfil frío"
+      ],
+      "indicaciones": "Inótropo positivo para bajo gasto cardíaco e hipoperfusión en insuficiencia cardíaca aguda.",
+      "posologia_adulto": "Preparar 250 mg (1 ampolla/20 mL) en 250 mL SF 0,9% o SG 5%. Iniciar BIC a 2-2,5 mcg/kg/min y titular según perfusión/diuresis (rango 2-20 mcg/kg/min).",
+      "posologia_pediatrica_texto": "2 a 15 mcg/kg/min en infusión continua.",
+      "observaciones": "Produce vasodilatación periférica leve; si PAS < 90 mmHg o shock franco, asociar primero Noradrenalina para sostener PAM ≥ 65 mmHg.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "atropina",
+      "principio_activo": "Atropina Sulfato",
+      "generic_en": "atropine",
+      "categoria": "Urgencia / Reanimación (Anticolinérgico)",
+      "patologias": [
+        "Bradiarritmia sintomática",
+        "Bloqueo AV nodal",
+        "Intoxicación por organofosforados"
+      ],
+      "indicaciones": "Fármaco de primera línea en bradicardia sinusal o bloqueo AV suprahisiano con inestabilidad hemodinámica.",
+      "posologia_adulto": "Bradiarritmia: 0,5 a 1 mg EV en bolo rápido; repetir cada 3-5 minutos hasta máximo total de 3 mg.",
+      "posologia_pediatrica_texto": "0,02 mg/kg EV (dosis mínima 0,1 mg; máx. 0,5 mg por dosis).",
+      "observaciones": "Ineficaz en bloqueos infranodales (BAV 2° Mobitz II o BAV 3° con QRS ancho) y en corazones trasplantados; preparar marcapasos transcutáneo.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "enoxaparina",
+      "principio_activo": "Enoxaparina Sódica",
+      "generic_en": "enoxaparin",
+      "categoria": "Hematología / Cardiovascular (Heparina BPM)",
+      "patologias": [
+        "Tromboprofilaxis hospitalaria",
+        "Tromboembolismo pulmonar (TEP)",
+        "Trombosis venosa profunda (TVP)",
+        "Síndrome coronario agudo",
+        "Fibrilación auricular"
+      ],
+      "indicaciones": "Anticoagulante parenteral para prevención de enfermedad tromboembólica venosa y tratamiento de ETE/SCA.",
+      "posologia_adulto": "Profilaxis: 40 mg SC cada 24 h (si VFG < 30 mL/min: 20 mg SC/día o preferir Heparina no fraccionada). Anticoagulación plena: 1 mg/kg SC cada 12 horas.",
+      "posologia_pediatrica_texto": "Profilaxis: 0,5 mg/kg c/12 h SC | Tratamiento: 1 mg/kg c/12 h SC.",
+      "observaciones": "Evitar dosis terapéuticas si VFG < 30 mL/min (riesgo de acumulación y sangrado). Suspender ante sangrado activo o plaquetas < 50.000/mm³.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "apixaban",
+      "principio_activo": "Apixabán",
+      "generic_en": "apixaban",
+      "categoria": "Hematología / Cardiovascular (Anticoagulante directo anti-Xa)",
+      "patologias": [
+        "Fibrilación auricular no valvular",
+        "Tromboembolismo pulmonar (TEP)",
+        "Trombosis venosa profunda (TVP)"
+      ],
+      "indicaciones": "Anticoagulante oral directo (DOAC) de elección en FA no valvular y ETE por menor riesgo de sangrado digestivo e intracraneal.",
+      "posologia_adulto": "FA: 5 mg cada 12 horas VO (reducir a 2,5 mg c/12 h si cumple ≥ 2 criterios: edad ≥ 80 años, peso ≤ 60 kg o creatinina ≥ 1,5 mg/dL). TVP/TEP: 10 mg c/12 h por 7 días, luego 5 mg c/12 h.",
+      "posologia_pediatrica_texto": "No recomendado en pediatría general.",
+      "observaciones": "Contraindicado en prótesis valvular mecánica, estenosis mitral moderada-severa, embarazo/lactancia y VFG < 15 mL/min.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "rivaroxaban",
+      "principio_activo": "Rivaroxabán",
+      "generic_en": "rivaroxaban",
+      "categoria": "Hematología / Cardiovascular (Anticoagulante directo anti-Xa)",
+      "patologias": [
+        "Fibrilación auricular no valvular",
+        "Tromboembolismo pulmonar (TEP)",
+        "Trombosis venosa profunda (TVP)"
+      ],
+      "indicaciones": "Anticoagulante oral directo de toma única diaria en FA no valvular y ETE.",
+      "posologia_adulto": "FA: 20 mg cada 24 horas VO con la cena (15 mg/día si VFG 15-49 mL/min). TVP/TEP: 15 mg c/12 h por 21 días, luego 20 mg/día.",
+      "posologia_pediatrica_texto": "No recomendado en pediatría general.",
+      "observaciones": "Administrar siempre con comidas para asegurar biodisponibilidad. Evitar en pacientes con antecedente de hemorragia digestiva alta/baja (preferir Apixabán).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "dabigatran",
+      "principio_activo": "Dabigatrán",
+      "generic_en": "dabigatran",
+      "categoria": "Hematología / Cardiovascular (Inhibidor directo trombina)",
+      "patologias": [
+        "Fibrilación auricular no valvular",
+        "Tromboembolismo pulmonar (TEP)",
+        "Trombosis venosa profunda (TVP)"
+      ],
+      "indicaciones": "Anticoagulante oral directo con antídoto específico disponible en Chile (Idarucizumab).",
+      "posologia_adulto": "150 mg cada 12 horas VO (110 mg c/12 h en ≥ 80 años, uso concomitante de verapamilo o alto riesgo hemorrágico).",
+      "posologia_pediatrica_texto": "No recomendado en pediatría general.",
+      "observaciones": "Contraindicado si VFG < 30 mL/min (80% eliminación renal). No abrir ni masticar las cápsulas. Reversión urgente con Idarucizumab 5 g EV.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "warfarina",
+      "principio_activo": "Warfarina / Acenocumarol (AVK)",
+      "generic_en": "warfarin",
+      "categoria": "Hematología / Cardiovascular (Antagonista Vitamina K)",
+      "patologias": [
+        "FA valvular / Prótesis mecánica",
+        "Síndrome antifosfolípido",
+        "Fibrilación auricular",
+        "Tromboembolismo venoso"
+      ],
+      "indicaciones": "Anticoagulante oral de elección en válvula mecánica, estenosis mitral moderada-severa, síndrome antifosfolípido triple positivo o VFG < 15 mL/min.",
+      "posologia_adulto": "Warfarina: iniciar 5 mg/día VO (Acenocumarol: 2-4 mg/día) y titular según INR (meta habitual INR 2,0-3,0; prótesis mecánica 2,5-3,5).",
+      "posologia_pediatrica_texto": "0,1 a 0,2 mg/kg/día VO titulado según INR.",
+      "observaciones": "Múltiples interacciones farmacológicas y con dieta (vitamina K). Solapar con heparina los primeros 5 días hasta INR en rango por 24 h. Revertir con Vitamina K 10 mg EV + Octaplex/PFC.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "clopidogrel",
+      "principio_activo": "Clopidogrel",
+      "generic_en": "clopidogrel",
+      "categoria": "Cardiovascular / Neurología (Antiagregante P2Y12)",
+      "patologias": [
+        "Síndrome coronario agudo",
+        "ACV isquémico menor (Minor stroke)",
+        "Ateromatosis intracraneana",
+        "Enfermedad arterial periférica"
+      ],
+      "indicaciones": "Antiagregante plaquetario para doble antiagregación (DAPT) junto a Aspirina o monoterapia en prevención secundaria.",
+      "posologia_adulto": "Mantención: 75 mg cada 24 horas VO. Carga en SCA / Minor stroke (NIHSS ≤ 3): 300 a 600 mg VO dosis única, luego 75 mg/día (por 21 días en minor stroke junto a AAS 100 mg).",
+      "posologia_pediatrica_texto": "No aplica en APS.",
+      "observaciones": "Profármaco activado por CYP2C19; evitar omeprazol/esomeprazol concomitante (preferir pantoprazol si requiere gastroprotección).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "aspirina",
+      "principio_activo": "Ácido Acetilsalicílico (Aspirina)",
+      "generic_en": "aspirin",
+      "categoria": "Cardiovascular / Neurología (Antiagregante plaquetario)",
+      "patologias": [
+        "Síndrome coronario agudo",
+        "ACV isquémico",
+        "Prevención cardiovascular secundaria"
+      ],
+      "indicaciones": "Antiagregante plaquetario de base en enfermedad cardiovascular aterosclerótica establecida e isquemia aguda.",
+      "posologia_adulto": "Prevención secundaria: 100 mg cada 24 horas VO. Carga en SCA o ACV isquémico (24 h post-trombólisis): 250-300 mg VO dosis única masticada/tragada, luego 100 mg/día.",
+      "posologia_pediatrica_texto": "Enfermedad de Kawasaki: 30-50 mg/kg/día fase aguda, luego 3-5 mg/kg/día.",
+      "observaciones": "No usar en prevención primaria de rutina. En hemorragia digestiva alta suspender si es prevención primaria; en prevención secundaria reiniciar a los 3-5 días de controlada la hemostasia.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "acido-tranexamico",
+      "principio_activo": "Ácido Tranexámico",
+      "generic_en": "tranexamic acid",
+      "categoria": "Urgencia / Hematología (Antifibrinolítico)",
+      "patologias": [
+        "Transformación hemorrágica post-trombólisis",
+        "Hemorragia traumática severa",
+        "Metrorragia severa",
+        "Epistaxis refractaria"
+      ],
+      "indicaciones": "Antifibrinolítico para hemorragias graves y reversión de fibrinólisis por Alteplase.",
+      "posologia_adulto": "1 g EV a pasar en 10 minutos (seguido de 1 g en 8 horas en trauma grave).",
+      "posologia_pediatrica_texto": "15 mg/kg EV en 10 min (máx. 1 g).",
+      "observaciones": "Administrar dentro de las primeras 3 horas del trauma para beneficio en sobrevida. Contraindicado en hematuria macroscópica alta (riesgo de obstrucción ureteral por coágulos).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "fitomenadiona-vitk",
+      "principio_activo": "Fitomenadiona (Vitamina K1)",
+      "generic_en": "phytonadione",
+      "categoria": "Urgencia / Hematología (Procoagulante)",
+      "patologias": [
+        "Reversión de Warfarina / Acenocumarol",
+        "Sobredosis de TACO con sangrado",
+        "Coagulopatía por déficit de Vitamina K"
+      ],
+      "indicaciones": "Reversión sostenida de anticoagulantes antagonistas de vitamina K en sangrado activo o INR críticamente elevado.",
+      "posologia_adulto": "Hemorragia mayor por AVK: 10 mg EV lento (diluido en 50-100 mL SF en 20-30 min) asociado a Complejo Protrombínico (Octaplex) o PFC; repetir en 12 h si INR > 1,3.",
+      "posologia_pediatrica_texto": "Recién nacido profilaxis: 1 mg IM dosis única (0,5 mg si < 1500 g).",
+      "observaciones": "Infusión EV debe ser lenta por riesgo infrecuente de reacción anafilactoide. Su efecto inicia a las 6-12 h (por eso requiere Octaplex/PFC para efecto inmediato).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "terlipresina",
+      "principio_activo": "Terlipresina",
+      "generic_en": "terlipressin",
+      "categoria": "Gastroenterología / Hepatología (Vasoactivo esplácnico)",
+      "patologias": [
+        "Hemorragia digestiva alta variceal",
+        "Síndrome hepatorrenal (HRS-AKI)"
+      ],
+      "indicaciones": "Análogo de vasopresina de primera línea en HDA variceal (reduce mortalidad) y síndrome hepatorrenal.",
+      "posologia_adulto": "HDA variceal: 2 mg EV cada 4 horas por 48 h, luego 1 mg EV cada 4 horas hasta completar 3-5 días. Síndrome hepatorrenal: 2 mg en 24 h por BIC EV (titular cada 24 h hasta máx. 12 mg/día) + Albúmina 20%.",
+      "posologia_pediatrica_texto": "No aplica en pediatría general.",
+      "observaciones": "Vigilar hiponatremia dilucional (efecto V2) e isquemia coronaria, mesentérica o digital (efecto V1). Preferir Octreotide si cardiopatía isquémica o enfermedad arterial periférica severa.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "albumina-20",
+      "principio_activo": "Albúmina Humana 20%",
+      "generic_en": "albumin human",
+      "categoria": "Hepatología / Nefrología (Expansor plasmático)",
+      "patologias": [
+        "Peritonitis bacteriana espontánea (PBE)",
+        "Paracentesis evacuadora > 5 L",
+        "Síndrome hepatorrenal",
+        "Síndrome nefrótico refractario"
+      ],
+      "indicaciones": "Prevención de disfunción circulatoria post-paracentesis, prevención de falla renal en PBE y expansión en síndrome hepatorrenal.",
+      "posologia_adulto": "PBE: 1,5 g/kg EV el día 1 y 1 g/kg EV al día 3. Paracentesis (> 5 L extraídos): 8 g EV por cada litro total extraído. HRS-AKI: 1 g/kg el día 1, luego 40 g/día junto a Terlipresina.",
+      "posologia_pediatrica_texto": "0,5 a 1 g/kg EV en 2-4 horas.",
+      "observaciones": "En síndrome nefrótico con albúmina < 2,5 g/dL y anasarca refractaria puede coadministrarse 1 frasco junto a Furosemida EV para potenciar diuresis.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "lactulosa",
+      "principio_activo": "Lactulosa",
+      "generic_en": "lactulose",
+      "categoria": "Gastroenterología / Hepatología (Disacárido no absorbible)",
+      "patologias": [
+        "Encefalopatía hepática",
+        "Constipación crónica",
+        "Hiperkalemia (coadyuvante con Kayexalate)"
+      ],
+      "indicaciones": "Primera línea en prevención y tratamiento de encefalopatía hepática aguda y crónica.",
+      "posologia_adulto": "Encefalopatía hepática: 20 a 30 mL cada 8 horas VO o por SNG, titulando dosis para lograr meta de 2 a 3 deposiciones blandas al día. Enema (si sin tolerancia oral): 300 mL en 700 mL agua bidestilada.",
+      "posologia_pediatrica_texto": "Constipación: 1 a 2 mL/kg/día VO dividido cada 12-24 horas.",
+      "observaciones": "Evitar diarrea profusa (> 4 deposiciones/día), ya que induce deshidratación e hipernatremia que empeoran la encefalopatía.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "rifaximina",
+      "principio_activo": "Rifaximina",
+      "generic_en": "rifaximin",
+      "categoria": "Gastroenterología / Hepatología (Antibiótico no absorbible)",
+      "patologias": [
+        "Encefalopatía hepática",
+        "Prevención secundaria encefalopatía hepática"
+      ],
+      "indicaciones": "Antibiótico intraluminal coadyuvante a lactulosa en encefalopatía hepática aguda o prevención de recurrencias.",
+      "posologia_adulto": "400 mg cada 8 horas VO (o 550 mg cada 12 horas VO).",
+      "posologia_pediatrica_texto": "No aplica en APS.",
+      "observaciones": "Absorción sistémica mínima (< 0,4%), excelente perfil de seguridad en daño hepático avanzado.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "eritromicina",
+      "principio_activo": "Eritromicina (Proquinético pre-EDA)",
+      "generic_en": "erythromycin",
+      "categoria": "Gastroenterología / Urgencia (Agonista motilina)",
+      "patologias": [
+        "Hemorragia digestiva alta (pre-endoscopía)",
+        "Gastroparesia"
+      ],
+      "indicaciones": "Proquinético de elección 30 a 120 minutos antes de endoscopía digestiva alta en HDA para vaciar sangre/coágulos gástricos.",
+      "posologia_adulto": "250 mg EV en infusión (en 100 mL SF a pasar en 20-30 min) entre 30 y 120 minutos antes de la EDA.",
+      "posologia_pediatrica_texto": "No aplica para esta indicación.",
+      "observaciones": "CONTRAINDICADA en prolongación del intervalo QTc. Disminuye necesidad de segunda endoscopía (second look).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "cloruro-potasio",
+      "principio_activo": "Cloruro de Potasio (KCl EV / Slow-K VO)",
+      "generic_en": "potassium chloride",
+      "categoria": "Medio Interno / Electrolitos",
+      "patologias": [
+        "Hipokalemia leve, moderada o severa"
+      ],
+      "indicaciones": "Reposición de déficit de potasio oral o endovenoso.",
+      "posologia_adulto": "Leve sin cambios ECG: Slow-K 600 mg (8 mEq), 2 comprimidos cada 8 h VO. Moderada/Severa o ECG alterado: KCl 10% 3 ampollas (≈ 40 mEq) + Sulfato Mg 25% 2 ampollas en 500 mL SF 0,9% EV a pasar en 4-6 h (máx. 20 mEq/h).",
+      "posologia_pediatrica_texto": "VO: 1-2 mEq/kg/día dividido c/8-12 h. EV: 0,5-1 mEq/kg en 2-4 h monitorizado.",
+      "observaciones": "Concentración máxima por vía periférica: 40 mEq/L (60 mEq/L por vía central). Siempre reponer magnesio concomitante en hipokalemia refractaria.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "gluconato-calcio",
+      "principio_activo": "Gluconato de Calcio 10%",
+      "generic_en": "calcium gluconate",
+      "categoria": "Urgencia / Medio Interno",
+      "patologias": [
+        "Hiperkalemia severa con cambios ECG",
+        "Hipocalcemia severa sintomática",
+        "Intoxicación por sulfato de magnesio"
+      ],
+      "indicaciones": "Estabilizador de membrana miocárdica en hiperkalemia y aporte parenteral en hipocalcemia aguda.",
+      "posologia_adulto": "Hiperkalemia: 1 ampolla (10 mL) EV lento en 2-3 min con monitor ECG; repetir cada 3-5 min si persiste QRS ancho. Hipocalcemia severa: 2 ampollas en 100 mL SG 5% en 10 min, luego BIC 1 mg/mL Ca elemental a 0,5-1 mg/kg/h.",
+      "posologia_pediatrica_texto": "0,5 a 1 mL/kg EV lento monitorizado (máx. 10 mL).",
+      "observaciones": "En hiperkalemia protege el corazón por 30-60 min pero NO baja el potasio sérico (asociar shift y excreción). Nunca mezclar con bicarbonato ni fosfato en la misma vía.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "sulfato-magnesio",
+      "principio_activo": "Sulfato de Magnesio 25%",
+      "generic_en": "magnesium sulfate",
+      "categoria": "Urgencia / Medio Interno",
+      "patologias": [
+        "Hipomagnesemia",
+        "Hipokalemia / Hipocalcemia refractaria",
+        "Torsades de Pointes",
+        "Crisis asmática severa",
+        "Eclampsia"
+      ],
+      "indicaciones": "Reposición de magnesio, antiarrítmico en Torsades de Pointes y broncodilatador coadyuvante en asma grave.",
+      "posologia_adulto": "Hipomagnesemia / Asma grave: 2 ampollas de 25% (2,5 g en total) en 100 mL SF 0,9% o SG 5% EV a pasar en 30-60 minutos.",
+      "posologia_pediatrica_texto": "Crisis asmática grave: 25-50 mg/kg EV en 20-30 min (máx. 2 g).",
+      "observaciones": "Reducir dosis y vigilar reflejos osteotendíneos en insuficiencia renal. Antídoto ante toxicidad: Gluconato de calcio 10%.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "suero-hipertonico-3",
+      "principio_activo": "Cloruro de Sodio Hipertónico 3%",
+      "generic_en": "sodium chloride hypertonic",
+      "categoria": "Urgencia / Medio Interno (Protocolo SALSA)",
+      "patologias": [
+        "Hiponatremia sintomática",
+        "Hiponatremia aguda o profunda (< 125 mEq/L)",
+        "Hipertensión endocraneana"
+      ],
+      "indicaciones": "Corrección rápida y controlada de hiponatremia sintomática o severa mediante bolos (Protocolo SALSA).",
+      "posologia_adulto": "Bolo de 150 mL EV (100 mL si peso desconocido) a pasar en 20 minutos; repetir hasta 3 veces según síntomas o alza de Na ≥ 5 mEq/L. Controlar ELP cada 6 horas.",
+      "posologia_pediatrica_texto": "2 a 5 mL/kg EV en 15-20 minutos.",
+      "observaciones": "Meta segura de corrección: máximo 8-10 mEq/L en las primeras 24 h (≤ 8 mEq/L si alto riesgo de mielinólisis pontina: Na < 105, desnutrición, alcoholismo, hipokalemia).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "poliestireno-sulfonato",
+      "principio_activo": "Poliestireno Sulfonato Sódico (Kayexalate)",
+      "generic_en": "sodium polystyrene sulfonate",
+      "categoria": "Nefrología / Medio Interno (Resina intercambio)",
+      "patologias": [
+        "Hiperkalemia leve, moderada o severa"
+      ],
+      "indicaciones": "Resina de intercambio catiónico para excreción digestiva de potasio.",
+      "posologia_adulto": "20 g VO (o 1 g/kg/día dividido en 3 tomas) asociado a Lactulosa 20 mL cada 8 horas VO.",
+      "posologia_pediatrica_texto": "1 g/kg/dosis VO cada 6-8 horas.",
+      "observaciones": "Inicio de acción lento (baja 0,5-1 mEq/L en 24 h). Evitar en íleo, obstrucción intestinal o colitis isquémica por riesgo de necrosis colónica.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "acido-zoledronico",
+      "principio_activo": "Ácido Zoledrónico",
+      "generic_en": "zoledronic acid",
+      "categoria": "Endocrino / Oncología (Bifosfonato EV)",
+      "patologias": [
+        "Hipercalcemia maligna",
+        "Crisis hipercalcémica (> 14 mg/dL)",
+        "Metástasis óseas"
+      ],
+      "indicaciones": "Inhibidor de resorción ósea de elección en hipercalcemia moderada-severa tras iniciar hidratación con SF 0,9%.",
+      "posologia_adulto": "4 mg EV diluido en 50-100 mL SF 0,9% a pasar en 15 minutos dosis única.",
+      "posologia_pediatrica_texto": "Uso por especialista.",
+      "observaciones": "CONTRAINDICADO si VFG < 30-35 mL/min (usar Denosumab 120 mg SC como alternativa). Peak de efecto a las 48-72 h.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "colecalciferol",
+      "principio_activo": "Colecalciferol (Vitamina D3)",
+      "generic_en": "cholecalciferol",
+      "categoria": "Endocrino / Nefrología (Suplemento vitamínico)",
+      "patologias": [
+        "Déficit de vitamina D",
+        "Hipocalcemia",
+        "Enfermedad renal crónica",
+        "Osteoporosis"
+      ],
+      "indicaciones": "Suplementación de vitamina D nativa para corrección de déficit y prevención de hiperparatiroidismo secundario.",
+      "posologia_adulto": "Megacarga: 50.000 UI una vez a la semana VO por 8 semanas. Mantención: 800 a 2.000 UI/día VO.",
+      "posologia_pediatrica_texto": "Profilaxis lactante < 1 año: 400 UI/día VO.",
+      "observaciones": "En crisis hipercalcémica suplementar vitamina D recién después de normalizar el calcio plasmático.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "carbonato-calcio",
+      "principio_activo": "Carbonato de Calcio",
+      "generic_en": "calcium carbonate",
+      "categoria": "Endocrino / Nefrología (Suplemento / Quelante fósforo)",
+      "patologias": [
+        "Hipocalcemia leve-moderada",
+        "Hiperfosfemia en ERC",
+        "Osteoporosis"
+      ],
+      "indicaciones": "Aporte oral de calcio elemental o quelante intestinal de fósforo en enfermedad renal crónica.",
+      "posologia_adulto": "Hipocalcemia: 500 mg a 1 g cada 8 horas VO lejos de comidas. Quelante de fósforo en ERC: 500 mg cada 8 horas VO estrictamente JUNTO con las comidas.",
+      "posologia_pediatrica_texto": "25 a 50 mg/kg/día de calcio elemental dividido c/8 h.",
+      "observaciones": "Requiere acidez gástrica para absorberse; si el paciente usa Omeprazol/IBP crónico, preferir Citrato de Calcio.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "insulina-cristalina",
+      "principio_activo": "Insulina Cristalina / Regular",
+      "generic_en": "insulin human",
+      "categoria": "Endocrino / Urgencia (Insulina acción rápida)",
+      "patologias": [
+        "Cetoacidosis diabética (CAD)",
+        "Síndrome hiperosmolar (SHH)",
+        "Hiperkalemia severa",
+        "Hiperglicemia hospitalaria"
+      ],
+      "indicaciones": "Insulina endovenosa para emergencias hiperglicémicas e hiperkalemia, o subcutánea para correcciones preprandiales.",
+      "posologia_adulto": "Hiperkalemia: 10 UI EV + 500 mL SG 10% a pasar en 30 min (o 100 mL/h). CAD/SHH BIC: 100 UI en 100 mL SF 0,9% (1 UI/mL) iniciando a 0,1 UI/kg/h (bajar a 0,05 UI/kg/h cuando HGT < 250 mg/dL).",
+      "posologia_pediatrica_texto": "CAD pediátrica: BIC 0,05 a 0,1 UI/kg/h sin bolo inicial.",
+      "observaciones": "CONTRAINDICADA si Kalemia < 3,5 mEq/L (reponer potasio antes). Meta de glicemia en hospitalizado: 140-180 mg/dL.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "insulina-glargina",
+      "principio_activo": "Insulina Glargina (Lantus / Análogo Basal)",
+      "generic_en": "insulin glargine",
+      "categoria": "Endocrino (Insulina basal acción prolongada)",
+      "patologias": [
+        "Diabetes mellitus tipo 1",
+        "Diabetes mellitus tipo 2",
+        "Traslape post-cetoacidosis diabética"
+      ],
+      "indicaciones": "Insulina basal sin pico de acción para control glucémico hospitalario y ambulatorio.",
+      "posologia_adulto": "Hospitalizado / Traslape: Dosis diaria total 0,3-0,5 UI/kg/día (50% basal en 1 dosis SC + 50% ultrarrápida dividida en 3 comidas).",
+      "posologia_pediatrica_texto": "Según esquema endocrinológico individualizado.",
+      "observaciones": "Regla de traslape post-CAD: administrar la primera dosis SC de Glargina 2 HORAS ANTES de apagar la bomba de infusión de insulina EV.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "ampicilina-sulbactam",
+      "principio_activo": "Ampicilina / Sulbactam",
+      "generic_en": "ampicillin sulbactam",
+      "categoria": "Antibiótico (Aminopenicilina + Inhibidor EV)",
+      "patologias": [
+        "Neumonía adquirida en la comunidad (hospitalizado)",
+        "Neumonía aspirativa",
+        "Infección intraabdominal",
+        "Pie diabético"
+      ],
+      "indicaciones": "Antibiótico parenteral con cobertura para grampositivos, gramnegativos comunitarios y anaerobios.",
+      "posologia_adulto": "1,5 a 3 g EV cada 6 horas (en NAC grave asociar Azitromicina 500 mg/día).",
+      "posologia_pediatrica_texto": "100 a 200 mg/kg/día (en base a ampicilina) EV dividido cada 6 horas.",
+      "observaciones": "Ajustar intervalo en insuficiencia renal (cada 8 h si VFG 15-29; cada 12 h si VFG < 15 mL/min).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "piperacilina-tazobactam",
+      "principio_activo": "Piperacilina / Tazobactam",
+      "generic_en": "piperacillin tazobactam",
+      "categoria": "Antibiótico (Antipseudomónico amplio espectro EV)",
+      "patologias": [
+        "Neutropenia febril",
+        "Neumonía nosocomial / Riesgo Pseudomonas",
+        "Sepsis abdominal grave",
+        "Shock séptico"
+      ],
+      "indicaciones": "Betalactámico de amplio espectro con cobertura antipseudomónica y anaerobia de primera línea en neutropenia febril.",
+      "posologia_adulto": "4,5 g EV cada 6 horas (en infusión de 30 min o extendida en 3-4 h).",
+      "posologia_pediatrica_texto": "300 mg/kg/día (componente piperacilina) EV dividido cada 6-8 horas.",
+      "observaciones": "No cubre gérmenes productores de BLEE de forma confiable en shock grave ni SAMR (asociar Vancomicina si sospecha de cocos grampositivos resistentes). Ajustar si VFG < 40 mL/min.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "vancomicina",
+      "principio_activo": "Vancomicina",
+      "generic_en": "vancomycin",
+      "categoria": "Antibiótico (Glicopéptido anti-SAMR)",
+      "patologias": [
+        "Sepsis por SAMR",
+        "Infección de catéter venoso central",
+        "Endocarditis infecciosa",
+        "Meningitis bacteriana",
+        "Neutropenia febril con foco cutáneo/CVC"
+      ],
+      "indicaciones": "Cobertura parenteral contra Staphylococcus aureus meticilino-resistente (SAMR) y Enterococcus resistente a ampicilina.",
+      "posologia_adulto": "15 a 20 mg/kg EV cada 12 horas (habitual 1 g cada 12 horas EV a pasar en al menos 60-90 min).",
+      "posologia_pediatrica_texto": "15 mg/kg/dosis EV cada 6 horas (máx. 60 mg/kg/día).",
+      "observaciones": "Nefrotóxico (especialmente asociado a Piperacilina/Tazobactam o aminoglucósidos). Infundir lento para evitar síndrome de infusión por vancomicina (flushing/hipotensión). Monitorizar niveles valle.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "cotrimoxazol-forte",
+      "principio_activo": "Trimetoprima / Sulfametoxazol (Cotrimoxazol Forte)",
+      "generic_en": "sulfamethoxazole trimethoprim",
+      "categoria": "Antibiótico (Sulfonamida)",
+      "patologias": [
+        "Profilaxis Pneumocystis jirovecii (VIH / Inmunosupresión)",
+        "Neumonía por P. jirovecii",
+        "ITU baja",
+        "Infecciones cutáneas por SAMR comunitario"
+      ],
+      "indicaciones": "Profilaxis obligatoria en VIH con CD4 < 200 o uso de Prednisona ≥ 20 mg/día por ≥ 1 mes, y tratamiento de PCP.",
+      "posologia_adulto": "Profilaxis PCP: 1 comprimido Forte (160/800 mg) VO 3 veces por semana (Lunes-Miércoles-Viernes) o 1 comp/día. ITU: 1 comp Forte c/12 h VO por 3-5 días.",
+      "posologia_pediatrica_texto": "ITU: 8-10 mg/kg/día (en base a trimetoprima) dividido c/12 h VO. Profilaxis: 5 mg/kg/día 3 veces/semana.",
+      "observaciones": "Vigilar hiperkalemia, elevación falsa de creatinina (inhibe secreción tubular) y reacciones cutáneas severas (SJS/DRESS). Evitar en embarazo 1° y 3° trimestre.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "hidroxicloroquina",
+      "principio_activo": "Hidroxicloroquina",
+      "generic_en": "hydroxychloroquine",
+      "categoria": "Reumatología / Inmunología (Antimalárico inmunomodulador)",
+      "patologias": [
+        "Lupus eritematoso sistémico (LES)",
+        "Artritis reumatoide",
+        "Síndrome de Sjögren"
+      ],
+      "indicaciones": "Terapia base universal y permanente en todo paciente con Lupus Eritematoso Sistémico (reduce brotes, trombosis y mortalidad).",
+      "posologia_adulto": "200 a 400 mg cada 24 horas VO con comidas (dosis máxima ≤ 5 mg/kg/día de peso real).",
+      "posologia_pediatrica_texto": "≤ 5 mg/kg/día VO.",
+      "observaciones": "No suspender sin causa grave. Requiere evaluación oftalmológica (campo visual + OCT macular) basal y anual a partir de los 5 años de uso para descartar maculopatía.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "metilprednisolona",
+      "principio_activo": "Metilprednisolona (Sodio Succinato)",
+      "generic_en": "methylprednisolone",
+      "categoria": "Corticoide sistémico (Pulsos EV / Agudo)",
+      "patologias": [
+        "Glomerulonefritis rápidamente progresiva",
+        "Brote grave de Lupus",
+        "Exacerbación grave de EPOC",
+        "Angioedema post-trombólisis"
+      ],
+      "indicaciones": "Corticoide endovenoso para pulsos inmunosupresores en enfermedades autoinmunes graves o crisis respiratorias.",
+      "posologia_adulto": "Pulsos autoinmunes/GNRP: 500 mg a 1 g EV al día por 3 días consecutivos, seguido de Prednisona oral. EPOC / Angioedema: 40 a 125 mg EV.",
+      "posologia_pediatrica_texto": "Crisis asmática grave: 1-2 mg/kg EV carga, luego 0,5-1 mg/kg c/6-12 h.",
+      "observaciones": "Antes de administrar pulsos altos descartar infección activa (TBC, sepsis, estrongiloidiasis). Vigilar hiperglicemia, hipertensión e hipokalemia.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "claritromicina",
+      "principio_activo": "Claritromicina",
+      "generic_en": "clarithromycin",
+      "categoria": "Antibiótico (Macrólido)",
+      "patologias": [
+        "Coqueluche (Bordetella pertussis)",
+        "Neumonía atípica (Mycoplasma)",
+        "Faringoamigdalitis en alérgicos a penicilina",
+        "Erradicación H. pylori"
+      ],
+      "indicaciones": "Macrólido de elección en coqueluche (junto a azitromicina) y neumonía adquirida en la comunidad por gérmenes atípicos en escolares y adolescentes.",
+      "posologia_adulto": "500 mg cada 12 horas VO por 7 a 10 días (7 días en coqueluche).",
+      "posologia_pediatrica_texto": "15 mg/kg/día dividido cada 12 horas VO por 7 a 10 días (máx. 1 g/día). Evitar en menores de 1 mes (preferir azitromicina por riesgo de estenosis hipertrófica del píloro).",
+      "observaciones": "Inhibidor potente de CYP3A4 y prolonga intervalo QT. No usar en neonatos (< 1 mes).",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 15,
+        "dosis_max_mg_kg": 15,
+        "dosis_max_absoluta_mg": 1000,
+        "frecuencias_horas": [
+          12
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 125 mg / 5 mL",
+            "mg": 125,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión 250 mg / 5 mL",
+            "mg": 250,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "clindamicina",
+      "principio_activo": "Clindamicina",
+      "generic_en": "clindamycin",
+      "categoria": "Antibiótico (Lincosamida)",
+      "patologias": [
+        "Neumonía complicada / Empiema por S. aureus",
+        "Infección osteoarticular",
+        "Celulitis / Absceso cutáneo (SAMR)",
+        "Faringoamigdalitis recurrente / Alergia penicilina"
+      ],
+      "indicaciones": "Cobertura contra cocos grampositivos (incluyendo SAMR comunitario) y anaerobios supradiafragmáticos.",
+      "posologia_adulto": "Oral: 300 a 450 mg cada 6-8 horas VO. Parenteral: 600 mg EV cada 8 horas.",
+      "posologia_pediatrica_texto": "Oral: 20 a 30 mg/kg/día dividido cada 8 horas (máx. 1,8 g/día). EV (neumonía necrosante/empiema): 30 a 40 mg/kg/día dividido cada 6-8 horas.",
+      "observaciones": "Alto riesgo de diarrea asociada a antibióticos y colitis por Clostridioides difficile. Suspender si aparece diarrea disentérica.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 20,
+        "dosis_max_mg_kg": 30,
+        "dosis_max_absoluta_mg": 1800,
+        "frecuencias_horas": [
+          8
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 75 mg / 5 mL",
+            "mg": 75,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "cefuroxima",
+      "principio_activo": "Cefuroxima Axetilo",
+      "generic_en": "cefuroxime",
+      "categoria": "Antibiótico (Cefalosporina 2ª gen)",
+      "patologias": [
+        "Otitis media aguda",
+        "Sinusitis aguda",
+        "Neumonía adquirida en la comunidad",
+        "ITU baja"
+      ],
+      "indicaciones": "Cefalosporina de segunda generación útil en infecciones respiratorias altas/bajas e ITU, y alternativa segura en alergia no anafiláctica a penicilina.",
+      "posologia_adulto": "250 a 500 mg cada 12 horas VO por 7 a 10 días (administrar con comidas para mejorar absorción).",
+      "posologia_pediatrica_texto": "20 a 30 mg/kg/día dividido cada 12 horas VO (máx. 1 g/día).",
+      "observaciones": "Administrar junto con alimentos o leche. Suspensión oral tiene sabor amargo característico.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 20,
+        "dosis_max_mg_kg": 30,
+        "dosis_max_absoluta_mg": 1000,
+        "frecuencias_horas": [
+          12
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 125 mg / 5 mL",
+            "mg": 125,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión 250 mg / 5 mL",
+            "mg": 250,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "ampicilina",
+      "principio_activo": "Ampicilina",
+      "generic_en": "ampicillin",
+      "categoria": "Antibiótico (Aminopenicilina parenteral)",
+      "patologias": [
+        "Neumonía bacteriana hospitalizada (pediatría)",
+        "Sepsis neonatal precoz",
+        "Meningitis bacteriana (Listeria)",
+        "ITU febril lactante"
+      ],
+      "indicaciones": "Betalactámico parenteral de primera línea en lactantes y escolares hospitalizados con NAC no complicada y esquema neonatal junto a gentamicina/cefotaxima.",
+      "posologia_adulto": "1 a 2 g EV cada 4-6 horas.",
+      "posologia_pediatrica_texto": "NAC / Infección moderada: 150 a 200 mg/kg/día EV dividido cada 6 horas (máx. 8-12 g/día). Meningitis / Sepsis neonatal: 200 a 300 mg/kg/día EV.",
+      "observaciones": "Produce exantema maculopapular no alérgico frecuente si se administra en mononucleosis infecciosa (VEB).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "penicilina-benzatina",
+      "principio_activo": "Penicilina G Benzatina",
+      "generic_en": "penicillin g benzathine",
+      "categoria": "Antibiótico (Penicilina de depósito IM)",
+      "patologias": [
+        "Faringoamigdalitis estreptocócica",
+        "Sífilis primaria / secundaria / latente",
+        "Profilaxis fiebre reumática"
+      ],
+      "indicaciones": "Tratamiento en dosis única intramuscular cuando se busca asegurar adherencia en faringoamigdalitis por S. pyogenes o tratamiento de sífilis.",
+      "posologia_adulto": "Faringitis: 1.200.000 UI IM dosis única. Sífilis precoz: 2.400.000 UI IM dosis única (latente tardía: semanal por 3 semanas).",
+      "posologia_pediatrica_texto": "Faringitis estreptocócica: < 27 kg: 600.000 UI IM dosis única | ≥ 27 kg: 1.200.000 UI IM dosis única.",
+      "observaciones": "Uso EXCLUSIVO INTRAMUSCULAR profundo (nunca EV). En niños preferir amoxicilina VO por palatabilidad si hay buena adherencia.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "prednisolona",
+      "principio_activo": "Prednisolona (Solución Oral Pediátrica)",
+      "generic_en": "prednisolone",
+      "categoria": "Corticoide sistémico (Pediatría)",
+      "patologias": [
+        "Crisis asmática pediátrica",
+        "Síndrome bronquial obstructivo (SBO)",
+        "Laringitis aguda",
+        "Enfermedad de Kawasaki alto riesgo"
+      ],
+      "indicaciones": "Corticoide oral líquido de elección en pediatría por mejor tolerancia y dosificación exacta en crisis obstructivas.",
+      "posologia_adulto": "Equivalente mg a mg a Prednisona (20 a 40 mg/día VO por 3-5 días).",
+      "posologia_pediatrica_texto": "Crisis asmática / SBO: 1 a 2 mg/kg/día VO en 1 o 2 tomas por 3 a 5 días (máx. 40 mg/día).",
+      "observaciones": "Preferir vía oral sobre parenteral cuando el niño tolera la ingesta; tiene igual eficacia y evita punciones.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 1,
+        "dosis_max_mg_kg": 2,
+        "dosis_max_absoluta_mg": 40,
+        "frecuencias_horas": [
+          24,
+          12
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Solución Oral 20 mg / 5 mL (4 mg/mL)",
+            "mg": 20,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Gotas 20 mg/mL (1 mL = 20 gotas = 1 mg/gota)",
+            "mg": 20,
+            "ml": 1,
+            "es_gotas": true,
+            "gotas_por_ml": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "fluticasona-idm",
+      "principio_activo": "Fluticasona Propionato (Inhalador IDM)",
+      "generic_en": "fluticasone",
+      "categoria": "Inhalador (Corticoide inhalado - CI)",
+      "patologias": [
+        "Asma bronquial pediátrica",
+        "Sibilancias recurrentes del preescolar (IPA +)",
+        "Rinitis alérgica (spray nasal)"
+      ],
+      "indicaciones": "Corticoide inhalado controlador de primera línea en asma persistente y sibilancias recurrentes con Índice Predictivo de Asma positivo.",
+      "posologia_adulto": "125 a 250 mcg: 1 a 2 puff cada 12 horas con aerocámara.",
+      "posologia_pediatrica_texto": "Dosis baja pediátrica: 50 a 100 mcg (1-2 puff de 50 mcg o 1 puff de 125 mcg) cada 12 horas con aerocámara valvulada.",
+      "observaciones": "Administrar siempre con aerocámara (con mascarilla facial en < 4-5 años) y lavar cara/enjuagar boca tras cada uso.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "budesonida-formoterol",
+      "principio_activo": "Budesonida / Formoterol (Terapia MART / AIR)",
+      "generic_en": "budesonide formoterol",
+      "categoria": "Inhalador Combinado (CI + LABA rápido)",
+      "patologias": [
+        "Asma bronquial (≥ 12 años y adultos)",
+        "Asma moderada-severa"
+      ],
+      "indicaciones": "Terapia antiinflamatoria de rescate (AIR) y mantenimiento (MART) de elección según GINA en adolescentes ≥ 12 años y adultos.",
+      "posologia_adulto": "160/4,5 mcg: 1 a 2 inhalaciones cada 12 horas de mantención + 1 inhalación SOS ante síntomas (máx. 8-12 inhalaciones/día).",
+      "posologia_pediatrica_texto": "≥ 12 años: 160/4,5 mcg, 1 inhalación c/12 h + 1 inhalación SOS (máx. 8 inhalaciones/día = 36 mcg formoterol). No usar en < 5 años.",
+      "observaciones": "A diferencia de salmeterol, el formoterol inicia acción en 1-3 minutos, permitiendo usarlo tanto de rescate como de mantención.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "montelukast",
+      "principio_activo": "Montelukast",
+      "generic_en": "montelukast",
+      "categoria": "Respiratorio / Alergia (Antileucotrieno)",
+      "patologias": [
+        "Asma inducida por ejercicio",
+        "Rinitis alérgica",
+        "Asma leve pediátrica (alternativa a CI)"
+      ],
+      "indicaciones": "Antagonista de receptores de leucotrienos útil en asma con rinitis alérgica concomitante o broncoespasmo inducido por ejercicio.",
+      "posologia_adulto": "10 mg cada 24 horas VO.",
+      "posologia_pediatrica_texto": "6 meses a 5 años: 4 mg/día (granulado o comp. masticable) | 6 a 14 años: 5 mg/día | ≥ 15 años: 10 mg/día.",
+      "observaciones": "Preferir administración matinal si produce insomnio. Advertencia FDA sobre eventos neuropsiquiátricos (pesadillas, agitación, cambios de ánimo); evitar en adolescentes con patología psiquiátrica.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "levocetirizina",
+      "principio_activo": "Levocetirizina",
+      "generic_en": "levocetirizine",
+      "categoria": "Antihistamínico H1 (2ª gen - Pediatría)",
+      "patologias": [
+        "Rinitis alérgica",
+        "Urticaria aguda y crónica",
+        "Dermatitis atópica (prurito)",
+        "Prúrigo infantil"
+      ],
+      "indicaciones": "Antihistamínico de segunda generación en gotas orales de fácil dosificación en lactantes desde los 6 meses y preescolares.",
+      "posologia_adulto": "5 mg (1 comprimido o 20 gotas) cada 24 horas VO en la noche.",
+      "posologia_pediatrica_texto": "6 meses a 5 años: 1,25 mg (5 gotas) cada 24 h (o 2,5 gotas c/12 h) | 6 a 11 años: 2,5 mg (10 gotas) c/24 h | ≥ 12 años: 5 mg c/24 h.",
+      "observaciones": "Gotas 5 mg/mL (1 mL = 20 gotas; 1 gota = 0,25 mg). Menor sedación que clorfenamina o hidroxicina.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 0.125,
+        "dosis_max_mg_kg": 0.25,
+        "dosis_max_absoluta_mg": 5,
+        "frecuencias_horas": [
+          24,
+          12
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Gotas 5 mg/mL (1 mL = 20 gotas)",
+            "mg": 5,
+            "ml": 1,
+            "es_gotas": true,
+            "gotas_por_ml": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "sales-rehidratacion-oral",
+      "principio_activo": "Sales de Rehidratación Oral (SRO Hiposmolares 60 mEq/L)",
+      "generic_en": "oral rehydration salts",
+      "categoria": "Gastroenterología / Pediatría (Plan A y B)",
+      "patologias": [
+        "Diarrea aguda sin deshidratación (Plan A)",
+        "Diarrea aguda con deshidratación leve-moderada (Plan B)",
+        "Gastroenteritis aguda"
+      ],
+      "indicaciones": "Pilar fundamental del tratamiento de la diarrea aguda aprovechando el cotransporte sodio-glucosa (SGLT1) intacto.",
+      "posologia_adulto": "200 a 400 mL tras cada deposición líquida a tolerancia.",
+      "posologia_pediatrica_texto": "Plan A (sin deshidratación): < 1 año: 50-100 mL | > 1 año: 100-200 mL tras cada deposición líquida. Plan B (deshidratación leve-moderada): 50 a 100 mL/kg fraccionado en 4 horas por boca (a cucharaditas o sorbos).",
+      "observaciones": "Usar SRO de osmolaridad reducida (Rehsal 60, Pedialyte). NO reemplazar por bebidas isotónicas deportivas (Gatorade/Powerade) ni bebidas gaseosas.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "saccharomyces-boulardii",
+      "principio_activo": "Saccharomyces boulardii (Perenteryl)",
+      "generic_en": "saccharomyces boulardii",
+      "categoria": "Gastroenterología (Probiótico)",
+      "patologias": [
+        "Diarrea aguda infecciosa",
+        "Prevención diarrea asociada a antibióticos"
+      ],
+      "indicaciones": "Probiótico con evidencia en reducción moderada de duración de diarrea aguda infantil y prevención de diarrea por antibióticos.",
+      "posologia_adulto": "250 mg cada 12 horas VO por 5 a 7 días.",
+      "posologia_pediatrica_texto": "250 mg (1 sobre o cápsula abierta) cada 12 a 24 horas VO por 5 días.",
+      "observaciones": "CONTRAINDICADO en pacientes inmunocomprometidos severos, críticos en UCI o portadores de catéter venoso central por riesgo de fungemia.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "metronidazol",
+      "principio_activo": "Metronidazol",
+      "generic_en": "metronidazole",
+      "categoria": "Antiparasitario / Antibiótico Anaerobicida",
+      "patologias": [
+        "Giardiasis (Giardia lamblia)",
+        "Amebiasis intestinal (Entamoeba histolytica)",
+        "Tricomoniasis / Vaginosis bacteriana",
+        "Infección intraabdominal / Anaerobios"
+      ],
+      "indicaciones": "Tratamiento de elección en giardiasis, amebiasis invasora e infecciones por bacterias anaerobias estrictas.",
+      "posologia_adulto": "Giardiasis: 250 mg cada 8 h VO por 5-7 días. Amebiasis: 500-750 mg cada 8 h VO por 7-10 días. Vaginosis bacteriana: 500 mg c/12 h por 7 días.",
+      "posologia_pediatrica_texto": "Giardiasis: 15 mg/kg/día dividido cada 8 horas VO por 5-7 días. Amebiasis: 30 a 50 mg/kg/día dividido cada 8 horas VO por 7-10 días.",
+      "observaciones": "Prohibir consumo de alcohol durante y hasta 48 h después por efecto disulfiram. Produce sabor metálico y orina oscura.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 15,
+        "dosis_max_mg_kg": 30,
+        "dosis_max_absoluta_mg": 1500,
+        "frecuencias_horas": [
+          8
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 125 mg / 5 mL",
+            "mg": 125,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión 250 mg / 5 mL",
+            "mg": 250,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "mebendazol",
+      "principio_activo": "Mebendazol",
+      "generic_en": "mebendazole",
+      "categoria": "Antiparasitario (Antihelmíntico)",
+      "patologias": [
+        "Oxiuriasis (Enterobius vermicularis)",
+        "Ascariasis",
+        "Tricocefalosis"
+      ],
+      "indicaciones": "Antihelmíntico de amplio espectro para enteroparasitosis intestinales frecuentes en niños.",
+      "posologia_adulto": "Oxiuriasis: 100 mg VO dosis única, repetir exactamente a las 2 semanas (tratar a todo el grupo familiar simultáneamente).",
+      "posologia_pediatrica_texto": "≥ 2 años (Oxiuriasis): 100 mg (5 mL de suspensión 100 mg/5 mL) VO dosis única, repetir a los 14 días. Ascariasis: 100 mg c/12 h por 3 días.",
+      "observaciones": "En oxiuriasis es obligatorio tratar a todos los convivientes el mismo día y lavar ropa de cama/pijamas con agua caliente.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "esomeprazol",
+      "principio_activo": "Esomeprazol (Sobres / Comprimidos)",
+      "generic_en": "esomeprazole",
+      "categoria": "Gastrointestinal (IBP - Pediatría)",
+      "patologias": [
+        "Enfermedad por reflujo gastroesofágico (ERGE)",
+        "Esofagitis erosiva",
+        "Gastritis"
+      ],
+      "indicaciones": "Inhibidor de la bomba de protones preferido en lactantes y niños pequeños por su presentación en sobres granulados.",
+      "posologia_adulto": "20 a 40 mg cada 24 horas VO 30 minutos antes del desayuno.",
+      "posologia_pediatrica_texto": "1 a 11 años (< 20 kg): 10 mg/día VO | ≥ 20 kg: 10 a 20 mg/día VO (aprox. 0,7-1 mg/kg/día) en 1 toma matinal.",
+      "observaciones": "No usar en reflujo gastroesofágico fisiológico del lactante sano ('vomitador feliz'); reservar para ERGE con esofagitis, falla de medro o síntomas respiratorios secundarios.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "domperidona",
+      "principio_activo": "Domperidona",
+      "generic_en": "domperidone",
+      "categoria": "Gastrointestinal (Antiemético / Procinético periférico)",
+      "patologias": [
+        "Náuseas y vómitos",
+        "Gastroparesia"
+      ],
+      "indicaciones": "Antagonista dopaminérgico periférico que no cruza la barrera hematoencefálica (menor riesgo extrapiramidal que metoclopramida).",
+      "posologia_adulto": "10 mg cada 8 horas VO (15-30 min antes de comidas) por máximo 5-7 días (máx. 30 mg/día).",
+      "posologia_pediatrica_texto": "0,25 mg/kg/dosis cada 8 horas VO antes de comidas (máx. 10 mg/dosis o 30 mg/día). No recomendada de rutina en gastroenteritis viral.",
+      "observaciones": "Puede prolongar intervalo QTc; evitar en cardiopatías, trastornos electrolíticos o uso concomitante de macrólidos (azitromicina/claritromicina) o ondansetrón.",
+      "calc_pediatrica": {
+        "tipo": "por_dosis",
+        "dosis_min_mg_kg": 0.25,
+        "dosis_max_mg_kg": 0.25,
+        "dosis_max_absoluta_mg": 10,
+        "frecuencias_horas": [
+          8
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Gotas 10 mg/mL (1 mL = 20 gotas = 0,5 mg/gota)",
+            "mg": 10,
+            "ml": 1,
+            "es_gotas": true,
+            "gotas_por_ml": 20
+          },
+          {
+            "nombre": "Suspensión 5 mg / 5 mL (1 mg/mL)",
+            "mg": 5,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "polietilenglicol-3350",
+      "principio_activo": "Polietilenglicol 3350 (PEG sin electrolitos)",
+      "generic_en": "polyethylene glycol 3350",
+      "categoria": "Gastroenterología / Pediatría (Laxante osmótico)",
+      "patologias": [
+        "Constipación funcional pediátrica",
+        "Desimpactación fecal ambulatoria",
+        "Constipación crónica"
+      ],
+      "indicaciones": "Laxante osmótico de primera línea en constipación funcional infantil y desimpactación fecal.",
+      "posologia_adulto": "17 g (1 sobre) disuelto en 240 mL de agua cada 24 horas VO.",
+      "posologia_pediatrica_texto": "Mantención: 0,4 a 0,8 g/kg/día VO en 1-2 tomas (máx. 17 g/día). Desimpactación fecal: 1 a 1,5 g/kg/día VO por 3 a 6 días.",
+      "observaciones": "No se absorbe ni fermenta (no produce gases ni cólicos significativos). Ajustar dosis hasta lograr deposiciones blandas tipo Bristol 4.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "inmunoglobulina-iv",
+      "principio_activo": "Inmunoglobulina Humana Endovenosa (IGIV)",
+      "generic_en": "immune globulin intravenous",
+      "categoria": "Inmunología / Pediatría Hospitalaria",
+      "patologias": [
+        "Enfermedad de Kawasaki",
+        "Síndrome inflamatorio multisistémico (PIMS)",
+        "Púrpura trombocitopénica inmune (PTI) grave",
+        "Síndrome de Guillain-Barré"
+      ],
+      "indicaciones": "Tratamiento de primera línea en Enfermedad de Kawasaki para prevenir aneurismas coronarios (reduce riesgo de 25% a 5%).",
+      "posologia_adulto": "Según protocolo inmunológico/neurológico (habitualmente 2 g/kg repartido en 2 a 5 días).",
+      "posologia_pediatrica_texto": "Enfermedad de Kawasaki / PIMS: 2 g/kg EV en infusión continua única durante 10 a 12 horas (idealmente dentro de los primeros 10 días de fiebre).",
+      "observaciones": "DIFERIR vacunas a virus vivo atenuado (Tresvírica, Varicela, Fiebre Amarilla) por 11 meses post-infusión de IGIV. Vigilar reacciones infusionales y meningitis aséptica.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "fenobarbital",
+      "principio_activo": "Fenobarbital",
+      "generic_en": "phenobarbital",
+      "categoria": "Neurología / Neonatología (Anticonvulsivante)",
+      "patologias": [
+        "Convulsiones neonatales",
+        "Estatus epiléptico refractario"
+      ],
+      "indicaciones": "Anticonvulsivante de primera línea en convulsiones del recién nacido y segunda/tercera línea en estatus epiléptico pediátrico.",
+      "posologia_adulto": "Estatus refractario: 15 a 20 mg/kg EV lento (máx. 50-100 mg/min).",
+      "posologia_pediatrica_texto": "Convulsión neonatal: Dosis de carga 20 mg/kg EV lento en 15-20 min (puede repetirse 10-20 mg/kg hasta máx. 40 mg/kg). Mantención: 3 a 5 mg/kg/día dividido c/12-24 h.",
+      "observaciones": "Vigilar depresión respiratoria e hipotensión durante la carga EV. Inductor enzimático hepático potente.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "lorazepam",
+      "principio_activo": "Lorazepam",
+      "generic_en": "lorazepam",
+      "categoria": "Urgencia / Neurología (Benzodiacepina)",
+      "patologias": [
+        "Crisis convulsiva activa",
+        "Estatus epiléptico",
+        "Agitación psicomotora aguda"
+      ],
+      "indicaciones": "Benzodiacepina de primera línea para yugular crisis convulsivas activas (> 5 minutos) cuando se dispone de acceso venoso.",
+      "posologia_adulto": "Estatus epiléptico: 0,1 mg/kg EV lento (habitual 4 mg EV; puede repetirse 1 vez a los 5-10 min).",
+      "posologia_pediatrica_texto": "0,05 a 0,1 mg/kg EV lento en 2 min (máx. 4 mg/dosis); repetir 1 vez a los 5-10 min si persiste convulsión.",
+      "observaciones": "Si no hay acceso venoso inmediato, usar Midazolam IM/intranasal (0,2 mg/kg) o Diazepam rectal (0,5 mg/kg). Tener equipo de soporte ventilatorio disponible.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "mupirocina-topica",
+      "principio_activo": "Mupirocina 2% (Ungüento / Crema)",
+      "generic_en": "mupirocin",
+      "categoria": "Dermatología (Antibiótico tópico)",
+      "patologias": [
+        "Impétigo vulgar localizado",
+        "Impétigo buloso leve",
+        "Foliculitis superficial",
+        "Ectima leve"
+      ],
+      "indicaciones": "Antibiótico tópico de primera línea para impétigo localizado (< 5 lesiones o < 5 cm) con cobertura contra S. aureus y S. pyogenes.",
+      "posologia_adulto": "Aplicar una capa fina sobre las lesiones 2 a 3 veces al día por 7 días, previo aseo suave con agua y jabón.",
+      "posologia_pediatrica_texto": "Aplicar 2 a 3 veces al día por 7 días en lesiones localizadas (no descostrar agresivamente).",
+      "observaciones": "Si hay > 5 lesiones, compromiso extenso, síntomas sistémicos o mala respuesta en 48-72 h, escalar a tratamiento antibiótico oral (Cefadroxilo o Flucloxacilina).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "acido-fusidico-topico",
+      "principio_activo": "Ácido Fusídico 2% (Crema)",
+      "generic_en": "fusidic acid",
+      "categoria": "Dermatología (Antibiótico tópico)",
+      "patologias": [
+        "Impétigo vulgar localizado",
+        "Dermatitis atópica impetiginizada",
+        "Foliculitis"
+      ],
+      "indicaciones": "Alternativa tópica de primera línea frente a Mupirocina para piodermias superficiales localizadas por cocos grampositivos.",
+      "posologia_adulto": "Aplicar 2 a 3 veces al día sobre las lesiones por 7 días.",
+      "posologia_pediatrica_texto": "Aplicar 2 a 3 veces al día por 7 días.",
+      "observaciones": "Excelente penetración cutánea; evitar uso prolongado (> 10-14 días) para prevenir resistencia de S. aureus.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "flucloxacilina",
+      "principio_activo": "Flucloxacilina",
+      "generic_en": "flucloxacillin",
+      "categoria": "Antibiótico (Penicilina antiestafilocócica)",
+      "patologias": [
+        "Celulitis",
+        "Impétigo extenso",
+        "Quiste epidérmico sobreinfectado",
+        "Forúnculo / Ántrax",
+        "Mastitis puerperal"
+      ],
+      "indicaciones": "Betalactámico de espectro reducido específico contra Staphylococcus aureus sensible a meticilina y estreptococos.",
+      "posologia_adulto": "500 mg cada 8 horas VO por 7 a 10 días (hasta 14 días en quiste sobreinfectado).",
+      "posologia_pediatrica_texto": "50 a 100 mg/kg/día dividido cada 8 horas VO por 7 a 10 días (máx. 2-3 g/día).",
+      "observaciones": "Administrar 1 hora antes o 2 horas después de las comidas para mejorar absorción. Cefadroxilo 500 mg c/12 h suele preferirse en APS por mejor tolerancia y posología.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 50,
+        "dosis_max_mg_kg": 100,
+        "dosis_max_absoluta_mg": 2000,
+        "frecuencias_horas": [
+          8
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 250 mg / 5 mL",
+            "mg": 250,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "clotrimazol-topico",
+      "principio_activo": "Clotrimazol 1% (Crema)",
+      "generic_en": "clotrimazole",
+      "categoria": "Dermatología (Antifúngico azólico tópico)",
+      "patologias": [
+        "Tinea pedis (Pie de atleta)",
+        "Tinea corporis / cruris",
+        "Candidiasis cutánea / Intertrigo",
+        "Candidiasis genital / Balanitis",
+        "Dermatitis del pañal candidiásica"
+      ],
+      "indicaciones": "Antimicótico tópico de amplio espectro contra dermatofitos (Trichophyton, Microsporum) y levaduras (Candida).",
+      "posologia_adulto": "Aplicar 2 a 3 veces al día cubriendo la lesión y 2 cm de piel sana perilesional por 2 a 4 semanas (1-2 semanas en candidiasis).",
+      "posologia_pediatrica_texto": "Aplicar 2 a 3 veces al día en zona afectada (en dermatitis del pañal puede prepararse en pasta con óxido de zinc).",
+      "observaciones": "Educar al paciente a completar mínimo 2-4 semanas aunque desaparezca el prurito en los primeros días para evitar recaídas.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "terbinafina",
+      "principio_activo": "Terbinafina (Crema 1% / Comprimidos 250 mg)",
+      "generic_en": "terbinafine",
+      "categoria": "Dermatología (Antifúngico alilamina)",
+      "patologias": [
+        "Onicomicosis",
+        "Tinea pedis refractaria / plantar",
+        "Tinea corporis extensa",
+        "Tinea capitis (Trichophyton)"
+      ],
+      "indicaciones": "Antimicótico fungicida de primera línea en onicomicosis por dermatofitos y tiñas resistentes a azoles.",
+      "posologia_adulto": "Tópica (Crema 1%): 1-2 veces al día por 1-2 semanas. Sistémica (Onicomicosis): 250 mg cada 24 horas VO por 6-8 semanas (uñas manos) o 3 a 6 meses (uñas pies); 1 mes en tiña plantar.",
+      "posologia_pediatrica_texto": "Tinea capitis (Trichophyton): < 20 kg: 62,5 mg/día | 20-40 kg: 125 mg/día | > 40 kg: 250 mg/día VO por 4-6 semanas.",
+      "observaciones": "Confirmar onicomicosis con micológico directo/cultivo antes de iniciar terapia oral prolongada. Solicitar transaminasas basales y de control; menor eficacia en Microsporum canis (preferir Griseofulvina).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "griseofulvina",
+      "principio_activo": "Griseofulvina",
+      "generic_en": "griseofulvin",
+      "categoria": "Dermatología / Pediatría (Antifúngico sistémico)",
+      "patologias": [
+        "Tinea capitis (Tiña del cuero cabelludo)",
+        "Infección por Microsporum canis"
+      ],
+      "indicaciones": "Tratamiento sistémico de elección en Chile para Tinea capitis, donde predomina Microsporum canis (contagio desde perros/gatos).",
+      "posologia_adulto": "500 mg cada 12 horas (o 1 g/día) VO por 6 a 8 semanas junto con comidas grasas.",
+      "posologia_pediatrica_texto": "20 a 25 mg/kg/día (formulación micronizada) dividido cada 12 horas VO por 6 a 8 semanas, administrado con alimentos ricos en grasas (leche entera, helado) para mejorar absorción.",
+      "observaciones": "Complementar con shampoo de Ketoconazol 2% o Sulfuro de selenio 2-3 veces/semana para reducir diseminación de esporas y revisar mascotas/convivientes.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 20,
+        "dosis_max_mg_kg": 25,
+        "dosis_max_absoluta_mg": 1000,
+        "frecuencias_horas": [
+          12
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 125 mg / 5 mL",
+            "mg": 125,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión 250 mg / 5 mL",
+            "mg": 250,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "ketoconazol-shampoo",
+      "principio_activo": "Ketoconazol 2% (Shampoo / Crema)",
+      "generic_en": "ketoconazole",
+      "categoria": "Dermatología (Antifúngico azólico)",
+      "patologias": [
+        "Dermatitis seborreica",
+        "Pitiriasis versicolor",
+        "Coadyuvante Tinea capitis"
+      ],
+      "indicaciones": "Antifúngico tópico activo contra Malassezia spp. de primera línea en dermatitis seborreica y pitiriasis versicolor.",
+      "posologia_adulto": "Dermatitis seborreica: lavar cuero cabelludo 2-3 veces/semana dejando actuar 5-10 min antes de enjuagar. Pitiriasis versicolor: aplicar en ducha sobre tronco/cuero cabelludo húmedo por 5-10 min diariamente por 5-14 días.",
+      "posologia_pediatrica_texto": "Niños con dermatitis seborreica / Tinea capitis: shampoo 2% 2-3 veces/semana dejando actuar 5 min (en lactantes con costra láctea preferir vaselina líquida + shampoo neutro).",
+      "observaciones": "No usar ketoconazol oral por riesgo de hepatotoxicidad severa (preferir Fluconazol o Itraconazol si requiere vía sistémica).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "fluconazol",
+      "principio_activo": "Fluconazol",
+      "generic_en": "fluconazole",
+      "categoria": "Antifúngico Triazólico",
+      "patologias": [
+        "Candidiasis vulvovaginal",
+        "Candidiasis orofaríngea",
+        "Pitiriasis versicolor extensa",
+        "Onicomicosis por Candida"
+      ],
+      "indicaciones": "Antifúngico oral de alta biodisponibilidad para candidiasis mucocutánea y micosis superficiales extensas.",
+      "posologia_adulto": "Candidiasis vaginal: 150 mg VO dosis única. Candidiasis orofaríngea: 200 mg día 1, luego 150 mg/día por 14 días. Pitiriasis versicolor: 150 mg/semana por 4 semanas (o 300 mg/semana por 2 semanas).",
+      "posologia_pediatrica_texto": "Candidiasis mucocutánea: 6 mg/kg el día 1, seguido de 3 mg/kg/día VO cada 24 horas por 7 a 14 días (máx. 200-400 mg/día).",
+      "observaciones": "Inhibidor CYP2C9/CYP3A4 y puede prolongar intervalo QTc; revisar interacciones con warfarina, estatinas y antihistamínicos/antiarrítmicos.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 3,
+        "dosis_max_mg_kg": 6,
+        "dosis_max_absoluta_mg": 200,
+        "frecuencias_horas": [
+          24
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 50 mg / 5 mL",
+            "mg": 50,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión 200 mg / 5 mL",
+            "mg": 200,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "nistatina-oral",
+      "principio_activo": "Nistatina (Suspensión Oral 100.000 UI/mL)",
+      "generic_en": "nystatin",
+      "categoria": "Antifúngico Poliénico Tópico/Oral",
+      "patologias": [
+        "Candidiasis orofaríngea (Algorra / Muguet)",
+        "Candidiasis oral post-corticoides inhalados"
+      ],
+      "indicaciones": "Antifúngico no absorbible de acción local en mucosa oral y digestiva.",
+      "posologia_adulto": "4 a 6 mL (400.000 a 600.000 UI) cada 6 horas VO (hacer buches/mantener en boca antes de tragar) por 7 a 14 días.",
+      "posologia_pediatrica_texto": "Lactantes: 1 a 2 mL (100.000-200.000 UI) cada 6 horas (aplicar mitad en cada mejilla tras alimentación) hasta 48 h después de desaparecer lesiones.",
+      "observaciones": "No se absorbe en el tubo digestivo (muy segura en lactantes y embarazo). Tratar también pezones maternos si hay lactancia materna.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "aciclovir",
+      "principio_activo": "Aciclovir",
+      "generic_en": "acyclovir",
+      "categoria": "Antiviral (Herpesvirus)",
+      "patologias": [
+        "Herpes simple labial / genital",
+        "Herpes zóster",
+        "Varicela en grupos de riesgo",
+        "Gingivoestomatitis herpética"
+      ],
+      "indicaciones": "Antiviral análogo de nucleósido contra VHS-1, VHS-2 y Virus Varicela-Zóster (VVZ).",
+      "posologia_adulto": "Herpes simple: 400 mg cada 8 horas VO por 7-10 días (recurrencia: 5 días). Herpes zóster: 800 mg cada 4-5 horas (5 veces al día) VO por 7 a 10 días.",
+      "posologia_pediatrica_texto": "Varicela / Herpes simple: 20 mg/kg/dosis cada 6 horas (4 veces al día) VO por 5 días (máx. 800 mg/dosis). Iniciar dentro de las primeras 24-72 h.",
+      "observaciones": "Mantener buena hidratación oral para evitar cristaluria renal. Ajustar dosis en insuficiencia renal (VFG < 25 mL/min).",
+      "calc_pediatrica": {
+        "tipo": "por_dosis",
+        "dosis_min_mg_kg": 20,
+        "dosis_max_mg_kg": 20,
+        "dosis_max_absoluta_mg": 800,
+        "frecuencias_horas": [
+          6
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 200 mg / 5 mL",
+            "mg": 200,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión 400 mg / 5 mL",
+            "mg": 400,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "valaciclovir",
+      "principio_activo": "Valaciclovir",
+      "generic_en": "valacyclovir",
+      "categoria": "Antiviral (Profármaco de Aciclovir)",
+      "patologias": [
+        "Herpes zóster",
+        "Herpes simple labial / genital",
+        "Supresión herpes recurrente"
+      ],
+      "indicaciones": "Profármaco de aciclovir con mayor biodisponibilidad oral y esquema cada 8-12 h que mejora adherencia frente a aciclovir.",
+      "posologia_adulto": "Herpes zóster: 1 g cada 8 horas VO por 7 a 10 días (iniciar idealmente < 72 h del inicio del rash). Herpes simple: 500 mg a 1 g cada 12 horas VO por 5-10 días.",
+      "posologia_pediatrica_texto": "≥ 12 años (Herpes labial): 2 g c/12 h por 1 día. Varicela ≥ 2 años: 20 mg/kg c/8 h por 5 días (máx. 1 g/dosis).",
+      "observaciones": "Elección en Herpes Zóster ambulatorio por comodidad posológica (cada 8 h vs 5 veces al día). Ajustar en ERC.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "hidrocortisona-topica",
+      "principio_activo": "Hidrocortisona 1% (Crema / Ungüento)",
+      "generic_en": "hydrocortisone topical",
+      "categoria": "Dermatología (Corticoide tópico BAJA potencia)",
+      "patologias": [
+        "Dermatitis atópica leve (cara/pliegues)",
+        "Dermatitis de contacto aguda leve",
+        "Psoriasis inversa (pliegues)",
+        "Dermatitis del pañal inflamatoria"
+      ],
+      "indicaciones": "Corticoide tópico de baja potencia seguro para zonas de piel delgada (cara, párpados, cuello, pliegues, genitales) y lactantes.",
+      "posologia_adulto": "Aplicar una capa fina 2 veces al día por 7 a 14 días (máximo 2 semanas continuas en pliegues/cara).",
+      "posologia_pediatrica_texto": "Aplicar 1 a 2 veces al día por 5 a 10 días en brotes de dermatitis atópica facial o de pliegues.",
+      "observaciones": "En psoriasis inversa usar máximo 2 semanas y luego rotar a Tacrolimus 0,1% ungüento para evitar atrofia cutánea.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "mometasona-topica",
+      "principio_activo": "Mometasona Furoato 0,1% (Crema)",
+      "generic_en": "mometasone",
+      "categoria": "Dermatología (Corticoide tópico MEDIANA-ALTA potencia)",
+      "patologias": [
+        "Dermatitis atópica moderada (tronco/extremidades)",
+        "Dermatitis de contacto liquenificada",
+        "Eccema numular",
+        "Rinitis alérgica (spray nasal)"
+      ],
+      "indicaciones": "Corticoide tópico de potencia media-alta y baja absorción sistémica, de aplicación única diaria en tronco y extremidades.",
+      "posologia_adulto": "Aplicar una capa fina 1 vez al día (o 2 veces/día en lesiones liquenificadas) por 7 a 14 días.",
+      "posologia_pediatrica_texto": "≥ 2 años: aplicar 1 vez al día sobre placas de tronco/extremidades por 5 a 10 días (evitar cara y zona del pañal).",
+      "observaciones": "Su aplicación cada 24 horas mejora adherencia y reduce riesgo de taquifilaxia y efectos adversos locales.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "clobetasol-topico",
+      "principio_activo": "Clobetasol Propionato 0,05% (Crema / Ungüento / Loción)",
+      "generic_en": "clobetasol",
+      "categoria": "Dermatología (Corticoide tópico ALTA/SUPERPOTENTE)",
+      "patologias": [
+        "Psoriasis vulgar en placas",
+        "Psoriasis cuero cabelludo",
+        "Dermatitis de contacto crónica de manos",
+        "Liquen plano"
+      ],
+      "indicaciones": "Corticoide tópico de máxima potencia para piel gruesa (palmas, plantas, cuero cabelludo) y placas hiperqueratósicas.",
+      "posologia_adulto": "Psoriasis placas / manos: aplicar 1 a 2 veces al día (puede asociarse a Ácido Salicílico 2-5% en Novobase II o loción capilar) por 3-4 semanas; al aplanar la placa bajar a 2-3 veces/semana y suspender gradualmente.",
+      "posologia_pediatrica_texto": "Contraindicado en menores de 12 años salvo indicación dermatológica estricta.",
+      "observaciones": "PROHIBIDO en cara, pliegues y genitales. Suspender gradualmente al llegar a fase de mácula para evitar rebote y corticoestropeo (atrofia, telangiectasias, estrías).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "tacrolimus-topico",
+      "principio_activo": "Tacrolimus 0,03% - 0,1% (Ungüento)",
+      "generic_en": "tacrolimus topical",
+      "categoria": "Dermatología (Inhibidor de calcineurina tópico)",
+      "patologias": [
+        "Psoriasis inversa (mantención)",
+        "Dermatitis atópica facial o de pliegues",
+        "Vitiligo facial"
+      ],
+      "indicaciones": "Inmunomodulador tópico ahorrador de corticoides para mantenimiento en zonas de piel delgada sin riesgo de atrofia cutánea.",
+      "posologia_adulto": "Tacrolimus 0,1% ungüento: aplicar 2 veces al día por 2-4 semanas y luego 2-3 veces/semana como terapia proactiva de mantención.",
+      "posologia_pediatrica_texto": "2 a 15 años: usar concentración 0,03% ungüento 2 veces al día.",
+      "observaciones": "Puede producir sensación transitoria de ardor/calor local los primeros días de aplicación. Recomendar fotoprotección.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "adapaleno-topico",
+      "principio_activo": "Adapaleno 0,1% (Gel / Crema)",
+      "generic_en": "adapalene",
+      "categoria": "Dermatología (Retinoide tópico)",
+      "patologias": [
+        "Acné comedoniano",
+        "Acné inflamatorio leve a moderado (base)"
+      ],
+      "indicaciones": "Retinoide tópico de elección como base del tratamiento de todo acné (comedoniano e inflamatorio).",
+      "posologia_adulto": "Aplicar cantidad tamaño arveja en toda la cara en la noche sobre piel seca. Iniciar 2-3 noches/semana por 3-4 semanas hasta tolerar uso nocturno diario.",
+      "posologia_pediatrica_texto": "Adolescentes ≥ 12 años: igual esquema progresivo nocturno.",
+      "observaciones": "Produce irritación/descamación inicial; acompañar de hidratante facial no comedogénico y bloqueador solar FPS 50+ en la mañana. Evitar contorno de ojos y embarazo.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "peroxido-benzoilo",
+      "principio_activo": "Peróxido de Benzoilo 2,5% - 5% (Gel)",
+      "generic_en": "benzoyl peroxide",
+      "categoria": "Dermatología (Queratolítico / Bactericida antiacné)",
+      "patologias": [
+        "Acné inflamatorio leve a moderado"
+      ],
+      "indicaciones": "Agente bactericida contra Cutibacterium acnes y antiinflamatorio que no genera resistencia bacteriana.",
+      "posologia_adulto": "Aplicar 1 vez al día (mañana o alternando noches con retinoide) sobre zonas afectadas; iniciar en días alternos según tolerancia.",
+      "posologia_pediatrica_texto": "Adolescentes ≥ 12 años: igual esquema.",
+      "observaciones": "Siempre asociar a antibióticos tópicos/orales en acné para prevenir resistencia bacteriana. Advertir que decolora toallas, sábanas y ropa de color.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "doxiciclina",
+      "principio_activo": "Doxiciclina",
+      "generic_en": "doxycycline",
+      "categoria": "Antibiótico / Dermatología (Tetraciclina)",
+      "patologias": [
+        "Acné inflamatorio moderado-severo",
+        "Rosácea pápulo-pustulosa",
+        "Uretritis no gonocócica / Chlamydia",
+        "Alergia a penicilina en sífilis"
+      ],
+      "indicaciones": "Tetraciclina de elección en acné inflamatorio moderado (efecto antiinflamatorio y antimicrobiano), rosácea e infecciones atípicas.",
+      "posologia_adulto": "Acné / Rosácea: 100 mg cada 24 horas VO por máximo 3 meses (siempre junto a retinoide tópico + peróxido de benzoilo). Uretritis / Chlamydia: 100 mg c/12 h por 7 días. Alergia penicilina en sífilis: 100 mg c/12 h por 14 días.",
+      "posologia_pediatrica_texto": "≥ 8 años: 2 a 4 mg/kg/día dividido c/12-24 h (máx. 200 mg/día).",
+      "observaciones": "CONTRAINDICADA en embarazo, lactancia y menores de 8 años. Tomar con abundante agua en posición erguida (evita esofagitis por píldora) y usar fotoprotección por fotosensibilidad.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "permetrina-5",
+      "principio_activo": "Permetrina 5% (Crema / Loción)",
+      "generic_en": "permethrin",
+      "categoria": "Dermatología (Escabicida / Antiparasitario tópico)",
+      "patologias": [
+        "Escabiosis (Sarna)",
+        "Pediculosis capitis (al 1%)"
+      ],
+      "indicaciones": "Escabicida tópico de primera línea (esquema 3-4-3 en Chile) para Sarcoptes scabiei.",
+      "posologia_adulto": "Aplicar desde el cuello hasta la planta de los pies en la noche sobre piel limpia y seca, dejar actuar 8 a 12 horas y bañar en la mañana. Esquema 3-4-3: aplicar 3 noches seguidas, descansar 4 días y repetir 3 noches seguidas.",
+      "posologia_pediatrica_texto": "Segura desde los 2 meses de edad: mismo esquema (en lactantes menores de 2 años incluir cuero cabelludo y cara respetando ojos y boca).",
+      "observaciones": "Tratar simultáneamente a TODOS los contactos estrechos/intradomiciliarios aunque estén asintomáticos, y lavar o aislar en bolsa cerrada por 72 h toda la ropa de cama y vestir.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "imiquimod-topico",
+      "principio_activo": "Imiquimod 5% (Crema)",
+      "generic_en": "imiquimod",
+      "categoria": "Dermatología (Inmunomodulador tópico)",
+      "patologias": [
+        "Condilomas acuminados (verrugas genitales VPH)",
+        "Queratosis actínicas múltiples",
+        "Carcinoma basocelular superficial pequeño"
+      ],
+      "indicaciones": "Modificador de la respuesta inmune local para verrugas anogenitales y lesiones actínicas.",
+      "posologia_adulto": "Condilomas: aplicar capa fina 3 noches a la semana (ej. Lunes-Miércoles-Viernes) antes de dormir, lavar con agua y jabón a las 6-10 horas, por hasta 16 semanas. Queratosis actínicas: 3 veces/semana por 12-16 semanas.",
+      "posologia_pediatrica_texto": "Uso por especialista.",
+      "observaciones": "Produce eritema, erosión y ardor local esperables por activación inmune. Puede debilitar preservativos y diafragmas de látex.",
+      "calc_pediatrica": null
     }
   ],
   "anamnesis": [
