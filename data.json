@@ -2503,6 +2503,300 @@
       "posologia_pediatrica_texto": "Uso por especialista.",
       "observaciones": "Produce eritema, erosión y ardor local esperables por activación inmune. Puede debilitar preservativos y diafragmas de látex.",
       "calc_pediatrica": null
+    },
+    {
+      "id": "haloperidol",
+      "principio_activo": "Haloperidol",
+      "generic_en": "haloperidol",
+      "categoria": "Salud Mental (Antipsicótico típico alta potencia)",
+      "patologias": [
+        "Agitación psicomotora aguda",
+        "Delirium hiperactivo",
+        "Psicosis aguda",
+        "Esquizofrenia",
+        "Manía aguda"
+      ],
+      "indicaciones": "Antipsicótico típico bloqueador D2 de alta potencia de primera línea en agitación psicomotora severa, delirium hiperactivo y psicosis aguda en urgencias.",
+      "posologia_adulto": "Agitación aguda / Delirium: 2,5 a 5 mg IM o EV lento (en adulto mayor o frágil iniciar 0,5-2 mg); repetir cada 30-60 min según respuesta (máx. 10-20 mg/día). Oral: 1 a 5 mg cada 8-12 horas VO.",
+      "posologia_pediatrica_texto": "Agitación severa (uso por especialista): 0,025 a 0,05 mg/kg/dosis IM/VO (máx. 2,5-5 mg).",
+      "observaciones": "Alto riesgo de síntomas extrapiramidales (distonía aguda en primeras horas, acatisia, parkinsonismo) y prolongación del intervalo QTc (realizar ECG basal si uso EV). Contraindicado en enfermedad de Parkinson y demencia con cuerpos de Lewy.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "clorpromazina",
+      "principio_activo": "Clorpromazina",
+      "generic_en": "chlorpromazine",
+      "categoria": "Salud Mental (Antipsicótico típico baja potencia)",
+      "patologias": [
+        "Agitación psicomotora",
+        "Esquizofrenia",
+        "Psicosis aguda",
+        "Hipo incoercible"
+      ],
+      "indicaciones": "Antipsicótico típico de baja potencia D2 con marcado efecto sedante por bloqueo histaminérgico H1 y alfa-1 adrenérgico.",
+      "posologia_adulto": "Agitación aguda: 25 a 50 mg IM profundo (paciente en decúbito por riesgo de hipotensión ortostática). Oral: 25 a 100 mg cada 8 horas VO.",
+      "posologia_pediatrica_texto": "0,5 mg/kg/dosis VO/IM cada 6-8 horas (uso por especialista).",
+      "observaciones": "Menor riesgo de extrapiramidalismo que haloperidol, pero alto riesgo de hipotensión ortostática severa (vigilar PA en decúbito y de pie), sedación profunda y efectos anticolinérgicos.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "risperidona",
+      "principio_activo": "Risperidona",
+      "generic_en": "risperidone",
+      "categoria": "Salud Mental (Antipsicótico atípico)",
+      "patologias": [
+        "Esquizofrenia",
+        "Trastorno bipolar (manía)",
+        "Agitación / Agresividad en demencia",
+        "Irritabilidad en TEA",
+        "Trastorno límite de personalidad (impulsividad)"
+      ],
+      "indicaciones": "Antipsicótico atípico (antagonista 5-HT2A / D2) de primera línea en primer episodio psicótico, esquizofrenia y agitación severa en demencia.",
+      "posologia_adulto": "Esquizofrenia / Psicosis: iniciar 1-2 mg/día VO; titular hasta 2-6 mg/día (en 1-2 tomas). Agitación en demencia / adulto mayor: 0,5 a 1 mg en la noche VO (máx. 2 mg/día por tiempo acotado).",
+      "posologia_pediatrica_texto": "Irritabilidad en TEA (≥ 5 años): iniciar 0,25 mg/día (< 20 kg) o 0,5 mg/día (≥ 20 kg); rango habitual 0,5-2 mg/día.",
+      "observaciones": "Es el antipsicótico atípico que más eleva prolactina (galactorrea, amenorrea) y puede producir extrapiramidalismo en dosis > 4-6 mg/día.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "olanzapina",
+      "principio_activo": "Olanzapina",
+      "generic_en": "olanzapine",
+      "categoria": "Salud Mental (Antipsicótico atípico)",
+      "patologias": [
+        "Esquizofrenia",
+        "Episodio maníaco agudo",
+        "Agitación psicomotora",
+        "Depresión bipolar (asociada a fluoxetina)"
+      ],
+      "indicaciones": "Antipsicótico atípico de alta eficacia en esquizofrenia y manía aguda, con presentación oral, bucodispersable e intramuscular de acción rápida.",
+      "posologia_adulto": "Agitación aguda: 5 a 10 mg IM (no combinar con benzodiacepinas IM en la misma hora por riesgo de depresión cardiorrespiratoria). Oral: iniciar 5-10 mg/día en la noche; rango 10-20 mg/día.",
+      "posologia_pediatrica_texto": "Adolescentes ≥ 13 años: iniciar 2,5-5 mg/día VO; rango 10 mg/día.",
+      "observaciones": "Alto riesgo de síndrome metabólico (aumento marcado de peso, dislipidemia e hiperglicemia); controlar peso, glicemia y perfil lipídico periódicamente. Evitar en demencia con riesgo anticolinérgico.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "aripiprazol",
+      "principio_activo": "Aripiprazol",
+      "generic_en": "aripiprazole",
+      "categoria": "Salud Mental (Antipsicótico atípico agonista parcial D2)",
+      "patologias": [
+        "Esquizofrenia",
+        "Trastorno bipolar (manía y mantención)",
+        "Depresión resistente (coadyuvante)",
+        "Irritabilidad en TEA"
+      ],
+      "indicaciones": "Antipsicótico atípico agonista parcial D2/5-HT1A con bajo perfil metabólico y sin hiperprolactinemia.",
+      "posologia_adulto": "Esquizofrenia / Bipolar: 10 a 15 mg cada 24 horas VO en la mañana (máx. 30 mg/día). Coadyuvante en depresión mayor: 2 a 5 mg/día VO.",
+      "posologia_pediatrica_texto": "Adolescentes ≥ 13 años: iniciar 2 mg/día y titular hasta 10 mg/día VO.",
+      "observaciones": "Puede provocar acatisia (inquietud motora interna) al inicio del tratamiento, pero presenta mínimo aumento de peso y mínima sedación.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "clozapina",
+      "principio_activo": "Clozapina",
+      "generic_en": "clozapine",
+      "categoria": "Salud Mental (Antipsicótico atípico - Esquizofrenia resistente)",
+      "patologias": [
+        "Esquizofrenia refractaria (falla a ≥ 2 antipsicóticos)",
+        "Esquizofrenia con alto riesgo suicida",
+        "Psicosis en enfermedad de Parkinson"
+      ],
+      "indicaciones": "Antipsicótico de máxima eficacia reservado para esquizofrenia resistente a tratamiento y reducción de conducta suicida.",
+      "posologia_adulto": "Titulación lenta obligatoria: iniciar 12,5 mg 1-2 veces/día, subir 25-50 mg/día según tolerancia hasta rango terapéutico 300-450 mg/día (máx. 900 mg/día).",
+      "posologia_pediatrica_texto": "Uso exclusivo por psiquiatría infanto-juvenil.",
+      "observaciones": "Riesgo de agranulocitosis/neutropenia severa (exige hemograma con RAN semanal las primeras 18 semanas, luego quincenal/mensual), miocarditis, convulsiones dosis-dependientes, sialorrea e íleo paralítico.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "carbonato-litio",
+      "principio_activo": "Carbonato de Litio",
+      "generic_en": "lithium carbonate",
+      "categoria": "Salud Mental (Estabilizador del ánimo)",
+      "patologias": [
+        "Trastorno afectivo bipolar (manía y mantención)",
+        "Profilaxis de suicidio en trastornos del ánimo",
+        "Depresión unipolar resistente (potenciación)"
+      ],
+      "indicaciones": "Estabilizador del ánimo gold standard en trastorno bipolar tipo I/II con efecto demostrado en reducción de suicidio.",
+      "posologia_adulto": "Iniciar 300 mg cada 12 horas VO; ajustar según litemia valle (12 h post-última dosis) hasta lograr rango terapéutico 0,6-1,0 mEq/L en mantención (0,8-1,2 mEq/L en manía aguda). Habitual: 600-1200 mg/día.",
+      "posologia_pediatrica_texto": "Adolescentes ≥ 12 años: 600 a 1200 mg/día guiado por litemia.",
+      "observaciones": "Estrecho margen terapéutico (> 1,5 mEq/L tóxico: temblor grueso, ataxia, disartria, confusión, arritmias). Precipitan toxicidad: AINEs, IECA/ARA-II, tiazidas y deshidratación. Monitorizar litemia, TSH y creatinina cada 3-6 meses.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "acido-valproico",
+      "principio_activo": "Ácido Valproico / Valproato de Sodio",
+      "generic_en": "valproic acid",
+      "categoria": "Salud Mental / Neurología (Estabilizador del ánimo / Anticonvulsivante)",
+      "patologias": [
+        "Trastorno bipolar (manía aguda y episodios mixtos)",
+        "Epilepsia generalizada y focal",
+        "Profilaxis de migraña"
+      ],
+      "indicaciones": "Estabilizador del ánimo de primera línea en manía aguda, cicladores rápidos o episodios mixtos.",
+      "posologia_adulto": "Iniciar 250 mg cada 8-12 horas VO; titular hasta 750-1500 mg/día (rango 20-30 mg/kg/día; nivel plasmático objetivo 50-100 mcg/mL).",
+      "posologia_pediatrica_texto": "Epilepsia: iniciar 10-15 mg/kg/día dividido c/8-12 h; titular hasta 20-40 mg/kg/día.",
+      "observaciones": "TERATOGÉNICO MAYOR (defectos del tubo neural, malformaciones y deterioro cognitivo fetal): contraindicado en embarazo y evitar en mujeres en edad fértil sin anticoncepción altamente efectiva. Vigilar hepatotoxicidad, trombocitopenia y aumento de peso.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "lamotrigina",
+      "principio_activo": "Lamotrigina",
+      "generic_en": "lamotrigine",
+      "categoria": "Salud Mental / Neurología (Estabilizador del ánimo / Anticonvulsivante)",
+      "patologias": [
+        "Depresión bipolar (mantención y prevención de recaídas)",
+        "Epilepsia focal y generalizada"
+      ],
+      "indicaciones": "Estabilizador del ánimo preferente en el polo depresivo del trastorno bipolar tipo I y II.",
+      "posologia_adulto": "Titulación MUY lenta obligatoria: 25 mg/día por 2 semanas -> 50 mg/día por 2 semanas -> 100 mg/día semana 5 -> dosis habitual 100-200 mg/día VO (reducir dosis a la mitad si toma ácido valproico).",
+      "posologia_pediatrica_texto": "Titulación escalonada según peso y comedicación (uso por especialista).",
+      "observaciones": "Riesgo de Síndrome de Stevens-Johnson (SJS) y NET si se titula rápido o se asocia a valproato sin ajustar dosis. Suspender de inmediato ante cualquier exantema febril o compromiso de mucosas.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "mirtazapina",
+      "principio_activo": "Mirtazapina",
+      "generic_en": "mirtazapine",
+      "categoria": "Salud Mental (Antidepresivo noradrenérgico y serotoninérgico - NaSSA)",
+      "patologias": [
+        "Trastorno depresivo mayor con insomnio e hiporexia",
+        "Depresión en adulto mayor o paciente oncológico"
+      ],
+      "indicaciones": "Antidepresivo atípico sedante y orexígeno, ideal cuando coexiste insomnio marcado o pérdida de peso.",
+      "posologia_adulto": "Iniciar 15 mg en la noche VO (30 min antes de acostarse); rango terapéutico 15 a 45 mg/día en toma única nocturna.",
+      "posologia_pediatrica_texto": "No aprobada de rutina en menores de 18 años.",
+      "observaciones": "A dosis bajas (7,5-15 mg) predomina el bloqueo H1 (más sedación); a dosis mayores (30-45 mg) aumenta el efecto noradrenérgico. Produce aumento de apetito y peso, sin disfunción sexual relevante.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "bupropion",
+      "principio_activo": "Bupropión (Liberación Prolongada XL)",
+      "generic_en": "bupropion",
+      "categoria": "Salud Mental (Antidepresivo NDRI)",
+      "patologias": [
+        "Trastorno depresivo mayor (inhibición psicomotora / fatiga)",
+        "Cese del hábito tabáquico",
+        "Disfunción sexual inducida por ISRS"
+      ],
+      "indicaciones": "Antidepresivo inhibidor de recaptación de noradrenalina y dopamina sin sedación, sin aumento de peso y sin disfunción sexual.",
+      "posologia_adulto": "Depresión: iniciar 150 mg cada 24 horas VO en la mañana; puede aumentarse a 300 mg/día tras 1-2 semanas. Tabaquismo: 150 mg/día por 3 días, luego 150 mg c/12 h por 7-12 semanas.",
+      "posologia_pediatrica_texto": "No aprobado de rutina en menores de 18 años.",
+      "observaciones": "CONTRAINDICADO en antecedentes de convulsiones, bulimia o anorexia nerviosa (disminuye umbral convulsivo) y abandono brusco de alcohol/benzodiacepinas. Administrar en la mañana para evitar insomnio.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "duloxetina",
+      "principio_activo": "Duloxetina",
+      "generic_en": "duloxetine",
+      "categoria": "Salud Mental / Dolor (Antidepresivo dual IRSN)",
+      "patologias": [
+        "Trastorno depresivo mayor",
+        "Trastorno de ansiedad generalizada",
+        "Neuropatía diabética dolorosa",
+        "Fibromialgia",
+        "Dolor musculoesquelético crónico"
+      ],
+      "indicaciones": "Inhibidor dual de recaptación de serotonina y noradrenalina útil cuando coexisten síntomas anímicos/ansiosos y dolor neuropático o fibromialgia.",
+      "posologia_adulto": "Iniciar 30 mg cada 24 horas VO con comidas por 7 días; aumentar a dosis habitual de 60 mg/día (máx. 120 mg/día).",
+      "posologia_pediatrica_texto": "TAG (7-17 años): iniciar 30 mg/día VO (rango 30-60 mg/día).",
+      "observaciones": "Evitar en hepatopatía crónica, consumo excesivo de alcohol y VFG < 30 mL/min. Suspender gradualmente para evitar síndrome de discontinuación.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "trazodona",
+      "principio_activo": "Trazodona",
+      "generic_en": "trazodone",
+      "categoria": "Salud Mental (Antidepresivo SARI / Hipnótico no BZD)",
+      "patologias": [
+        "Insomnio secundario a depresión o ISRS",
+        "Agitación nocturna en adulto mayor"
+      ],
+      "indicaciones": "Modulador serotoninérgico usado frecuentemente en dosis bajas como coadyuvante hipnótico sin potencial de dependencia de benzodiacepinas.",
+      "posologia_adulto": "Insomnio: 25 a 100 mg en la noche VO (30 min antes de dormir). Antidepresivo: 150 a 300 mg/día dividido.",
+      "posologia_pediatrica_texto": "No recomendado de rutina en pediatría.",
+      "observaciones": "Puede causar hipotensión ortostática (bloqueo alfa-1), somnolencia matinal y priapismo (infrecuente pero urgencia urológica).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "amitriptilina",
+      "principio_activo": "Amitriptilina",
+      "generic_en": "amitriptyline",
+      "categoria": "Salud Mental / Neurología (Antidepresivo tricíclico)",
+      "patologias": [
+        "Dolor neuropático",
+        "Profilaxis de migraña / Cefalea tensional crónica",
+        "Fibromialgia",
+        "Depresión"
+      ],
+      "indicaciones": "Antidepresivo tricíclico utilizado principalmente en dosis bajas para dolor neuropático y profilaxis de cefaleas.",
+      "posologia_adulto": "Dolor neuropático / Migraña: iniciar 12,5 a 25 mg en la noche VO; titular lentamente hasta 25-75 mg/día.",
+      "posologia_pediatrica_texto": "No recomendada en menores de 12 años.",
+      "observaciones": "Fuerte efecto anticolinérgico (boca seca, constipación, retención urinaria, visión borrosa), sedación e hipotensión ortostática. EVITAR en adulto mayor (criterios de Beers) y peligroso en sobredosis (cardiotoxicidad/ensanchamiento QRS).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "diazepam",
+      "principio_activo": "Diazepam",
+      "generic_en": "diazepam",
+      "categoria": "Salud Mental / Urgencia (Benzodiacepina acción larga)",
+      "patologias": [
+        "Síndrome de privación alcohólica (Delirium tremens)",
+        "Agitación psicomotora",
+        "Estatus epiléptico (rectal / EV)",
+        "Espasmo muscular severo"
+      ],
+      "indicaciones": "Benzodiacepina de vida media prolongada y metabolitos activos, de elección en abstinencia alcohólica y convulsiones sin vía venosa (vía rectal).",
+      "posologia_adulto": "Privación alcohólica: 5 a 10 mg VO o EV lento según escala CIWA-Ar. Agitación: 5 a 10 mg VO/EV lento.",
+      "posologia_pediatrica_texto": "Crisis convulsiva sin acceso EV: 0,2 a 0,5 mg/kg vía rectal (máx. 10 mg) o 0,2 mg/kg EV lento.",
+      "observaciones": "NO administrar vía intramuscular (absorción errática y dolorosa; usar Lorazepam o Midazolam IM). En daño hepático avanzado preferir Lorazepam por no tener metabolitos activos hepáticos.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "midazolam",
+      "principio_activo": "Midazolam",
+      "generic_en": "midazolam",
+      "categoria": "Urgencia / Salud Mental (Benzodiacepina acción ultracorta)",
+      "patologias": [
+        "Agitación psicomotora severa (IM)",
+        "Crisis convulsiva sin acceso venoso (IM/IN)",
+        "Sedación para procedimientos"
+      ],
+      "indicaciones": "Benzodiacepina hidrosoluble de inicio rápido por vía intramuscular, intranasal o endovenosa.",
+      "posologia_adulto": "Agitación psicomotora severa: 5 mg IM (2,5 mg en adulto mayor o bajo peso; frecuentemente asociado a Haloperidol 5 mg IM en contención farmacológica).",
+      "posologia_pediatrica_texto": "Crisis convulsiva sin vía EV: 0,2 mg/kg IM o intranasal (máx. 10 mg).",
+      "observaciones": "Vigilar saturación de oxígeno y frecuencia respiratoria (riesgo de depresión respiratoria, especialmente si hay consumo reciente de alcohol u opioides).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "zopiclona",
+      "principio_activo": "Zopiclona",
+      "generic_en": "zopiclone",
+      "categoria": "Salud Mental (Hipnótico no benzodiacepínico - Fármaco Z)",
+      "patologias": [
+        "Insomnio agudo / de conciliación y mantenimiento"
+      ],
+      "indicaciones": "Hipnótico agonista selectivo de receptores GABA-A (subunidad alfa-1) para manejo acotado del insomnio primario o situacional.",
+      "posologia_adulto": "3,75 a 7,5 mg VO inmediatamente antes de acostarse (3,75 mg en adulto mayor o insuficiencia hepática) por máximo 2 a 4 semanas.",
+      "posologia_pediatrica_texto": "No indicada en menores de 18 años.",
+      "observaciones": "Efecto adverso clásico: sabor metálico o amargo al despertar. Riesgo de tolerancia, dependencia, caídas nocturnas y parasomnias complejas si se usa de forma crónica.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "clorfenamina-distonia",
+      "principio_activo": "Biperideno (Anticolinérgico Antiparkinsoniano)",
+      "generic_en": "biperiden",
+      "categoria": "Salud Mental / Urgencia (Anticolinérgico central)",
+      "patologias": [
+        "Distonía aguda inducida por antipsicóticos",
+        "Parkinsonismo medicamentoso",
+        "Acatisia / Extrapiramidalismo"
+      ],
+      "indicaciones": "Anticolinérgico muscarínico de elección para revertir rápidamente reacciones extrapiramidales agudas (crisis oculógiras, tortícolis, trismus) secundarias a haloperidol o metoclopramida.",
+      "posologia_adulto": "Distonía aguda: 2 a 5 mg IM o EV lento (repite a los 30 min si es necesario; máx. 10-20 mg/día). Mantención oral: 2 mg cada 8-12 horas VO.",
+      "posologia_pediatrica_texto": "Distonía aguda medicamentosa: 0,04 mg/kg IM/EV lento (1-3 años: 1 mg | 3-10 años: 2 mg).",
+      "observaciones": "No usar de forma profiláctica rutinaria con antipsicóticos (empeora deterioro cognitivo y aumenta riesgo de discinesia tardía); reservar para tratamiento de síntomas extrapiramidales manifiestos.",
+      "calc_pediatrica": null
     }
   ],
   "anamnesis": [
