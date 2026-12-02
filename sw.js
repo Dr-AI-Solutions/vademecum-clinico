@@ -2,8 +2,8 @@
    Service Worker — Vademécum Clínico (GitHub Pages Offline-First)
    ========================================================================== */
 
-const CACHE_STATIC = 'vademecum-static-v1';
-const CACHE_DATA = 'vademecum-data-v1';
+const CACHE_STATIC = 'vademecum-static-v2';
+const CACHE_DATA = 'vademecum-data-v2';
 
 const STATIC_ASSETS = [
   './',
@@ -18,18 +18,6 @@ self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const staticCache = await caches.open(CACHE_STATIC);
     await staticCache.addAll(STATIC_ASSETS);
-
-    // Precarga opcional de data.json para tener respaldo offline desde la primera visita
-    try {
-      const dataCache = await caches.open(CACHE_DATA);
-      const dataResp = await fetch('./data.json', { cache: 'no-cache' });
-      if (dataResp.ok) {
-        await dataCache.put('./data.json', dataResp);
-      }
-    } catch {
-      // Si se instala sin red, se omitirá hasta el próximo fetch exitoso
-    }
-
     await self.skipWaiting();
   })());
 });
@@ -53,25 +41,9 @@ self.addEventListener('fetch', (event) => {
   // No interceptar APIs externas (OpenFDA, GitHub REST API)
   if (url.origin !== self.location.origin) return;
 
-  // Estrategia Network-First para data.json
-  if (url.pathname.endsWith('/data.json') || url.pathname === '/data.json') {
-    event.respondWith((async () => {
-      const dataCache = await caches.open(CACHE_DATA);
-      try {
-        const networkResp = await fetch(request);
-        if (networkResp && networkResp.ok) {
-          await dataCache.put(request, networkResp.clone());
-        }
-        return networkResp;
-      } catch {
-        const cached = await dataCache.match(request) || await dataCache.match('./data.json');
-        if (cached) return cached;
-        return new Response(JSON.stringify({ error: 'Offline y sin respaldo en caché' }), {
-          status: 503,
-          headers: { 'Content-Type': 'application/json' }
-        });
-      }
-    })());
+  // Nunca cachear ni servir desde caché data.json (app.js maneja respaldo offline en localStorage)
+  if (url.pathname.includes('data.json') || request.url.includes('data.json')) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
   }
 

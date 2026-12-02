@@ -254,7 +254,7 @@ function normalizeRepoJson(json) {
 }
 
 async function fetchRemoteDataJson() {
-  const resp = await fetch('./data.json', { cache: 'no-store' });
+  const resp = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const json = await resp.json();
   return normalizeRepoJson(json);
@@ -305,13 +305,19 @@ async function initDataStore() {
     console.warn('No se pudo cargar data.json remoto:', err);
   }
 
+  const localData = local?.data || null;
   const localUnsynced = local ? Boolean(local.hasUnsyncedChanges) : false;
+  const hasLessDrugsThanRemote = Boolean(
+    remote && localData && (localData.farmacos || []).length < remote.farmacos.length && !localUnsynced
+  );
 
-  if (remote && (!local || !localUnsynced)) {
-    // Prioridad al repositorio: actualización silenciosa cuando no hay cambios locales pendientes
-    const localCache = local?.data?.interacciones_cache || {};
+  if (remote && (!local || !localUnsynced || hasLessDrugsThanRemote)) {
+    // Prioridad al repositorio: reemplazar completamente fármacos y plantillas cuando no hay ediciones locales pendientes
+    const localCache = localData?.interacciones_cache || {};
     state.data = {
       ...remote,
+      farmacos: [...remote.farmacos],
+      anamnesis: [...remote.anamnesis],
       interacciones_cache: {
         ...remote.interacciones_cache,
         ...localCache
@@ -2436,24 +2442,39 @@ function initSettingsModule() {
 
   document.getElementById('resetLocalChangesBtn')?.addEventListener('click', async () => {
     const msg = state.hasUnsyncedChanges
-      ? 'Tienes ediciones locales sin sincronizar. ¿Descartarlas y recargar directamente desde el repositorio?'
-      : '¿Recargar la base directamente desde el repositorio?';
+      ? 'Tienes ediciones locales sin sincronizar. ¿Forzar limpieza total de caché/SW y recargar desde data.json del repositorio?'
+      : '¿Forzar limpieza de caché y recargar directamente desde data.json del repositorio?';
     if (!confirm(msg)) return;
     try {
-      const remote = await fetchLatestRepoData();
-      state.data = remote;
+      if ('serviceWorker' in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((reg) => reg.unregister()));
+      }
+      if ('caches' in window) {
+        const cacheKeys = await caches.keys();
+        await Promise.all(cacheKeys.map((key) => caches.delete(key)));
+      }
+      localStorage.removeItem(STORAGE_STATE_KEY);
+
+      const remote = await fetchRemoteDataJson();
+      state.data = {
+        ...remote,
+        farmacos: [...remote.farmacos],
+        anamnesis: [...remote.anamnesis],
+        interacciones_cache: { ...(remote.interacciones_cache || {}) }
+      };
       state.baseIds = {
         farmacos: remote.farmacos.map((f) => f.id),
         anamnesis: remote.anamnesis.map((a) => a.id)
       };
       state.deletedIds = { farmacos: [], anamnesis: [] };
       saveLocalState(false);
-      setTopbarSyncStatus('synced', '✓ Sincronizado en GitHub', 3500);
+      setTopbarSyncStatus('synced', `✓ ${remote.farmacos.length} fármacos cargados`, 4500);
       renderVademecum();
       renderPolyQuickChips();
       renderTemplates();
       refreshSettingsModalView();
-      showToast('Base actualizada desde el repositorio.', 'success');
+      showToast(`✓ ${remote.farmacos.length} fármacos cargados desde el repositorio`, 'success');
     } catch (err) {
       showToast(`No se pudo recargar data.json: ${err.message}`, 'error');
     }

@@ -7,7 +7,15 @@
       "principio_activo": "Paracetamol",
       "generic_en": "acetaminophen",
       "categoria": "Analgésico / Antipirético",
-      "patologias": ["Fiebre", "Dolor leve a moderado", "Cefalea", "Odinofagia", "Lumbago", "Otalgia", "Cuadro respiratorio"],
+      "patologias": [
+        "Fiebre",
+        "Dolor leve a moderado",
+        "Cefalea",
+        "Odinofagia",
+        "Lumbago",
+        "Otalgia",
+        "Cuadro respiratorio"
+      ],
       "indicaciones": "Tratamiento sintomático del dolor leve a moderado y estados febriles.",
       "posologia_adulto": "500 mg a 1000 mg (1 g) cada 6 a 8 horas VO. Dosis máxima: 4 g/día (2 g/día en hepatopatía crónica).",
       "posologia_pediatrica_texto": "10 a 15 mg/kg/dosis cada 6 a 8 horas VO (máx. 60 mg/kg/día o 4 g/día).",
@@ -17,11 +25,30 @@
         "dosis_min_mg_kg": 10,
         "dosis_max_mg_kg": 15,
         "dosis_max_absoluta_mg": 1000,
-        "frecuencias_horas": [6, 8],
+        "frecuencias_horas": [
+          6,
+          8
+        ],
         "presentaciones": [
-          { "nombre": "Gotas 100 mg/mL (1 mL = 20 gotas)", "mg": 100, "ml": 1, "es_gotas": true, "gotas_por_ml": 20 },
-          { "nombre": "Jarabe 120 mg / 5 mL", "mg": 120, "ml": 5, "es_gotas": false },
-          { "nombre": "Jarabe 160 mg / 5 mL", "mg": 160, "ml": 5, "es_gotas": false }
+          {
+            "nombre": "Gotas 100 mg/mL (1 mL = 20 gotas)",
+            "mg": 100,
+            "ml": 1,
+            "es_gotas": true,
+            "gotas_por_ml": 20
+          },
+          {
+            "nombre": "Jarabe 120 mg / 5 mL",
+            "mg": 120,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Jarabe 160 mg / 5 mL",
+            "mg": 160,
+            "ml": 5,
+            "es_gotas": false
+          }
         ]
       }
     },
@@ -30,7 +57,14 @@
       "principio_activo": "Ibuprofeno",
       "generic_en": "ibuprofen",
       "categoria": "AINE",
-      "patologias": ["Fiebre", "Dolor inflamatorio", "Odinofagia", "Otitis externa", "Lumbago", "Celulitis"],
+      "patologias": [
+        "Fiebre",
+        "Dolor inflamatorio",
+        "Odinofagia",
+        "Otitis externa",
+        "Lumbago",
+        "Celulitis"
+      ],
       "indicaciones": "Dolor agudo leve a moderado de componente inflamatorio y fiebre.",
       "posologia_adulto": "400 mg cada 8 horas VO (o 600 mg cada 8 horas por periodos cortos). Administrar con alimentos.",
       "posologia_pediatrica_texto": "5 a 10 mg/kg/dosis cada 6 a 8 horas VO en niños > 6 meses (máx. 40 mg/kg/día).",
@@ -40,11 +74,30 @@
         "dosis_min_mg_kg": 5,
         "dosis_max_mg_kg": 10,
         "dosis_max_absoluta_mg": 600,
-        "frecuencias_horas": [6, 8],
+        "frecuencias_horas": [
+          6,
+          8
+        ],
         "presentaciones": [
-          { "nombre": "Suspensión 100 mg / 5 mL", "mg": 100, "ml": 5, "es_gotas": false },
-          { "nombre": "Suspensión Forte 200 mg / 5 mL", "mg": 200, "ml": 5, "es_gotas": false },
-          { "nombre": "Gotas 40 mg/mL (1 mL = 20 gotas)", "mg": 40, "ml": 1, "es_gotas": true, "gotas_por_ml": 20 }
+          {
+            "nombre": "Suspensión 100 mg / 5 mL",
+            "mg": 100,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión Forte 200 mg / 5 mL",
+            "mg": 200,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Gotas 40 mg/mL (1 mL = 20 gotas)",
+            "mg": 40,
+            "ml": 1,
+            "es_gotas": true,
+            "gotas_por_ml": 20
+          }
         ]
       }
     },
@@ -53,7 +106,12 @@
       "principio_activo": "Amoxicilina",
       "generic_en": "amoxicillin",
       "categoria": "Antibiótico (Aminopenicilina)",
-      "patologias": ["Faringoamigdalitis estreptocócica", "Otitis media aguda", "Sinusitis aguda", "NAC"],
+      "patologias": [
+        "Faringoamigdalitis estreptocócica",
+        "Otitis media aguda",
+        "Sinusitis aguda",
+        "NAC"
+      ],
       "indicaciones": "Infecciones bacterianas respiratorias altas y bajas por gérmenes susceptibles.",
       "posologia_adulto": "500 mg cada 8 horas o 875 mg cada 12 horas VO por 7 a 10 días.",
       "posologia_pediatrica_texto": "50 mg/kg/día (faringitis) hasta 80-90 mg/kg/día (OMA / NAC) dividido cada 8 o 12 horas.",
@@ -63,10 +121,23 @@
         "dosis_min_mg_kg": 50,
         "dosis_max_mg_kg": 90,
         "dosis_max_absoluta_mg": 3000,
-        "frecuencias_horas": [8, 12],
+        "frecuencias_horas": [
+          8,
+          12
+        ],
         "presentaciones": [
-          { "nombre": "Suspensión 250 mg / 5 mL", "mg": 250, "ml": 5, "es_gotas": false },
-          { "nombre": "Suspensión 500 mg / 5 mL", "mg": 500, "ml": 5, "es_gotas": false }
+          {
+            "nombre": "Suspensión 250 mg / 5 mL",
+            "mg": 250,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión 500 mg / 5 mL",
+            "mg": 500,
+            "ml": 5,
+            "es_gotas": false
+          }
         ]
       }
     },
@@ -75,7 +146,13 @@
       "principio_activo": "Amoxicilina / Ácido Clavulánico",
       "generic_en": "amoxicillin clavulanate",
       "categoria": "Antibiótico (Betalactámico + Inhibidor)",
-      "patologias": ["Sinusitis bacteriana", "Otitis media refractaria", "Mordeduras", "Exacerbación EPOC", "Celulitis"],
+      "patologias": [
+        "Sinusitis bacteriana",
+        "Otitis media refractaria",
+        "Mordeduras",
+        "Exacerbación EPOC",
+        "Celulitis"
+      ],
       "indicaciones": "Infecciones por bacterias productoras de betalactamasas.",
       "posologia_adulto": "875/125 mg cada 12 horas o 500/125 mg cada 8 horas VO por 7 días (junto con comidas).",
       "posologia_pediatrica_texto": "45 a 90 mg/kg/día (en base a amoxicilina) dividido cada 12 horas.",
@@ -85,10 +162,22 @@
         "dosis_min_mg_kg": 45,
         "dosis_max_mg_kg": 90,
         "dosis_max_absoluta_mg": 2000,
-        "frecuencias_horas": [12],
+        "frecuencias_horas": [
+          12
+        ],
         "presentaciones": [
-          { "nombre": "Suspensión 400/57 mg en 5 mL", "mg": 400, "ml": 5, "es_gotas": false },
-          { "nombre": "Suspensión 600/42.9 mg en 5 mL", "mg": 600, "ml": 5, "es_gotas": false }
+          {
+            "nombre": "Suspensión 400/57 mg en 5 mL",
+            "mg": 400,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión 600/42.9 mg en 5 mL",
+            "mg": 600,
+            "ml": 5,
+            "es_gotas": false
+          }
         ]
       }
     },
@@ -97,7 +186,13 @@
       "principio_activo": "Cefadroxilo",
       "generic_en": "cefadroxil",
       "categoria": "Antibiótico (Cefalosporina 1ª gen)",
-      "patologias": ["ITU baja", "Cistitis aguda", "Celulitis", "Impétigo", "Faringoamigdalitis"],
+      "patologias": [
+        "ITU baja",
+        "Cistitis aguda",
+        "Celulitis",
+        "Impétigo",
+        "Faringoamigdalitis"
+      ],
       "indicaciones": "Infecciones urinarias bajas no complicadas e infecciones de piel y partes blandas.",
       "posologia_adulto": "500 mg cada 12 horas VO por 5 días (ITU) o 7 días (piel y partes blandas).",
       "posologia_pediatrica_texto": "30 mg/kg/día dividido cada 12 horas VO (máx. 2 g/día).",
@@ -107,10 +202,22 @@
         "dosis_min_mg_kg": 30,
         "dosis_max_mg_kg": 30,
         "dosis_max_absoluta_mg": 2000,
-        "frecuencias_horas": [12],
+        "frecuencias_horas": [
+          12
+        ],
         "presentaciones": [
-          { "nombre": "Suspensión 250 mg / 5 mL", "mg": 250, "ml": 5, "es_gotas": false },
-          { "nombre": "Suspensión 500 mg / 5 mL", "mg": 500, "ml": 5, "es_gotas": false }
+          {
+            "nombre": "Suspensión 250 mg / 5 mL",
+            "mg": 250,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión 500 mg / 5 mL",
+            "mg": 500,
+            "ml": 5,
+            "es_gotas": false
+          }
         ]
       }
     },
@@ -119,7 +226,12 @@
       "principio_activo": "Desloratadina",
       "generic_en": "desloratadine",
       "categoria": "Antihistamínico H1 (2ª gen)",
-      "patologias": ["Rinitis alérgica", "Urticaria", "Cuadro respiratorio alto", "Prurito"],
+      "patologias": [
+        "Rinitis alérgica",
+        "Urticaria",
+        "Cuadro respiratorio alto",
+        "Prurito"
+      ],
       "indicaciones": "Alivio sintomático de rinitis alérgica y urticaria sin sedación significativa.",
       "posologia_adulto": "5 mg cada 24 horas VO (en cuadros agudos puede usarse cada 12-24 h según criterio clínico).",
       "posologia_pediatrica_texto": "1-5 años: 1,25 mg (2,5 mL) c/24 h | 6-11 años: 2,5 mg (5 mL) c/24 h | ≥ 12 años: 5 mg c/24 h.",
@@ -131,7 +243,13 @@
       "principio_activo": "Prednisona",
       "generic_en": "prednisone",
       "categoria": "Corticoide sistémico",
-      "patologias": ["Laringitis aguda", "Disfonía", "Crisis asmática", "Exacerbación EPOC", "Reacción alérgica"],
+      "patologias": [
+        "Laringitis aguda",
+        "Disfonía",
+        "Crisis asmática",
+        "Exacerbación EPOC",
+        "Reacción alérgica"
+      ],
       "indicaciones": "Procesos inflamatorios agudos de vía aérea, crisis obstructivas y alergias moderadas.",
       "posologia_adulto": "20 a 40 mg/día VO (ej. 20 mg c/12 h o 40 mg AM) por 3 a 5 días en ciclos cortos.",
       "posologia_pediatrica_texto": "1 a 2 mg/kg/día VO en 1 toma matinal o dividida cada 12 h por 3-5 días (máx. 40-60 mg/día).",
@@ -141,10 +259,23 @@
         "dosis_min_mg_kg": 1,
         "dosis_max_mg_kg": 2,
         "dosis_max_absoluta_mg": 40,
-        "frecuencias_horas": [24, 12],
+        "frecuencias_horas": [
+          24,
+          12
+        ],
         "presentaciones": [
-          { "nombre": "Jarabe 20 mg / 5 mL (4 mg/mL)", "mg": 20, "ml": 5, "es_gotas": false },
-          { "nombre": "Jarabe 5 mg / 5 mL (1 mg/mL)", "mg": 5, "ml": 5, "es_gotas": false }
+          {
+            "nombre": "Jarabe 20 mg / 5 mL (4 mg/mL)",
+            "mg": 20,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Jarabe 5 mg / 5 mL (1 mg/mL)",
+            "mg": 5,
+            "ml": 5,
+            "es_gotas": false
+          }
         ]
       }
     },
@@ -153,7 +284,12 @@
       "principio_activo": "Salbutamol (Inhalador IDM)",
       "generic_en": "albuterol",
       "categoria": "Broncodilatador SABA",
-      "patologias": ["Bronquitis obstructiva", "Crisis asmática", "Exacerbación EPOC", "Sibilancias"],
+      "patologias": [
+        "Bronquitis obstructiva",
+        "Crisis asmática",
+        "Exacerbación EPOC",
+        "Sibilancias"
+      ],
       "indicaciones": "Broncodilatador de rescate en obstrucción bronquial reversible.",
       "posologia_adulto": "2 puff (200 mcg) cada 4-6 horas con aerocámara. En crisis: 4-8 puff cada 20 min por 1 hora.",
       "posologia_pediatrica_texto": "2 puff cada 4-6 horas con aerocámara valvulada. En crisis: 4-6 puff cada 20 min x 3 veces.",
@@ -165,7 +301,12 @@
       "principio_activo": "Diclofenaco Sódico",
       "generic_en": "diclofenac",
       "categoria": "AINE",
-      "patologias": ["Lumbago", "Dolor musculoesquelético", "Cólico renal", "Trauma agudo"],
+      "patologias": [
+        "Lumbago",
+        "Dolor musculoesquelético",
+        "Cólico renal",
+        "Trauma agudo"
+      ],
       "indicaciones": "Dolor agudo musculoesquelético e inflamatorio moderado.",
       "posologia_adulto": "50 mg cada 8 horas VO por 3 a 5 días (máx. 150 mg/día).",
       "posologia_pediatrica_texto": "No recomendado de rutina en pediatría ambulatoria (preferir Ibuprofeno).",
@@ -177,7 +318,11 @@
       "principio_activo": "Ciclobenzaprina",
       "generic_en": "cyclobenzaprine",
       "categoria": "Relajante muscular",
-      "patologias": ["Lumbago", "Contractura muscular", "Cervicalgia"],
+      "patologias": [
+        "Lumbago",
+        "Contractura muscular",
+        "Cervicalgia"
+      ],
       "indicaciones": "Espasmo muscular agudo doloroso asociado a patología musculoesquelética.",
       "posologia_adulto": "5 a 10 mg cada 24 horas en la noche VO por 5 a 7 días (máx. 2-3 semanas).",
       "posologia_pediatrica_texto": "No indicada en menores de 15 años.",
@@ -189,7 +334,12 @@
       "principio_activo": "Metoclopramida",
       "generic_en": "metoclopramide",
       "categoria": "Antiemético / Procinético",
-      "patologias": ["Náuseas", "Vómitos", "Gastroenteritis aguda", "Migraña"],
+      "patologias": [
+        "Náuseas",
+        "Vómitos",
+        "Gastroenteritis aguda",
+        "Migraña"
+      ],
       "indicaciones": "Tratamiento sintomático de náuseas y vómitos agudos.",
       "posologia_adulto": "10 mg cada 8 horas VO (30 min antes de comidas) por máximo 3 a 5 días.",
       "posologia_pediatrica_texto": "Evitar uso rutinario en niños por riesgo de reacciones extrapiramidales (distonía aguda).",
@@ -201,11 +351,591 @@
       "principio_activo": "Cloranfenicol 0,5% Solución Oftálmica",
       "generic_en": "chloramphenicol",
       "categoria": "Antibiótico oftálmico",
-      "patologias": ["Conjuntivitis bacteriana", "Orzuelo", "Blefaritis"],
+      "patologias": [
+        "Conjuntivitis bacteriana",
+        "Orzuelo",
+        "Blefaritis"
+      ],
       "indicaciones": "Infecciones bacterianas superficiales de conjuntiva y párpados.",
       "posologia_adulto": "1 a 2 gotas en ojo afectado cada 6 a 8 horas por 7 días.",
       "posologia_pediatrica_texto": "1 gota en ojo afectado cada 6 a 8 horas por 7 días.",
       "observaciones": "Complementar con aseo ocular frecuente de medial a lateral y compresas tibias en orzuelo.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "sertralina",
+      "principio_activo": "Sertralina",
+      "generic_en": "sertraline",
+      "categoria": "Salud Mental (ISRS)",
+      "patologias": [
+        "Depresión",
+        "Trastorno de ansiedad generalizada",
+        "Trastorno de pánico",
+        "TEPT",
+        "TOC"
+      ],
+      "indicaciones": "Antidepresivo ISRS de primera línea en APS para episodio depresivo y trastornos ansiosos.",
+      "posologia_adulto": "Iniciar con 25-50 mg/día VO en la mañana por 7 días; titular según respuesta cada 2-4 semanas hasta 50-100 mg/día (máx. 200 mg/día).",
+      "posologia_pediatrica_texto": "En TOC/ansiedad > 6 años (uso por especialista): iniciar 25 mg/día (6-12 años) o 50 mg/día (≥ 13 años).",
+      "observaciones": "Efecto clínico tarda 2 a 4 semanas. Vigilar riesgo de síndrome serotoninérgico con tramadol/triptanes y riesgo de sangrado digestivo con AINEs.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "fluoxetina",
+      "principio_activo": "Fluoxetina",
+      "generic_en": "fluoxetine",
+      "categoria": "Salud Mental (ISRS)",
+      "patologias": [
+        "Depresión",
+        "Bulimia nerviosa",
+        "TOC",
+        "Trastorno de pánico"
+      ],
+      "indicaciones": "Antidepresivo ISRS activante de vida media prolongada.",
+      "posologia_adulto": "Iniciar con 20 mg/día VO en la mañana; evaluar respuesta a las 4 semanas (rango 20-60 mg/día).",
+      "posologia_pediatrica_texto": "Depresión ≥ 8 años: iniciar 10 mg/día por 1 semana, luego 20 mg/día VO.",
+      "observaciones": "Vida media larga (no requiere tapering estricto al suspender, pero puede causar insomnio o inquietud inicial). Inhibidor potente CYP2D6.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "escitalopram",
+      "principio_activo": "Escitalopram",
+      "generic_en": "escitalopram",
+      "categoria": "Salud Mental (ISRS)",
+      "patologias": [
+        "Depresión",
+        "Trastorno de ansiedad generalizada",
+        "Trastorno de pánico"
+      ],
+      "indicaciones": "ISRS altamente selectivo con bajo perfil de interacciones farmacológicas.",
+      "posologia_adulto": "Iniciar con 5-10 mg/día VO (mañana o noche); dosis habitual 10 mg/día (máx. 20 mg/día; máx. 10 mg/día en > 65 años).",
+      "posologia_pediatrica_texto": "Adolescentes ≥ 12 años: iniciar 10 mg/día VO (máx. 20 mg/día).",
+      "observaciones": "Puede prolongar intervalo QT en dosis altas o en adulto mayor (no superar 10 mg/día en > 65 años).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "venlafaxina",
+      "principio_activo": "Venlafaxina (Liberación Prolongada)",
+      "generic_en": "venlafaxine",
+      "categoria": "Salud Mental (IRSN)",
+      "patologias": [
+        "Depresión resistente o moderada-severa",
+        "Trastorno de ansiedad generalizada",
+        "Dolor neuropático"
+      ],
+      "indicaciones": "Antidepresivo dual (serotonina y noradrenalina) de segunda línea en APS.",
+      "posologia_adulto": "Iniciar con 37,5-75 mg/día VO con alimentos; titular según respuesta hasta 150-225 mg/día.",
+      "posologia_pediatrica_texto": "No recomendada en menores de 18 años.",
+      "observaciones": "Controlar presión arterial en dosis ≥ 150 mg/día (efecto noradrenérgico). Suspender siempre de forma gradual por síndrome de discontinuación intenso.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "quetiapina",
+      "principio_activo": "Quetiapina",
+      "generic_en": "quetiapine",
+      "categoria": "Salud Mental (Antipsicótico atípico)",
+      "patologias": [
+        "Trastorno bipolar",
+        "Esquizofrenia",
+        "Depresión (coadyuvante)",
+        "Insomnio secundario / Agitación"
+      ],
+      "indicaciones": "Antipsicótico atípico; en dosis bajas tiene efecto antihistamínico sedante.",
+      "posologia_adulto": "Sedación/coadyuvante: 25-50 mg en la noche VO. Depresión bipolar: titular hasta 300 mg/día. Psicosis: 300-800 mg/día.",
+      "posologia_pediatrica_texto": "Uso exclusivo por psiquiatría infanto-juvenil.",
+      "observaciones": "Vigilar hipotensión ortostática al inicio, aumento de peso, glicemia y perfil lipídico en uso crónico.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "clonazepam",
+      "principio_activo": "Clonazepam",
+      "generic_en": "clonazepam",
+      "categoria": "Salud Mental (Benzodiacepina)",
+      "patologias": [
+        "Crisis de pánico",
+        "Ansiedad aguda",
+        "Epilepsia"
+      ],
+      "indicaciones": "Benzodiacepina de vida media larga para control transitorio de ansiedad severa mientras inicia efecto del ISRS.",
+      "posologia_adulto": "0,25 a 0,5 mg cada 12 horas VO (o 0,5 mg nocturno) por periodo acotado (máx. 2-4 semanas) con plan de retiro gradual.",
+      "posologia_pediatrica_texto": "Uso neurológico específico por peso (0,01-0,03 mg/kg/día dividido en 2-3 tomas).",
+      "observaciones": "Riesgo de dependencia, tolerancia, somnolencia y caídas. Evitar en adulto mayor (criterios de Beers) y nunca mezclar con alcohol u opioides.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "losartan",
+      "principio_activo": "Losartán",
+      "generic_en": "losartan",
+      "categoria": "Cardiovascular (ARA-II)",
+      "patologias": [
+        "Hipertensión arterial",
+        "Nefropatía diabética",
+        "Insuficiencia cardíaca"
+      ],
+      "indicaciones": "Antagonista de receptores de angiotensina II de primera línea en HTA y nefroprotección.",
+      "posologia_adulto": "50 mg cada 24 o 12 horas VO (rango 50 a 100 mg/día).",
+      "posologia_pediatrica_texto": "≥ 6 años: 0,7 mg/kg/día una vez al día (máx. 50 mg/día).",
+      "observaciones": "Controlar creatinina y potasio plasmático (ELP) a las 2-4 semanas de inicio o ajuste. Contraindicado en embarazo.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "enalapril",
+      "principio_activo": "Enalapril",
+      "generic_en": "enalapril",
+      "categoria": "Cardiovascular (IECA)",
+      "patologias": [
+        "Hipertensión arterial",
+        "Insuficiencia cardíaca con FE reducida",
+        "Nefropatía diabética"
+      ],
+      "indicaciones": "Inhibidor de la ECA para HTA, insuficiencia cardíaca y protección renal en DM2.",
+      "posologia_adulto": "Iniciar 5-10 mg cada 12-24 horas VO; dosis habitual 10-20 mg cada 12 horas (máx. 40 mg/día).",
+      "posologia_pediatrica_texto": "0,08 mg/kg/día en 1-2 tomas (máx. 5 mg/día inicial).",
+      "observaciones": "Puede producir tos seca (cambiar a Losartán). Vigilar hiperkalemia y creatinina. Contraindicado en embarazo y estenosis bilateral de arteria renal.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "amlodipino",
+      "principio_activo": "Amlodipino",
+      "generic_en": "amlodipine",
+      "categoria": "Cardiovascular (Bloqueador canales de Ca)",
+      "patologias": [
+        "Hipertensión arterial",
+        "Angina estable"
+      ],
+      "indicaciones": "Calcioantagonista dihidropiridínico de acción prolongada.",
+      "posologia_adulto": "5 mg cada 24 horas VO; puede aumentarse a 10 mg cada 24 horas según control de PA.",
+      "posologia_pediatrica_texto": "6-17 años: 2,5 a 5 mg cada 24 horas VO.",
+      "observaciones": "Efecto adverso frecuente: edema maleolar (no responde a diuréticos; disminuye al combinar con IECA/ARA-II o bajar dosis).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "hidroclorotiazida",
+      "principio_activo": "Hidroclorotiazida",
+      "generic_en": "hydrochlorothiazide",
+      "categoria": "Cardiovascular (Diurético tiazídico)",
+      "patologias": [
+        "Hipertensión arterial",
+        "Edema"
+      ],
+      "indicaciones": "Diurético tiazídico usado como monoterapia o combinado en HTA.",
+      "posologia_adulto": "12,5 a 25 mg cada 24 horas VO en la mañana (máx. 50 mg/día).",
+      "posologia_pediatrica_texto": "1 a 2 mg/kg/día dividido cada 12-24 horas VO.",
+      "observaciones": "Pierde eficacia antihipertensiva si VFG < 30 mL/min. Vigilar hipokalemia, hiponatremia e hiperuricemia.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "atorvastatina",
+      "principio_activo": "Atorvastatina",
+      "generic_en": "atorvastatin",
+      "categoria": "Cardiovascular (Estatina)",
+      "patologias": [
+        "Dislipidemia",
+        "Prevención cardiovascular primaria y secundaria",
+        "Diabetes mellitus tipo 2",
+        "Cardiopatía coronaria"
+      ],
+      "indicaciones": "Hipolipemiante de alta potencia para reducción de LDL y riesgo cardiovascular.",
+      "posologia_adulto": "Intensidad moderada: 10-20 mg/día VO. Alta intensidad (prevención secundaria / riesgo alto): 40-80 mg/día VO.",
+      "posologia_pediatrica_texto": "≥ 10 años en hipercolesterolemia familiar: 10-20 mg/día VO.",
+      "observaciones": "Puede tomarse a cualquier hora del día. Solicitar CK y transaminasas solo si hay mialgias intensas o síntomas hepáticos.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "metformina",
+      "principio_activo": "Metformina",
+      "generic_en": "metformin",
+      "categoria": "Endocrino / Metabólico (Biguanida)",
+      "patologias": [
+        "Diabetes mellitus tipo 2",
+        "Resistencia a la insulina",
+        "Prediabetes",
+        "SOP"
+      ],
+      "indicaciones": "Antihiperglucemiante de primera línea en Diabetes Mellitus tipo 2.",
+      "posologia_adulto": "Iniciar 500-850 mg con la cena por 7 días; titular progresivamente hasta 850 mg cada 12 horas o 1000 mg cada 12 horas VO con comidas (máx. 2550 mg/día).",
+      "posologia_pediatrica_texto": "≥ 10 años en DM2: iniciar 500 mg cada 12 horas VO con comidas (máx. 2000 mg/día).",
+      "observaciones": "Ajustar según función renal: si VFG 30-45 mL/min reducir dosis a máx. 1000 mg/día; suspender si VFG < 30 mL/min. Vigilar déficit de vitamina B12 a largo plazo.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "levotiroxina",
+      "principio_activo": "Levotiroxina Sódica",
+      "generic_en": "levothyroxine",
+      "categoria": "Endocrino (Hormona tiroidea)",
+      "patologias": [
+        "Hipotiroidismo",
+        "Hipotiroidismo subclínico"
+      ],
+      "indicaciones": "Terapia de reemplazo hormonal en hipotiroidismo.",
+      "posologia_adulto": "Adulto joven sano: 1,6 mcg/kg/día VO en ayunas. Adulto mayor o cardiópata: iniciar 12,5-25 mcg/día y titular cada 4-6 semanas según TSH.",
+      "posologia_pediatrica_texto": "Variable según edad (ej. 1-5 años: 5-6 mcg/kg/día; 6-12 años: 4-5 mcg/kg/día).",
+      "observaciones": "Tomar estrictamente en ayunas con agua sola, al menos 30-60 min antes del desayuno y separada 4 horas de hierro, calcio u omeprazol.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "omeprazol",
+      "principio_activo": "Omeprazol",
+      "generic_en": "omeprazole",
+      "categoria": "Gastrointestinal (IBP)",
+      "patologias": [
+        "Reflujo gastroesofágico (ERGE)",
+        "Gastritis",
+        "Úlcera péptica",
+        "Gastroprotección por AINEs"
+      ],
+      "indicaciones": "Inhibidor de la bomba de protones para patología ácido-péptica.",
+      "posologia_adulto": "20 mg cada 24 horas VO 30 minutos antes del desayuno (40 mg/día en esofagitis erosiva o erradicación H. pylori).",
+      "posologia_pediatrica_texto": "1 mg/kg/día VO en 1 toma matinal (máx. 20-40 mg/día).",
+      "observaciones": "Reevaluar necesidad en uso crónico (> 8 semanas). Puede reducir absorción de B12, magnesio y levotiroxina.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "azitromicina",
+      "principio_activo": "Azitromicina",
+      "generic_en": "azithromycin",
+      "categoria": "Antibiótico (Macrólido)",
+      "patologias": [
+        "NAC atípica",
+        "Uretritis / Cervicitis",
+        "Faringitis en alérgicos a penicilina",
+        "Coqueluche"
+      ],
+      "indicaciones": "Macrólido de acción prolongada útil en gérmenes atípicos y alergia a betalactámicos.",
+      "posologia_adulto": "500 mg cada 24 horas VO por 3 a 5 días (o 1 g dosis única en uretritis por Chlamydia).",
+      "posologia_pediatrica_texto": "10 mg/kg/día VO cada 24 horas por 3 a 5 días (máx. 500 mg/día).",
+      "observaciones": "Puede prolongar el intervalo QT; precaución en cardiópatas o uso concomitante con escitalopram/quetiapina/amiodarona.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 10,
+        "dosis_max_mg_kg": 10,
+        "dosis_max_absoluta_mg": 500,
+        "frecuencias_horas": [
+          24
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 200 mg / 5 mL",
+            "mg": 200,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "tramadol",
+      "principio_activo": "Tramadol",
+      "generic_en": "tramadol",
+      "categoria": "Analgésico (Opioide débil)",
+      "patologias": [
+        "Dolor moderado a severo",
+        "Lumbago refractario",
+        "Artrosis sintomática"
+      ],
+      "indicaciones": "Analgésico opioide atípico de acción central para dolor moderado que no responde a paracetamol/AINEs.",
+      "posologia_adulto": "50 mg cada 8 horas VO (o 37,5 mg / Paracetamol 325 mg cada 8 horas). Iniciar con dosis bajas (ej. 10-15 gotas = 25-37,5 mg).",
+      "posologia_pediatrica_texto": "No recomendado de rutina en menores de 12 años.",
+      "observaciones": "Alto riesgo de náuseas, mareos, constipación y síndrome serotoninérgico si se combina con ISRS (sertralina, fluoxetina, escitalopram).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "hidrocortisona",
+      "principio_activo": "Hidrocortisona (Sodio Succinato)",
+      "generic_en": "hydrocortisone",
+      "categoria": "Corticoide sistémico (Parenteral)",
+      "patologias": [
+        "Crisis asmática",
+        "Exacerbación EPOC",
+        "Anafilaxia",
+        "Reacción alérgica severa",
+        "Insuficiencia suprarrenal aguda"
+      ],
+      "indicaciones": "Corticoide de acción rápida EV/IM para crisis obstructivas severas y reacciones anafilácticas en polichoque.",
+      "posologia_adulto": "100 a 300 mg EV lento (o IM) dosis inicial de ataque; luego 100 mg cada 6-8 horas según evolución.",
+      "posologia_pediatrica_texto": "4 a 8 mg/kg EV dosis de carga (máx. 250-300 mg), luego 2-4 mg/kg cada 6 horas.",
+      "observaciones": "En anafilaxia es coadyuvante (nunca reemplaza a la adrenalina IM). Puede producir hiperglucemia transitoria.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "betametasona",
+      "principio_activo": "Betametasona",
+      "generic_en": "betamethasone",
+      "categoria": "Corticoide sistémico (Oral / Parenteral)",
+      "patologias": [
+        "Laringitis aguda (Crup)",
+        "Crisis asmática",
+        "Urticaria aguda",
+        "Reacción alérgica"
+      ],
+      "indicaciones": "Corticoide de alta potencia y vida media larga, muy usado en laringitis pediátrica y urgencias.",
+      "posologia_adulto": "4 a 8 mg IM/EV dosis única (ampolla 4 mg/mL) o 0,5-1 mg cada 8-12 horas VO por 3 días.",
+      "posologia_pediatrica_texto": "Laringitis/Crisis: 0,4 a 0,6 mg/kg/día VO (gotas 0,5 mg/mL: 1 mL = 20 gotas -> aprox. 16-24 gotas/kg/día dividido en 2-3 tomas o dosis única).",
+      "observaciones": "En laringitis obstructiva aguda pediátrica suele bastar 1 dosis única (0,4 mg/kg VO o IM).",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 0.4,
+        "dosis_max_mg_kg": 0.6,
+        "dosis_max_absoluta_mg": 8,
+        "frecuencias_horas": [
+          24,
+          12
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Gotas 0,5 mg/mL (1 mL = 20 gotas)",
+            "mg": 0.5,
+            "ml": 1,
+            "es_gotas": true,
+            "gotas_por_ml": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "dexametasona",
+      "principio_activo": "Dexametasona",
+      "generic_en": "dexamethasone",
+      "categoria": "Corticoide sistémico (Oral / Parenteral)",
+      "patologias": [
+        "Laringitis aguda (Crup)",
+        "Crisis asmática",
+        "Náuseas y vómitos",
+        "Edema cerebral",
+        "Faringitis severa"
+      ],
+      "indicaciones": "Corticoide de elección en Crup (laringitis aguda) y crisis asmática moderada-severa.",
+      "posologia_adulto": "4 a 8 mg EV/IM dosis única o cada 12-24 horas.",
+      "posologia_pediatrica_texto": "Laringitis (Crup): 0,15 a 0,6 mg/kg dosis única VO/IM/EV (máx. 10-16 mg).",
+      "observaciones": "Por su larga vida media (36-54 h), una sola dosis cubre todo el episodio agudo de laringitis sin requerir mantenimiento.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "ipratropio",
+      "principio_activo": "Bromuro de Ipratropio",
+      "generic_en": "ipratropium",
+      "categoria": "Inhalador (Anticolinérgico SAMA)",
+      "patologias": [
+        "Exacerbación EPOC",
+        "Crisis asmática moderada-severa",
+        "Bronquitis obstructiva"
+      ],
+      "indicaciones": "Broncodilatador anticolinérgico de acción corta; sinergia con salbutamol en crisis obstructivas.",
+      "posologia_adulto": "Mantenimiento: 2 puff (40 mcg) cada 6-8 h con aerocámara. Crisis/Polichoque: 4-8 puff cada 20 min x 3 veces (o nebulización 0,5 mg = 1 mL cada 20 min x 3 veces).",
+      "posologia_pediatrica_texto": "Crisis moderada-severa: 2-4 puff cada 20 min x 3 veces con aerocámara (o nebulización 0,25 mg < 20 kg / 0,5 mg ≥ 20 kg).",
+      "observaciones": "En crisis asmática moderada-severa se usa solo durante las primeras 1-3 horas junto a salbutamol; luego mantener solo salbutamol.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "budesonida",
+      "principio_activo": "Budesonida (Inhalador IDM)",
+      "generic_en": "budesonide",
+      "categoria": "Inhalador (Corticoide inhalado - CI)",
+      "patologias": [
+        "Asma bronquial",
+        "Bronquitis obstructiva recurrente",
+        "Tos post-infecciosa hiperreactiva"
+      ],
+      "indicaciones": "Corticoide inhalado de mantenimiento en asma persistente y prevención de exacerbaciones.",
+      "posologia_adulto": "200 mcg: 1 a 2 puff cada 12 horas con aerocámara (dosis baja 200-400 mcg/día; media > 400-800 mcg/día).",
+      "posologia_pediatrica_texto": "100 a 200 mcg cada 12 horas con aerocámara valvulada.",
+      "observaciones": "Indicar siempre enjuague bucal con agua tras inhalar para prevenir candidiasis orofaríngea y disfonía.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "fluticasona-salmeterol",
+      "principio_activo": "Fluticasona / Salmeterol (IDM)",
+      "generic_en": "fluticasone salmeterol",
+      "categoria": "Inhalador Combinado (CI + LABA)",
+      "patologias": [
+        "Asma persistente moderada-severa",
+        "EPOC exacerbador"
+      ],
+      "indicaciones": "Terapia combinada de control (corticoide inhalado + broncodilatador de acción prolongada).",
+      "posologia_adulto": "125/25 mcg o 250/25 mcg: 2 puff cada 12 horas con aerocámara.",
+      "posologia_pediatrica_texto": "≥ 4 años (50/25 mcg o 125/25 mcg): 2 puff cada 12 horas con aerocámara.",
+      "observaciones": "No usar como inhalador de rescate en crisis aguda (el salmeterol tiene inicio de acción lento). Enjuagar boca tras usar.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "tiotropio",
+      "principio_activo": "Bromuro de Tiotropio",
+      "generic_en": "tiotropium",
+      "categoria": "Inhalador (Anticolinérgico LAMA)",
+      "patologias": [
+        "EPOC",
+        "Asma severa (terapia adicional)"
+      ],
+      "indicaciones": "Broncodilatador anticolinérgico de acción ultraprolongada (24 h) de primera línea en EPOC.",
+      "posologia_adulto": "HandiHaler 18 mcg: inhalar el contenido de 1 cápsula cada 24 horas (o Respimat 2,5 mcg: 2 puff cada 24 horas).",
+      "posologia_pediatrica_texto": "No indicado en menores de 6 años.",
+      "observaciones": "Advertir al paciente que las cápsulas son para inhalar con el dispositivo y NO se tragan.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "adrenalina",
+      "principio_activo": "Adrenalina (Epinefrina 1 mg/mL)",
+      "generic_en": "epinephrine",
+      "categoria": "Urgencia / Reanimación / Anafilaxia",
+      "patologias": [
+        "Anafilaxia",
+        "Shock anafiláctico",
+        "Laringitis severa (nebulizada)",
+        "Paro cardiorrespiratorio"
+      ],
+      "indicaciones": "Fármaco de primera línea e insustituible en anafilaxia y angioedema con compromiso de vía aérea.",
+      "posologia_adulto": "Anafilaxia: 0,3 a 0,5 mg (0,3-0,5 mL de ampolla 1:1000) IM en cara anterolateral del muslo; repetir cada 5-15 min según respuesta.",
+      "posologia_pediatrica_texto": "Anafilaxia: 0,01 mg/kg (0,01 mL/kg de 1:1000) IM en muslo (máx. 0,3 mg en prepúberes / 0,5 mg adolescentes). Crup severo: 0,5 mL/kg (máx. 5 mL) nebulizada.",
+      "observaciones": "En anafilaxia usar vía INTRAMUSCULAR en muslo (nunca subcutánea ni EV en bolo sin diluir fuera de PCR).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "clorfenamina",
+      "principio_activo": "Clorfenamina Maleato",
+      "generic_en": "chlorpheniramine",
+      "categoria": "Antihistamínico H1 (1ª gen - Urgencia)",
+      "patologias": [
+        "Urticaria aguda",
+        "Reacción alérgica",
+        "Anafilaxia (coadyuvante)",
+        "Prurito agudo"
+      ],
+      "indicaciones": "Antihistamínico parenteral u oral para reacciones alérgicas agudas en polichoque.",
+      "posologia_adulto": "Urgencia: 10 mg EV lento o IM dosis única. Ambulatorio: 4 mg cada 6-8 horas VO por 3-5 días.",
+      "posologia_pediatrica_texto": "0,35 mg/kg/día dividido cada 6-8 horas VO/IM/EV (o 0,1 mg/kg/dosis).",
+      "observaciones": "Produce sedación marcada y efecto anticolinérgico. En anafilaxia es segunda línea después de adrenalina.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "ketoprofeno",
+      "principio_activo": "Ketoprofeno (Parenteral / Oral)",
+      "generic_en": "ketoprofen",
+      "categoria": "AINE (Polichoque)",
+      "patologias": [
+        "Cólico renal",
+        "Lumbago agudo severo",
+        "Dolor agudo moderado-severo",
+        "Trauma musculoesquelético"
+      ],
+      "indicaciones": "Analgésico antiinflamatorio potente de uso frecuente EV/IM en sala de procedimientos.",
+      "posologia_adulto": "Urgencia: 100 mg EV diluido en 100 mL SF a pasar en 20 min (o IM) cada 8-12 h (máx. 200-300 mg/día). Oral: 50-100 mg c/8-12 h.",
+      "posologia_pediatrica_texto": "No recomendado de rutina en pediatría.",
+      "observaciones": "No administrar EV en bolo directo (flebitis). Contraindicado en ERC, úlcera péptica, hemorragia activa y alergia a AINEs.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "metamizol",
+      "principio_activo": "Metamizol Sódico (Dipirona)",
+      "generic_en": "dipyrone",
+      "categoria": "Analgésico / Antipirético / Espasmolítico",
+      "patologias": [
+        "Fiebre alta refractaria",
+        "Dolor visceral / Cólico",
+        "Dolor postoperatorio o agudo"
+      ],
+      "indicaciones": "Analgésico, antipirético y espasmolítico suave para fiebre alta o dolor agudo en polichoque.",
+      "posologia_adulto": "Oral: 300 a 500 mg cada 6-8 horas VO. Urgencia EV/IM: 1 g (ampolla 1 g/2 mL) EV lento diluido cada 8 horas.",
+      "posologia_pediatrica_texto": "10 a 15 mg/kg/dosis cada 6-8 horas VO/EV (supositorios infantiles 250 mg según peso).",
+      "observaciones": "Inyectar EV lentamente para evitar hipotensión aguda. Vigilar riesgo infrecuente de agranulocitosis en uso prolongado.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "pargeverina",
+      "principio_activo": "Pargeverina (Viadil / Antiespasmódico)",
+      "generic_en": "propinox",
+      "categoria": "Antiespasmódico",
+      "patologias": [
+        "Dolor abdominal cólico",
+        "Cólico biliar",
+        "Cólico renal",
+        "Gastroenteritis aguda",
+        "Dismenorrea"
+      ],
+      "indicaciones": "Antiespasmódico musculotrópico y anticolinérgico para dolor tipo cólico visceral.",
+      "posologia_adulto": "Oral: 10 mg (1 comp o 20 gotas) cada 8 horas VO. Urgencia: 1 ampolla (5 mg) EV lento o IM cada 8 horas.",
+      "posologia_pediatrica_texto": "Gotas (5 mg/mL): 1 a 2 gotas/kg/dosis cada 8 horas VO (máx. 20 gotas por toma).",
+      "observaciones": "Precaución en glaucoma de ángulo estrecho, retención urinaria por hiperplasia prostática e íleo paralítico.",
+      "calc_pediatrica": {
+        "tipo": "por_dosis",
+        "dosis_min_mg_kg": 0.25,
+        "dosis_max_mg_kg": 0.5,
+        "dosis_max_absoluta_mg": 10,
+        "frecuencias_horas": [
+          8
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Gotas 5 mg/mL (1 mL = 20 gotas)",
+            "mg": 5,
+            "ml": 1,
+            "es_gotas": true,
+            "gotas_por_ml": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "ondansetron",
+      "principio_activo": "Ondansetrón",
+      "generic_en": "ondansetron",
+      "categoria": "Antiemético (Antagonista 5-HT3)",
+      "patologias": [
+        "Vómitos persistentes",
+        "Gastroenteritis aguda con intolerancia oral",
+        "Hiperémesis"
+      ],
+      "indicaciones": "Antiemético de alta eficacia sin efectos extrapiramidales; ideal para rescatar tolerancia oral en urgencia.",
+      "posologia_adulto": "4 a 8 mg EV lento, IM o VO (comprimido bucodispersable) cada 8 horas.",
+      "posologia_pediatrica_texto": "0,15 mg/kg/dosis VO o EV (máx. 4-8 mg/dosis). Orientativo: 8-15 kg: 2 mg | 15-30 kg: 4 mg | > 30 kg: 4-8 mg.",
+      "observaciones": "Preferido sobre metoclopramida en pediatría por ausencia de distonía. Puede prolongar QT en dosis altas.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "ceftriaxona",
+      "principio_activo": "Ceftriaxona",
+      "generic_en": "ceftriaxone",
+      "categoria": "Antibiótico (Cefalosporina 3ª gen - Parenteral)",
+      "patologias": [
+        "Pielonefritis aguda",
+        "Neumonía (NAC)",
+        "Gonorrea",
+        "Sepsis / Infección bacteriana moderada-severa"
+      ],
+      "indicaciones": "Cefalosporina de amplio espectro EV/IM de administración cada 24 h, clave en polichoque antes de derivar o dar alta supervisada.",
+      "posologia_adulto": "1 a 2 g EV o IM cada 24 horas (en uretritis gonocócica: 500 mg IM dosis única + azitromicina).",
+      "posologia_pediatrica_texto": "50 a 75 mg/kg/día EV/IM cada 24 horas (máx. 2 g/día).",
+      "observaciones": "No mezclar nunca con soluciones que contengan calcio (ej. Ringer Lactato) en la misma vía. No requiere ajuste renal aislado.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "captopril",
+      "principio_activo": "Captopril",
+      "generic_en": "captopril",
+      "categoria": "Cardiovascular (IECA - Urgencia HTA)",
+      "patologias": [
+        "Urgencia hipertensiva",
+        "Hipertensión arterial"
+      ],
+      "indicaciones": "IECA de inicio rápido (15-30 min) para descenso gradual de presión arterial en urgencia hipertensiva sin daño de órgano blanco.",
+      "posologia_adulto": "25 mg VO (tragar con agua; evitar vía sublingual por absorción errática); reevaluar PA en 30-60 min.",
+      "posologia_pediatrica_texto": "0,3 a 0,5 mg/kg/dosis VO cada 8 horas.",
+      "observaciones": "En urgencia hipertensiva el objetivo es bajar la PA gradualmente en 24-48 h (no > 20-25% en la primera hora) para evitar hipoperfusión cerebral/renal.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "nitroglicerina",
+      "principio_activo": "Nitroglicerina (Sublingual)",
+      "generic_en": "nitroglycerin",
+      "categoria": "Cardiovascular (Nitrato - Dolor torácico)",
+      "patologias": [
+        "Angina de pecho",
+        "Síndrome coronario agudo",
+        "Edema pulmonar agudo hipertensivo"
+      ],
+      "indicaciones": "Vasodilatador coronario y venoso de acción ultrarrápida en sospecha de isquemia miocárdica.",
+      "posologia_adulto": "0,6 mg sublingual; puede repetirse cada 5 minutos hasta máximo 3 dosis mientras se traslada o monitoriza PA.",
+      "posologia_pediatrica_texto": "No aplica en APS.",
+      "observaciones": "CONTRAINDICADA si PAS < 90 mmHg, bradicardia/taquicardia extrema, sospecha de infarto de ventrículo derecho o uso reciente de sildenafil/tadalafilo (< 24-48 h).",
       "calc_pediatrica": null
     }
   ],
@@ -263,417 +993,6 @@
       "titulo": "Celulitis / Infección Cutánea Localizada",
       "categoria": "Dermatología / Infeccioso",
       "texto": "ATENCIÓN INFECCIÓN DE PIEL Y PARTES BLANDAS\nMC: Eritema y aumento de volumen cutáneo\n\nAntecedentes: Mórbidos (-), Qx (-), Fármacos (-), Alergias (-).\n\nAnamnesis Próxima:\nCuadro de [ ] días de evolución de eritema, calor local y dolor en [UBICACIÓN ANATÓMICA], posterior a [picadura / herida superficial / sin puerta de entrada evidente]. Niega fiebre, calofríos o compromiso del estado general.\n\nExamen Físico:\n- SV: PA [ ] | FC [ ] | T° [ ] °C | SatO2 [ ] %\n- Piel: Placa eritematosa de bordes difusos de aprox. [ ] x [ ] cm en [UBICACIÓN], con aumento de temperatura local y sensibilidad a la palpación. Sin fluctuación, crepitación, necrosis ni salida de pus. (Se delimitan bordes con lápiz).\n\nPlan:\n- Reposo relativo con extremidad elevada (si corresponde) e hidratación oral abundante.\n- Delimitar bordes del eritema con lápiz pasta para vigilar progresión.\n- Cefadroxilo 500 mg: 1 comprimido cada 12 horas VO por 7 días (o Flucloxacilina 500 mg c/8 h).\n- Paracetamol 500 mg: 2 comprimidos (1 g) cada 8 horas VO por 5 días.\n- Ibuprofeno 400 mg: 1 comprimido cada 8 horas VO por 3 días.\n- Acudir a Urgencia SOS si el enrojecimiento avanza más allá de la línea marcada, aparece fiebre, calofríos, ampollas, salida de pus o dolor desproporcionado."
-    },
-    {
-      "id": "sertralina",
-      "principio_activo": "Sertralina",
-      "generic_en": "sertraline",
-      "categoria": "Salud Mental (ISRS)",
-      "patologias": ["Depresión", "Trastorno de ansiedad generalizada", "Trastorno de pánico", "TEPT", "TOC"],
-      "indicaciones": "Antidepresivo ISRS de primera línea en APS para episodio depresivo y trastornos ansiosos.",
-      "posologia_adulto": "Iniciar con 25-50 mg/día VO en la mañana por 7 días; titular según respuesta cada 2-4 semanas hasta 50-100 mg/día (máx. 200 mg/día).",
-      "posologia_pediatrica_texto": "En TOC/ansiedad > 6 años (uso por especialista): iniciar 25 mg/día (6-12 años) o 50 mg/día (≥ 13 años).",
-      "observaciones": "Efecto clínico tarda 2 a 4 semanas. Vigilar riesgo de síndrome serotoninérgico con tramadol/triptanes y riesgo de sangrado digestivo con AINEs.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "fluoxetina",
-      "principio_activo": "Fluoxetina",
-      "generic_en": "fluoxetine",
-      "categoria": "Salud Mental (ISRS)",
-      "patologias": ["Depresión", "Bulimia nerviosa", "TOC", "Trastorno de pánico"],
-      "indicaciones": "Antidepresivo ISRS activante de vida media prolongada.",
-      "posologia_adulto": "Iniciar con 20 mg/día VO en la mañana; evaluar respuesta a las 4 semanas (rango 20-60 mg/día).",
-      "posologia_pediatrica_texto": "Depresión ≥ 8 años: iniciar 10 mg/día por 1 semana, luego 20 mg/día VO.",
-      "observaciones": "Vida media larga (no requiere tapering estricto al suspender, pero puede causar insomnio o inquietud inicial). Inhibidor potente CYP2D6.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "escitalopram",
-      "principio_activo": "Escitalopram",
-      "generic_en": "escitalopram",
-      "categoria": "Salud Mental (ISRS)",
-      "patologias": ["Depresión", "Trastorno de ansiedad generalizada", "Trastorno de pánico"],
-      "indicaciones": "ISRS altamente selectivo con bajo perfil de interacciones farmacológicas.",
-      "posologia_adulto": "Iniciar con 5-10 mg/día VO (mañana o noche); dosis habitual 10 mg/día (máx. 20 mg/día; máx. 10 mg/día en > 65 años).",
-      "posologia_pediatrica_texto": "Adolescentes ≥ 12 años: iniciar 10 mg/día VO (máx. 20 mg/día).",
-      "observaciones": "Puede prolongar intervalo QT en dosis altas o en adulto mayor (no superar 10 mg/día en > 65 años).",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "venlafaxina",
-      "principio_activo": "Venlafaxina (Liberación Prolongada)",
-      "generic_en": "venlafaxine",
-      "categoria": "Salud Mental (IRSN)",
-      "patologias": ["Depresión resistente o moderada-severa", "Trastorno de ansiedad generalizada", "Dolor neuropático"],
-      "indicaciones": "Antidepresivo dual (serotonina y noradrenalina) de segunda línea en APS.",
-      "posologia_adulto": "Iniciar con 37,5-75 mg/día VO con alimentos; titular según respuesta hasta 150-225 mg/día.",
-      "posologia_pediatrica_texto": "No recomendada en menores de 18 años.",
-      "observaciones": "Controlar presión arterial en dosis ≥ 150 mg/día (efecto noradrenérgico). Suspender siempre de forma gradual por síndrome de discontinuación intenso.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "quetiapina",
-      "principio_activo": "Quetiapina",
-      "generic_en": "quetiapine",
-      "categoria": "Salud Mental (Antipsicótico atípico)",
-      "patologias": ["Trastorno bipolar", "Esquizofrenia", "Depresión (coadyuvante)", "Insomnio secundario / Agitación"],
-      "indicaciones": "Antipsicótico atípico; en dosis bajas tiene efecto antihistamínico sedante.",
-      "posologia_adulto": "Sedación/coadyuvante: 25-50 mg en la noche VO. Depresión bipolar: titular hasta 300 mg/día. Psicosis: 300-800 mg/día.",
-      "posologia_pediatrica_texto": "Uso exclusivo por psiquiatría infanto-juvenil.",
-      "observaciones": "Vigilar hipotensión ortostática al inicio, aumento de peso, glicemia y perfil lipídico en uso crónico.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "clonazepam",
-      "principio_activo": "Clonazepam",
-      "generic_en": "clonazepam",
-      "categoria": "Salud Mental (Benzodiacepina)",
-      "patologias": ["Crisis de pánico", "Ansiedad aguda", "Epilepsia"],
-      "indicaciones": "Benzodiacepina de vida media larga para control transitorio de ansiedad severa mientras inicia efecto del ISRS.",
-      "posologia_adulto": "0,25 a 0,5 mg cada 12 horas VO (o 0,5 mg nocturno) por periodo acotado (máx. 2-4 semanas) con plan de retiro gradual.",
-      "posologia_pediatrica_texto": "Uso neurológico específico por peso (0,01-0,03 mg/kg/día dividido en 2-3 tomas).",
-      "observaciones": "Riesgo de dependencia, tolerancia, somnolencia y caídas. Evitar en adulto mayor (criterios de Beers) y nunca mezclar con alcohol u opioides.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "losartan",
-      "principio_activo": "Losartán",
-      "generic_en": "losartan",
-      "categoria": "Cardiovascular (ARA-II)",
-      "patologias": ["Hipertensión arterial", "Nefropatía diabética", "Insuficiencia cardíaca"],
-      "indicaciones": "Antagonista de receptores de angiotensina II de primera línea en HTA y nefroprotección.",
-      "posologia_adulto": "50 mg cada 24 o 12 horas VO (rango 50 a 100 mg/día).",
-      "posologia_pediatrica_texto": "≥ 6 años: 0,7 mg/kg/día una vez al día (máx. 50 mg/día).",
-      "observaciones": "Controlar creatinina y potasio plasmático (ELP) a las 2-4 semanas de inicio o ajuste. Contraindicado en embarazo.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "enalapril",
-      "principio_activo": "Enalapril",
-      "generic_en": "enalapril",
-      "categoria": "Cardiovascular (IECA)",
-      "patologias": ["Hipertensión arterial", "Insuficiencia cardíaca con FE reducida", "Nefropatía diabética"],
-      "indicaciones": "Inhibidor de la ECA para HTA, insuficiencia cardíaca y protección renal en DM2.",
-      "posologia_adulto": "Iniciar 5-10 mg cada 12-24 horas VO; dosis habitual 10-20 mg cada 12 horas (máx. 40 mg/día).",
-      "posologia_pediatrica_texto": "0,08 mg/kg/día en 1-2 tomas (máx. 5 mg/día inicial).",
-      "observaciones": "Puede producir tos seca (cambiar a Losartán). Vigilar hiperkalemia y creatinina. Contraindicado en embarazo y estenosis bilateral de arteria renal.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "amlodipino",
-      "principio_activo": "Amlodipino",
-      "generic_en": "amlodipine",
-      "categoria": "Cardiovascular (Bloqueador canales de Ca)",
-      "patologias": ["Hipertensión arterial", "Angina estable"],
-      "indicaciones": "Calcioantagonista dihidropiridínico de acción prolongada.",
-      "posologia_adulto": "5 mg cada 24 horas VO; puede aumentarse a 10 mg cada 24 horas según control de PA.",
-      "posologia_pediatrica_texto": "6-17 años: 2,5 a 5 mg cada 24 horas VO.",
-      "observaciones": "Efecto adverso frecuente: edema maleolar (no responde a diuréticos; disminuye al combinar con IECA/ARA-II o bajar dosis).",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "hidroclorotiazida",
-      "principio_activo": "Hidroclorotiazida",
-      "generic_en": "hydrochlorothiazide",
-      "categoria": "Cardiovascular (Diurético tiazídico)",
-      "patologias": ["Hipertensión arterial", "Edema"],
-      "indicaciones": "Diurético tiazídico usado como monoterapia o combinado en HTA.",
-      "posologia_adulto": "12,5 a 25 mg cada 24 horas VO en la mañana (máx. 50 mg/día).",
-      "posologia_pediatrica_texto": "1 a 2 mg/kg/día dividido cada 12-24 horas VO.",
-      "observaciones": "Pierde eficacia antihipertensiva si VFG < 30 mL/min. Vigilar hipokalemia, hiponatremia e hiperuricemia.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "atorvastatina",
-      "principio_activo": "Atorvastatina",
-      "generic_en": "atorvastatin",
-      "categoria": "Cardiovascular (Estatina)",
-      "patologias": ["Dislipidemia", "Prevención cardiovascular primaria y secundaria", "Diabetes mellitus tipo 2", "Cardiopatía coronaria"],
-      "indicaciones": "Hipolipemiante de alta potencia para reducción de LDL y riesgo cardiovascular.",
-      "posologia_adulto": "Intensidad moderada: 10-20 mg/día VO. Alta intensidad (prevención secundaria / riesgo alto): 40-80 mg/día VO.",
-      "posologia_pediatrica_texto": "≥ 10 años en hipercolesterolemia familiar: 10-20 mg/día VO.",
-      "observaciones": "Puede tomarse a cualquier hora del día. Solicitar CK y transaminasas solo si hay mialgias intensas o síntomas hepáticos.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "metformina",
-      "principio_activo": "Metformina",
-      "generic_en": "metformin",
-      "categoria": "Endocrino / Metabólico (Biguanida)",
-      "patologias": ["Diabetes mellitus tipo 2", "Resistencia a la insulina", "Prediabetes", "SOP"],
-      "indicaciones": "Antihiperglucemiante de primera línea en Diabetes Mellitus tipo 2.",
-      "posologia_adulto": "Iniciar 500-850 mg con la cena por 7 días; titular progresivamente hasta 850 mg cada 12 horas o 1000 mg cada 12 horas VO con comidas (máx. 2550 mg/día).",
-      "posologia_pediatrica_texto": "≥ 10 años en DM2: iniciar 500 mg cada 12 horas VO con comidas (máx. 2000 mg/día).",
-      "observaciones": "Ajustar según función renal: si VFG 30-45 mL/min reducir dosis a máx. 1000 mg/día; suspender si VFG < 30 mL/min. Vigilar déficit de vitamina B12 a largo plazo.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "levotiroxina",
-      "principio_activo": "Levotiroxina Sódica",
-      "generic_en": "levothyroxine",
-      "categoria": "Endocrino (Hormona tiroidea)",
-      "patologias": ["Hipotiroidismo", "Hipotiroidismo subclínico"],
-      "indicaciones": "Terapia de reemplazo hormonal en hipotiroidismo.",
-      "posologia_adulto": "Adulto joven sano: 1,6 mcg/kg/día VO en ayunas. Adulto mayor o cardiópata: iniciar 12,5-25 mcg/día y titular cada 4-6 semanas según TSH.",
-      "posologia_pediatrica_texto": "Variable según edad (ej. 1-5 años: 5-6 mcg/kg/día; 6-12 años: 4-5 mcg/kg/día).",
-      "observaciones": "Tomar estrictamente en ayunas con agua sola, al menos 30-60 min antes del desayuno y separada 4 horas de hierro, calcio u omeprazol.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "omeprazol",
-      "principio_activo": "Omeprazol",
-      "generic_en": "omeprazole",
-      "categoria": "Gastrointestinal (IBP)",
-      "patologias": ["Reflujo gastroesofágico (ERGE)", "Gastritis", "Úlcera péptica", "Gastroprotección por AINEs"],
-      "indicaciones": "Inhibidor de la bomba de protones para patología ácido-péptica.",
-      "posologia_adulto": "20 mg cada 24 horas VO 30 minutos antes del desayuno (40 mg/día en esofagitis erosiva o erradicación H. pylori).",
-      "posologia_pediatrica_texto": "1 mg/kg/día VO en 1 toma matinal (máx. 20-40 mg/día).",
-      "observaciones": "Reevaluar necesidad en uso crónico (> 8 semanas). Puede reducir absorción de B12, magnesio y levotiroxina.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "azitromicina",
-      "principio_activo": "Azitromicina",
-      "generic_en": "azithromycin",
-      "categoria": "Antibiótico (Macrólido)",
-      "patologias": ["NAC atípica", "Uretritis / Cervicitis", "Faringitis en alérgicos a penicilina", "Coqueluche"],
-      "indicaciones": "Macrólido de acción prolongada útil en gérmenes atípicos y alergia a betalactámicos.",
-      "posologia_adulto": "500 mg cada 24 horas VO por 3 a 5 días (o 1 g dosis única en uretritis por Chlamydia).",
-      "posologia_pediatrica_texto": "10 mg/kg/día VO cada 24 horas por 3 a 5 días (máx. 500 mg/día).",
-      "observaciones": "Puede prolongar el intervalo QT; precaución en cardiópatas o uso concomitante con escitalopram/quetiapina/amiodarona.",
-      "calc_pediatrica": {
-        "tipo": "por_dia",
-        "dosis_min_mg_kg": 10,
-        "dosis_max_mg_kg": 10,
-        "dosis_max_absoluta_mg": 500,
-        "frecuencias_horas": [24],
-        "presentaciones": [
-          { "nombre": "Suspensión 200 mg / 5 mL", "mg": 200, "ml": 5, "es_gotas": false }
-        ]
-      }
-    },
-    {
-      "id": "tramadol",
-      "principio_activo": "Tramadol",
-      "generic_en": "tramadol",
-      "categoria": "Analgésico (Opioide débil)",
-      "patologias": ["Dolor moderado a severo", "Lumbago refractario", "Artrosis sintomática"],
-      "indicaciones": "Analgésico opioide atípico de acción central para dolor moderado que no responde a paracetamol/AINEs.",
-      "posologia_adulto": "50 mg cada 8 horas VO (o 37,5 mg / Paracetamol 325 mg cada 8 horas). Iniciar con dosis bajas (ej. 10-15 gotas = 25-37,5 mg).",
-      "posologia_pediatrica_texto": "No recomendado de rutina en menores de 12 años.",
-      "observaciones": "Alto riesgo de náuseas, mareos, constipación y síndrome serotoninérgico si se combina con ISRS (sertralina, fluoxetina, escitalopram).",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "hidrocortisona",
-      "principio_activo": "Hidrocortisona (Sodio Succinato)",
-      "generic_en": "hydrocortisone",
-      "categoria": "Corticoide sistémico (Parenteral)",
-      "patologias": ["Crisis asmática", "Exacerbación EPOC", "Anafilaxia", "Reacción alérgica severa", "Insuficiencia suprarrenal aguda"],
-      "indicaciones": "Corticoide de acción rápida EV/IM para crisis obstructivas severas y reacciones anafilácticas en polichoque.",
-      "posologia_adulto": "100 a 300 mg EV lento (o IM) dosis inicial de ataque; luego 100 mg cada 6-8 horas según evolución.",
-      "posologia_pediatrica_texto": "4 a 8 mg/kg EV dosis de carga (máx. 250-300 mg), luego 2-4 mg/kg cada 6 horas.",
-      "observaciones": "En anafilaxia es coadyuvante (nunca reemplaza a la adrenalina IM). Puede producir hiperglucemia transitoria.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "betametasona",
-      "principio_activo": "Betametasona",
-      "generic_en": "betamethasone",
-      "categoria": "Corticoide sistémico (Oral / Parenteral)",
-      "patologias": ["Laringitis aguda (Crup)", "Crisis asmática", "Urticaria aguda", "Reacción alérgica"],
-      "indicaciones": "Corticoide de alta potencia y vida media larga, muy usado en laringitis pediátrica y urgencias.",
-      "posologia_adulto": "4 a 8 mg IM/EV dosis única (ampolla 4 mg/mL) o 0,5-1 mg cada 8-12 horas VO por 3 días.",
-      "posologia_pediatrica_texto": "Laringitis/Crisis: 0,4 a 0,6 mg/kg/día VO (gotas 0,5 mg/mL: 1 mL = 20 gotas -> aprox. 16-24 gotas/kg/día dividido en 2-3 tomas o dosis única).",
-      "observaciones": "En laringitis obstructiva aguda pediátrica suele bastar 1 dosis única (0,4 mg/kg VO o IM).",
-      "calc_pediatrica": {
-        "tipo": "por_dia",
-        "dosis_min_mg_kg": 0.4,
-        "dosis_max_mg_kg": 0.6,
-        "dosis_max_absoluta_mg": 8,
-        "frecuencias_horas": [24, 12],
-        "presentaciones": [
-          { "nombre": "Gotas 0,5 mg/mL (1 mL = 20 gotas)", "mg": 0.5, "ml": 1, "es_gotas": true, "gotas_por_ml": 20 }
-        ]
-      }
-    },
-    {
-      "id": "dexametasona",
-      "principio_activo": "Dexametasona",
-      "generic_en": "dexamethasone",
-      "categoria": "Corticoide sistémico (Oral / Parenteral)",
-      "patologias": ["Laringitis aguda (Crup)", "Crisis asmática", "Náuseas y vómitos", "Edema cerebral", "Faringitis severa"],
-      "indicaciones": "Corticoide de elección en Crup (laringitis aguda) y crisis asmática moderada-severa.",
-      "posologia_adulto": "4 a 8 mg EV/IM dosis única o cada 12-24 horas.",
-      "posologia_pediatrica_texto": "Laringitis (Crup): 0,15 a 0,6 mg/kg dosis única VO/IM/EV (máx. 10-16 mg).",
-      "observaciones": "Por su larga vida media (36-54 h), una sola dosis cubre todo el episodio agudo de laringitis sin requerir mantenimiento.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "ipratropio",
-      "principio_activo": "Bromuro de Ipratropio",
-      "generic_en": "ipratropium",
-      "categoria": "Inhalador (Anticolinérgico SAMA)",
-      "patologias": ["Exacerbación EPOC", "Crisis asmática moderada-severa", "Bronquitis obstructiva"],
-      "indicaciones": "Broncodilatador anticolinérgico de acción corta; sinergia con salbutamol en crisis obstructivas.",
-      "posologia_adulto": "Mantenimiento: 2 puff (40 mcg) cada 6-8 h con aerocámara. Crisis/Polichoque: 4-8 puff cada 20 min x 3 veces (o nebulización 0,5 mg = 1 mL cada 20 min x 3 veces).",
-      "posologia_pediatrica_texto": "Crisis moderada-severa: 2-4 puff cada 20 min x 3 veces con aerocámara (o nebulización 0,25 mg < 20 kg / 0,5 mg ≥ 20 kg).",
-      "observaciones": "En crisis asmática moderada-severa se usa solo durante las primeras 1-3 horas junto a salbutamol; luego mantener solo salbutamol.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "budesonida",
-      "principio_activo": "Budesonida (Inhalador IDM)",
-      "generic_en": "budesonide",
-      "categoria": "Inhalador (Corticoide inhalado - CI)",
-      "patologias": ["Asma bronquial", "Bronquitis obstructiva recurrente", "Tos post-infecciosa hiperreactiva"],
-      "indicaciones": "Corticoide inhalado de mantenimiento en asma persistente y prevención de exacerbaciones.",
-      "posologia_adulto": "200 mcg: 1 a 2 puff cada 12 horas con aerocámara (dosis baja 200-400 mcg/día; media > 400-800 mcg/día).",
-      "posologia_pediatrica_texto": "100 a 200 mcg cada 12 horas con aerocámara valvulada.",
-      "observaciones": "Indicar siempre enjuague bucal con agua tras inhalar para prevenir candidiasis orofaríngea y disfonía.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "fluticasona-salmeterol",
-      "principio_activo": "Fluticasona / Salmeterol (IDM)",
-      "generic_en": "fluticasone salmeterol",
-      "categoria": "Inhalador Combinado (CI + LABA)",
-      "patologias": ["Asma persistente moderada-severa", "EPOC exacerbador"],
-      "indicaciones": "Terapia combinada de control (corticoide inhalado + broncodilatador de acción prolongada).",
-      "posologia_adulto": "125/25 mcg o 250/25 mcg: 2 puff cada 12 horas con aerocámara.",
-      "posologia_pediatrica_texto": "≥ 4 años (50/25 mcg o 125/25 mcg): 2 puff cada 12 horas con aerocámara.",
-      "observaciones": "No usar como inhalador de rescate en crisis aguda (el salmeterol tiene inicio de acción lento). Enjuagar boca tras usar.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "tiotropio",
-      "principio_activo": "Bromuro de Tiotropio",
-      "generic_en": "tiotropium",
-      "categoria": "Inhalador (Anticolinérgico LAMA)",
-      "patologias": ["EPOC", "Asma severa (terapia adicional)"],
-      "indicaciones": "Broncodilatador anticolinérgico de acción ultraprolongada (24 h) de primera línea en EPOC.",
-      "posologia_adulto": "HandiHaler 18 mcg: inhalar el contenido de 1 cápsula cada 24 horas (o Respimat 2,5 mcg: 2 puff cada 24 horas).",
-      "posologia_pediatrica_texto": "No indicado en menores de 6 años.",
-      "observaciones": "Advertir al paciente que las cápsulas son para inhalar con el dispositivo y NO se tragan.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "adrenalina",
-      "principio_activo": "Adrenalina (Epinefrina 1 mg/mL)",
-      "generic_en": "epinephrine",
-      "categoria": "Urgencia / Reanimación / Anafilaxia",
-      "patologias": ["Anafilaxia", "Shock anafiláctico", "Laringitis severa (nebulizada)", "Paro cardiorrespiratorio"],
-      "indicaciones": "Fármaco de primera línea e insustituible en anafilaxia y angioedema con compromiso de vía aérea.",
-      "posologia_adulto": "Anafilaxia: 0,3 a 0,5 mg (0,3-0,5 mL de ampolla 1:1000) IM en cara anterolateral del muslo; repetir cada 5-15 min según respuesta.",
-      "posologia_pediatrica_texto": "Anafilaxia: 0,01 mg/kg (0,01 mL/kg de 1:1000) IM en muslo (máx. 0,3 mg en prepúberes / 0,5 mg adolescentes). Crup severo: 0,5 mL/kg (máx. 5 mL) nebulizada.",
-      "observaciones": "En anafilaxia usar vía INTRAMUSCULAR en muslo (nunca subcutánea ni EV en bolo sin diluir fuera de PCR).",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "clorfenamina",
-      "principio_activo": "Clorfenamina Maleato",
-      "generic_en": "chlorpheniramine",
-      "categoria": "Antihistamínico H1 (1ª gen - Urgencia)",
-      "patologias": ["Urticaria aguda", "Reacción alérgica", "Anafilaxia (coadyuvante)", "Prurito agudo"],
-      "indicaciones": "Antihistamínico parenteral u oral para reacciones alérgicas agudas en polichoque.",
-      "posologia_adulto": "Urgencia: 10 mg EV lento o IM dosis única. Ambulatorio: 4 mg cada 6-8 horas VO por 3-5 días.",
-      "posologia_pediatrica_texto": "0,35 mg/kg/día dividido cada 6-8 horas VO/IM/EV (o 0,1 mg/kg/dosis).",
-      "observaciones": "Produce sedación marcada y efecto anticolinérgico. En anafilaxia es segunda línea después de adrenalina.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "ketoprofeno",
-      "principio_activo": "Ketoprofeno (Parenteral / Oral)",
-      "generic_en": "ketoprofen",
-      "categoria": "AINE (Polichoque)",
-      "patologias": ["Cólico renal", "Lumbago agudo severo", "Dolor agudo moderado-severo", "Trauma musculoesquelético"],
-      "indicaciones": "Analgésico antiinflamatorio potente de uso frecuente EV/IM en sala de procedimientos.",
-      "posologia_adulto": "Urgencia: 100 mg EV diluido en 100 mL SF a pasar en 20 min (o IM) cada 8-12 h (máx. 200-300 mg/día). Oral: 50-100 mg c/8-12 h.",
-      "posologia_pediatrica_texto": "No recomendado de rutina en pediatría.",
-      "observaciones": "No administrar EV en bolo directo (flebitis). Contraindicado en ERC, úlcera péptica, hemorragia activa y alergia a AINEs.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "metamizol",
-      "principio_activo": "Metamizol Sódico (Dipirona)",
-      "generic_en": "dipyrone",
-      "categoria": "Analgésico / Antipirético / Espasmolítico",
-      "patologias": ["Fiebre alta refractaria", "Dolor visceral / Cólico", "Dolor postoperatorio o agudo"],
-      "indicaciones": "Analgésico, antipirético y espasmolítico suave para fiebre alta o dolor agudo en polichoque.",
-      "posologia_adulto": "Oral: 300 a 500 mg cada 6-8 horas VO. Urgencia EV/IM: 1 g (ampolla 1 g/2 mL) EV lento diluido cada 8 horas.",
-      "posologia_pediatrica_texto": "10 a 15 mg/kg/dosis cada 6-8 horas VO/EV (supositorios infantiles 250 mg según peso).",
-      "observaciones": "Inyectar EV lentamente para evitar hipotensión aguda. Vigilar riesgo infrecuente de agranulocitosis en uso prolongado.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "pargeverina",
-      "principio_activo": "Pargeverina (Viadil / Antiespasmódico)",
-      "generic_en": "propinox",
-      "categoria": "Antiespasmódico",
-      "patologias": ["Dolor abdominal cólico", "Cólico biliar", "Cólico renal", "Gastroenteritis aguda", "Dismenorrea"],
-      "indicaciones": "Antiespasmódico musculotrópico y anticolinérgico para dolor tipo cólico visceral.",
-      "posologia_adulto": "Oral: 10 mg (1 comp o 20 gotas) cada 8 horas VO. Urgencia: 1 ampolla (5 mg) EV lento o IM cada 8 horas.",
-      "posologia_pediatrica_texto": "Gotas (5 mg/mL): 1 a 2 gotas/kg/dosis cada 8 horas VO (máx. 20 gotas por toma).",
-      "observaciones": "Precaución en glaucoma de ángulo estrecho, retención urinaria por hiperplasia prostática e íleo paralítico.",
-      "calc_pediatrica": {
-        "tipo": "por_dosis",
-        "dosis_min_mg_kg": 0.25,
-        "dosis_max_mg_kg": 0.5,
-        "dosis_max_absoluta_mg": 10,
-        "frecuencias_horas": [8],
-        "presentaciones": [
-          { "nombre": "Gotas 5 mg/mL (1 mL = 20 gotas)", "mg": 5, "ml": 1, "es_gotas": true, "gotas_por_ml": 20 }
-        ]
-      }
-    },
-    {
-      "id": "ondansetron",
-      "principio_activo": "Ondansetrón",
-      "generic_en": "ondansetron",
-      "categoria": "Antiemético (Antagonista 5-HT3)",
-      "patologias": ["Vómitos persistentes", "Gastroenteritis aguda con intolerancia oral", "Hiperémesis"],
-      "indicaciones": "Antiemético de alta eficacia sin efectos extrapiramidales; ideal para rescatar tolerancia oral en urgencia.",
-      "posologia_adulto": "4 a 8 mg EV lento, IM o VO (comprimido bucodispersable) cada 8 horas.",
-      "posologia_pediatrica_texto": "0,15 mg/kg/dosis VO o EV (máx. 4-8 mg/dosis). Orientativo: 8-15 kg: 2 mg | 15-30 kg: 4 mg | > 30 kg: 4-8 mg.",
-      "observaciones": "Preferido sobre metoclopramida en pediatría por ausencia de distonía. Puede prolongar QT en dosis altas.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "ceftriaxona",
-      "principio_activo": "Ceftriaxona",
-      "generic_en": "ceftriaxone",
-      "categoria": "Antibiótico (Cefalosporina 3ª gen - Parenteral)",
-      "patologias": ["Pielonefritis aguda", "Neumonía (NAC)", "Gonorrea", "Sepsis / Infección bacteriana moderada-severa"],
-      "indicaciones": "Cefalosporina de amplio espectro EV/IM de administración cada 24 h, clave en polichoque antes de derivar o dar alta supervisada.",
-      "posologia_adulto": "1 a 2 g EV o IM cada 24 horas (en uretritis gonocócica: 500 mg IM dosis única + azitromicina).",
-      "posologia_pediatrica_texto": "50 a 75 mg/kg/día EV/IM cada 24 horas (máx. 2 g/día).",
-      "observaciones": "No mezclar nunca con soluciones que contengan calcio (ej. Ringer Lactato) en la misma vía. No requiere ajuste renal aislado.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "captopril",
-      "principio_activo": "Captopril",
-      "generic_en": "captopril",
-      "categoria": "Cardiovascular (IECA - Urgencia HTA)",
-      "patologias": ["Urgencia hipertensiva", "Hipertensión arterial"],
-      "indicaciones": "IECA de inicio rápido (15-30 min) para descenso gradual de presión arterial en urgencia hipertensiva sin daño de órgano blanco.",
-      "posologia_adulto": "25 mg VO (tragar con agua; evitar vía sublingual por absorción errática); reevaluar PA en 30-60 min.",
-      "posologia_pediatrica_texto": "0,3 a 0,5 mg/kg/dosis VO cada 8 horas.",
-      "observaciones": "En urgencia hipertensiva el objetivo es bajar la PA gradualmente en 24-48 h (no > 20-25% en la primera hora) para evitar hipoperfusión cerebral/renal.",
-      "calc_pediatrica": null
-    },
-    {
-      "id": "nitroglicerina",
-      "principio_activo": "Nitroglicerina (Sublingual)",
-      "generic_en": "nitroglycerin",
-      "categoria": "Cardiovascular (Nitrato - Dolor torácico)",
-      "patologias": ["Angina de pecho", "Síndrome coronario agudo", "Edema pulmonar agudo hipertensivo"],
-      "indicaciones": "Vasodilatador coronario y venoso de acción ultrarrápida en sospecha de isquemia miocárdica.",
-      "posologia_adulto": "0,6 mg sublingual; puede repetirse cada 5 minutos hasta máximo 3 dosis mientras se traslada o monitoriza PA.",
-      "posologia_pediatrica_texto": "No aplica en APS.",
-      "observaciones": "CONTRAINDICADA si PAS < 90 mmHg, bradicardia/taquicardia extrema, sospecha de infarto de ventrículo derecho o uso reciente de sildenafil/tadalafilo (< 24-48 h).",
-      "calc_pediatrica": null
     }
   ],
   "interacciones_cache": {}
