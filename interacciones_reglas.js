@@ -252,5 +252,90 @@
     }
   ];
 
+  const FAMILIAS_DUPLICIDAD = [
+    {
+      id: 'dup-aines',
+      nombre: 'AINEs (Antiinflamatorios No Esteroidales)',
+      miembros: [
+        'ibuprofen', 'ketoprofen', 'naproxen', 'diclofenac', 'celecoxib',
+        'meloxicam', 'ketorolac', 'piroxicam', 'indomethacin', 'etoricoxib'
+      ]
+    },
+    {
+      id: 'dup-sraa',
+      nombre: 'Bloqueadores del Eje Renina-Angiotensina (IECA / ARA-II / ARNI)',
+      miembros: [
+        'enalapril', 'captopril', 'ramipril', 'lisinopril', 'perindopril',
+        'losartan', 'valsartan', 'irbesartan', 'candesartan', 'telmisartan',
+        'olmesartan', 'sacubitril valsartan'
+      ]
+    },
+    {
+      id: 'dup-isrs-irsn',
+      nombre: 'Antidepresivos ISRS / IRSN',
+      miembros: [
+        'sertraline', 'fluoxetine', 'escitalopram', 'citalopram', 'paroxetine',
+        'fluvoxamine', 'venlafaxine', 'duloxetine', 'desvenlafaxine'
+      ]
+    },
+    {
+      id: 'dup-aminopenicilinas',
+      nombre: 'Aminopenicilinas (Betalactámicos)',
+      miembros: ['amoxicillin', 'amoxicillin clavulanate', 'ampicillin', 'ampicillin sulbactam']
+    },
+    {
+      id: 'dup-macrolidos',
+      nombre: 'Antibióticos Macrólidos',
+      miembros: ['azithromycin', 'clarithromycin', 'erythromycin']
+    },
+    {
+      id: 'dup-benzodiacepinas',
+      nombre: 'Benzodiacepinas / Hipnóticos Z',
+      miembros: [
+        'clonazepam', 'diazepam', 'lorazepam', 'alprazolam', 'midazolam',
+        'bromazepam', 'zopiclone', 'eszopiclone', 'zolpidem'
+      ]
+    },
+    {
+      id: 'dup-corticoides-sistemicos',
+      nombre: 'Corticoides Sistémicos',
+      miembros: [
+        'prednisone', 'prednisolone', 'methylprednisolone',
+        'dexamethasone', 'betamethasone', 'hydrocortisone'
+      ]
+    },
+    {
+      id: 'dup-ibp',
+      nombre: 'Inhibidores de la Bomba de Protones (IBP)',
+      miembros: ['omeprazole', 'esomeprazole', 'pantoprazole', 'lansoprazole', 'rabeprazole']
+    },
+    {
+      id: 'dup-estatinas',
+      nombre: 'Estatinas (Inhibidores HMG-CoA Reductasa)',
+      miembros: ['atorvastatin', 'simvastatin', 'rosuvastatin', 'pravastatin', 'lovastatin']
+    },
+    {
+      id: 'dup-antihistaminicos',
+      nombre: 'Antihistamínicos H1',
+      miembros: ['desloratadine', 'loratadine', 'cetirizine', 'levocetirizine', 'fexofenadine', 'chlorpheniramine']
+    },
+    {
+      id: 'dup-anticoagulantes',
+      nombre: 'Anticoagulantes Sistémicos',
+      miembros: ['warfarin', 'acenocoumarol', 'apixaban', 'rivaroxaban', 'dabigatran', 'edoxaban']
+    },
+    {
+      id: 'dup-betabloqueadores',
+      nombre: 'Betabloqueadores',
+      miembros: ['propranolol', 'atenolol', 'bisoprolol', 'carvedilol', 'metoprolol', 'nebivolol', 'labetalol']
+    },
+    {
+      id: 'dup-calciobloq-dhp',
+      nombre: 'Calcioantagonistas Dihidropiridínicos',
+      miembros: ['amlodipine', 'nifedipine', 'felodipine', 'lercanidipine']
+    }
+  ];
+
   global.INTERACCIONES_CLINICAS = INTERACCIONES_CLINICAS;
+  global.FAMILIAS_DUPLICIDAD = FAMILIAS_DUPLICIDAD;
 })(window);

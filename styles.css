@@ -1145,6 +1145,61 @@ input[type="search"]::-webkit-search-results-decoration {
   border-radius: 3px;
 }
 
+.excerpt-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.excerpt-lang-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.excerpt-lang-tag.es {
+  background: var(--primary-soft);
+  border-color: transparent;
+  color: var(--primary-text);
+}
+
+.excerpt-body {
+  margin-top: 6px;
+  white-space: pre-line;
+  line-height: 1.55;
+}
+
+.excerpt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.excerpt-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.excerpt-link-btn:hover {
+  color: var(--primary-hover);
+}
+
 .clinical-disclaimer {
   margin-top: 6px;
   font-size: 0.84rem;

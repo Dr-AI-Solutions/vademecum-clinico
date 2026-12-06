@@ -74,6 +74,7 @@ const state = {
   polyDrugs: [], // [{ id, nombre, generic_en }]
   fdaLabelMemCache: new Map(), // generic_en -> { ok, status, text, matchedName }
   rxNormMemCache: new Map(), // generic_en -> { ok, rxcui, classes, searchTerms }
+  translationMemCache: new Map(), // textoEn -> textoEs
   interactionRunId: 0,
 
   // UI Anamnesis
@@ -1282,10 +1283,82 @@ function drugMatchesRuleGroup(drug, groupTerms) {
   });
 }
 
+const SALT_EXCIPIENT_WORDS = new Set([
+  'sodium', 'potassium', 'hydrochloride', 'hcl', 'calcium', 'maleate',
+  'succinate', 'tartrate', 'sulfate', 'carbonate', 'mononitrate', 'dinitrate',
+  'clavulanate', 'clavulanic', 'sulbactam', 'tazobactam', 'acid', 'human',
+  'fumarate', 'citrate', 'mesylate', 'phosphate', 'acetate', 'propionate',
+  'furoate', 'valerate', 'hydrate', 'monohydrate', 'anhydrous'
+]);
+
+const GENERIC_RXNORM_NOISE = new Set([
+  'antibacterial', 'antibacterials', 'antibiotic', 'antibiotics',
+  'antimicrobial', 'antimicrobials', 'anti-infective', 'antiinfective',
+  'anti-inflammatory', 'antiinflammatory', 'drug', 'drugs', 'agent', 'agents',
+  'medication', 'medications', 'analgesic', 'analgesics', 'antipyretic',
+  'antipyretics', 'inhibitor', 'inhibitors', 'agonist', 'agonists',
+  'antagonist', 'antagonists', 'blocker', 'blockers', 'receptor',
+  'enzyme inhibitor', 'oral', 'systemic', 'topical', 'ophthalmic',
+  'inhalation', 'tablet', 'capsule', 'solution', 'suspension',
+  'cardiovascular', 'central nervous system'
+]);
+
+function getBaseIngredientTokens(drug) {
+  return getDrugTokens(drug.generic_en || drug.nombre)
+    .filter((t) => t.length >= 4 && !SALT_EXCIPIENT_WORDS.has(t));
+}
+
+function evaluateTherapeuticDuplication(drugs) {
+  const familias = Array.isArray(window.FAMILIAS_DUPLICIDAD) ? window.FAMILIAS_DUPLICIDAD : [];
+  const dupAlerts = [];
+  const dupCoveredPairs = new Set();
+
+  for (let i = 0; i < drugs.length; i++) {
+    for (let j = i + 1; j < drugs.length; j++) {
+      const dA = drugs[i];
+      const dB = drugs[j];
+      const normA = normalizeText(dA.generic_en || dA.nombre);
+      const normB = normalizeText(dB.generic_en || dB.nombre);
+
+      const tokensA = getBaseIngredientTokens(dA);
+      const tokensB = getBaseIngredientTokens(dB);
+      const sharedTokens = tokensA.filter((t) => tokensB.includes(t));
+      const sameBaseIngredient = normA === normB || sharedTokens.length > 0;
+
+      const matchedFamilies = familias.filter(
+        (fam) => drugMatchesRuleGroup(dA, fam.miembros) && drugMatchesRuleGroup(dB, fam.miembros)
+      );
+
+      if (sameBaseIngredient || matchedFamilies.length > 0) {
+        const pairKey = makePairKey(dA.id, dB.id);
+        dupCoveredPairs.add(pairKey);
+
+        const motivo = sameBaseIngredient
+          ? `Principio activo compartido (${(sharedTokens[0] || normA).toUpperCase()})`
+          : `Misma familia terapéutica: ${matchedFamilies.map((f) => f.nombre).join(' / ')}`;
+
+        dupAlerts.push({
+          layer: 1,
+          isDuplication: true,
+          ruleId: `duplicidad-${pairKey}`,
+          nombre: `⚠️ Duplicidad Terapéutica: ${dA.nombre} + ${dB.nombre}`,
+          severidad: 'moderada',
+          motivo,
+          involvedDrugs: [dA, dB],
+          mensaje: 'Ambos medicamentos comparten principio activo o familia terapéutica. Evitar administración simultánea por riesgo de sobredosis o toxicidad aditiva sin beneficio clínico.'
+        });
+      }
+    }
+  }
+
+  return { dupAlerts, dupCoveredPairs };
+}
+
 function evaluateLocalRules(drugs) {
+  const { dupAlerts, dupCoveredPairs } = evaluateTherapeuticDuplication(drugs);
   const rules = Array.isArray(window.INTERACCIONES_CLINICAS) ? window.INTERACCIONES_CLINICAS : [];
-  const alerts = [];
-  const coveredPairs = new Set();
+  const alerts = [...dupAlerts];
+  const coveredPairs = new Set(dupCoveredPairs);
 
   for (const rule of rules) {
     const idxA = [];
@@ -1359,7 +1432,11 @@ function deriveClassSearchTerms(rawClassName) {
     .trim();
   if (!cleaned) return [];
 
-  const terms = new Set([cleaned]);
+  const isNoisy = (val) => GENERIC_RXNORM_NOISE.has(String(val || '').trim().toLowerCase());
+  const terms = new Set();
+  if (!isNoisy(cleaned)) {
+    terms.add(cleaned);
+  }
   const lower = cleaned.toLowerCase();
 
   // Mapeos frecuentes FDASPL -> terminología usada en fichas OpenFDA SPL
@@ -1388,18 +1465,45 @@ function deriveClassSearchTerms(rawClassName) {
 
   for (const [needle, extras] of classExpansions) {
     if (lower.includes(needle)) {
-      extras.forEach((e) => terms.add(e));
+      extras.forEach((e) => {
+        if (!isNoisy(e)) terms.add(e);
+      });
     }
   }
 
   const root = cleaned
     .replace(/\s+(Drug|Agent|Antibacterial|Antifungal|Antidepressant|Antipsychotic|Inhibitor)s?$/i, '')
     .trim();
-  if (root.length >= 5 && !['drug', 'agent', 'oral', 'systemic'].includes(root.toLowerCase())) {
+  if (root.length >= 5 && !isNoisy(root)) {
     terms.add(root);
   }
 
-  return [...terms].filter((t) => t.length >= 3);
+  return [...terms].filter((t) => t.length >= 4 && !isNoisy(t));
+}
+
+async function fetchSingleRxNormLookup(queryName) {
+  const rxcuiUrl = `https://rxnav.nlm.nih.gov/REST/rxcui.json?name=${encodeURIComponent(queryName.trim())}&search=2`;
+  const rxcuiResp = await fetch(rxcuiUrl);
+  if (!rxcuiResp.ok) throw new Error(`RxNorm rxcui HTTP ${rxcuiResp.status}`);
+  const rxcuiJson = await rxcuiResp.json();
+  const rxcui = rxcuiJson?.idGroup?.rxnormId?.[0] || null;
+  if (!rxcui) return { rxcui: null, classes: [] };
+
+  const classUrl = `https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=${encodeURIComponent(rxcui)}&relaSource=FDASPL`;
+  const classResp = await fetch(classUrl);
+  if (!classResp.ok) throw new Error(`RxClass HTTP ${classResp.status}`);
+  const classJson = await classResp.json();
+
+  const rawList = classJson?.rxclassDrugInfoList?.rxclassDrugInfo || [];
+  const classes = [];
+  for (const entry of rawList) {
+    const item = entry?.rxclassMinConceptItem;
+    if (!item?.className) continue;
+    const cleanName = item.className.replace(/\[(EPC|MOA|PE|CS|ATC)\]/gi, '').trim();
+    if (!cleanName || GENERIC_RXNORM_NOISE.has(cleanName.toLowerCase())) continue;
+    classes.push({ name: cleanName, type: item.classType || 'FDASPL' });
+  }
+  return { rxcui, classes };
 }
 
 async function fetchRxNormClasses(genericEn) {
@@ -1413,45 +1517,37 @@ async function fetchRxNormClasses(genericEn) {
   }
 
   try {
-    const rxcuiUrl = `https://rxnav.nlm.nih.gov/REST/rxcui.json?name=${encodeURIComponent(genericEn.trim())}&search=2`;
-    const rxcuiResp = await fetch(rxcuiUrl);
-    if (!rxcuiResp.ok) throw new Error(`RxNorm rxcui HTTP ${rxcuiResp.status}`);
-    const rxcuiJson = await rxcuiResp.json();
-    const rxcui = rxcuiJson?.idGroup?.rxnormId?.[0] || null;
-
-    if (!rxcui) {
-      const emptyRes = { ok: true, rxcui: null, classes: [], searchTerms: [] };
-      state.rxNormMemCache.set(key, emptyRes);
-      return emptyRes;
+    // Para combinaciones (ej. amoxicillin clavulanate), consultar nombre completo y componentes por separado
+    const components = getDrugTokens(genericEn).filter((w) => w.length >= 4 && !SALT_EXCIPIENT_WORDS.has(w));
+    const queries = [genericEn.trim()];
+    if (components.length >= 2) {
+      for (const comp of components) {
+        if (normalizeText(comp) !== key) queries.push(comp);
+      }
     }
 
-    const classUrl = `https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=${encodeURIComponent(rxcui)}&relaSource=FDASPL`;
-    const classResp = await fetch(classUrl);
-    if (!classResp.ok) throw new Error(`RxClass HTTP ${classResp.status}`);
-    const classJson = await classResp.json();
+    const lookups = await Promise.all(
+      queries.map((q) => fetchSingleRxNormLookup(q).catch(() => ({ rxcui: null, classes: [] })))
+    );
 
-    const rawList = classJson?.rxclassDrugInfoList?.rxclassDrugInfo || [];
     const classMap = new Map();
     const allTerms = new Set();
+    let primaryRxcui = null;
 
-    for (const entry of rawList) {
-      const item = entry?.rxclassMinConceptItem;
-      if (!item?.className) continue;
-      const cleanName = item.className.replace(/\[(EPC|MOA|PE|CS|ATC)\]/gi, '').trim();
-      if (!cleanName) continue;
-      const normName = normalizeText(cleanName);
-      if (!classMap.has(normName)) {
-        classMap.set(normName, {
-          name: cleanName,
-          type: item.classType || 'FDASPL'
-        });
+    for (const lk of lookups) {
+      if (!primaryRxcui && lk.rxcui) primaryRxcui = lk.rxcui;
+      for (const c of lk.classes) {
+        const normName = normalizeText(c.name);
+        if (!classMap.has(normName)) {
+          classMap.set(normName, c);
+        }
+        deriveClassSearchTerms(c.name).forEach((t) => allTerms.add(t));
       }
-      deriveClassSearchTerms(cleanName).forEach((t) => allTerms.add(t));
     }
 
     const res = {
       ok: true,
-      rxcui,
+      rxcui: primaryRxcui,
       classes: [...classMap.values()],
       searchTerms: [...allTerms]
     };
@@ -1539,50 +1635,272 @@ async function fetchOpenFdaLabel(genericEn) {
   }
 }
 
-function findDrugMentionsInText(text, targetDrug, targetRxInfo = null) {
+function splitIntoSentenceAwareBlocks(text) {
+  const normalized = String(text || '').replace(/\r\n/g, '\n').trim();
+  if (!normalized) return [];
+
+  // Dividir por saltos de línea o cabeceras numeradas de sección FDA (ej. "7.1 ", "7.2 ")
+  const rawBlocks = normalized
+    .split(/\n+|(?=(?:^|\s)7\.\d+\s+[A-Z])/)
+    .map((b) => b.replace(/\s+/g, ' ').trim())
+    .filter((b) => b.length > 0);
+
+  const blocks = [];
+  for (const block of rawBlocks) {
+    if (block.length <= 2400) {
+      blocks.push(block);
+      continue;
+    }
+    // Si un bloque individual es muy extenso, agrupar oraciones completas sin cortar ninguna
+    const sentences = block.match(/[^.!?]+(?:[.!?]+(?:\s|$)|$)/g) || [block];
+    let current = '';
+    for (const s of sentences) {
+      if (current && (current.length + s.length) > 1400) {
+        blocks.push(current.trim());
+        current = s;
+      } else {
+        current += s;
+      }
+    }
+    if (current.trim()) blocks.push(current.trim());
+  }
+  return blocks;
+}
+
+function findDrugMentionsInText(text, targetDrug, targetRxInfo = null, sourceDrug = null) {
   if (!text) return [];
-  const candidates = getSearchTermsForDrug(targetDrug, targetRxInfo);
-  const matches = [];
 
-  for (const { term, matchType } of candidates) {
-    const rx = new RegExp(`\\b${escapeRegExp(term)}\\b`, 'i');
-    const m = rx.exec(text);
-    if (m) {
-      const idx = m.index;
-      const start = Math.max(0, idx - 130);
-      const end = Math.min(text.length, idx + m[0].length + 220);
-      let snippet = text.slice(start, end).replace(/\s+/g, ' ').trim();
-      if (start > 0) snippet = '…' + snippet;
-      if (end < text.length) snippet = snippet + '…';
+  const sourceGenericNorm = normalizeText(sourceDrug?.generic_en || sourceDrug?.nombre || '');
+  const sourceTokens = getDrugTokens(sourceGenericNorm);
 
-      matches.push({
-        matched_term: m[0],
-        match_type: matchType,
-        excerpt: snippet
-      });
-      // Tomar la coincidencia más específica (genérico antes que clase RxNorm)
+  const candidates = getSearchTermsForDrug(targetDrug, targetRxInfo).filter(({ term, matchType }) => {
+    const termNorm = normalizeText(term);
+    if (!termNorm || GENERIC_RXNORM_NOISE.has(termNorm)) return false;
+
+    // Evitar falsos positivos: ignorar coincidencia si el término es parte del nombre propio del fármaco fuente
+    if (matchType === 'generic' && sourceGenericNorm) {
+      if (sourceGenericNorm.includes(termNorm) || sourceTokens.includes(termNorm)) {
+        return false;
+      }
+    }
+    return true;
+  });
+
+  if (candidates.length === 0) return [];
+
+  const blocks = splitIntoSentenceAwareBlocks(text);
+  const matchedBlocks = [];
+  let bestCandidate = null;
+
+  for (const block of blocks) {
+    let blockMatched = null;
+    for (const cand of candidates) {
+      const rx = new RegExp(`\\b${escapeRegExp(cand.term)}\\b`, 'i');
+      const m = rx.exec(block);
+      if (m) {
+        blockMatched = { matched_term: m[0], match_type: cand.matchType };
+        break;
+      }
+    }
+    if (blockMatched) {
+      matchedBlocks.push(block);
+      if (!bestCandidate || (bestCandidate.match_type === 'rxnorm_class' && blockMatched.match_type === 'generic')) {
+        bestCandidate = blockMatched;
+      }
+    }
+  }
+
+  if (matchedBlocks.length === 0 || !bestCandidate) return [];
+
+  return [{
+    matched_term: bestCandidate.matched_term,
+    match_type: bestCandidate.match_type,
+    extracto_en: matchedBlocks.join('\n\n')
+  }];
+}
+
+function chunkTextForTranslation(text, maxLen = 1500) {
+  const clean = String(text || '').trim();
+  if (!clean) return [];
+  if (clean.length <= maxLen) return [clean];
+
+  const chunks = [];
+  const paragraphs = clean.split(/\n{2,}/);
+  let current = '';
+
+  const pushChunk = (val) => {
+    const trimmed = val.trim();
+    if (trimmed) chunks.push(trimmed);
+  };
+
+  for (const para of paragraphs) {
+    const p = para.trim();
+    if (!p) continue;
+
+    if ((current ? current.length + 2 + p.length : p.length) <= maxLen) {
+      current = current ? `${current}\n\n${p}` : p;
+      continue;
+    }
+
+    if (current) {
+      pushChunk(current);
+      current = '';
+    }
+
+    if (p.length <= maxLen) {
+      current = p;
+      continue;
+    }
+
+    // Dividir párrafo largo respetando oraciones completas
+    const sentences = p.match(/[^.!?]+(?:[.!?]+(?:\s|$)|$)/g) || [p];
+    for (const s of sentences) {
+      if (s.length > maxLen) {
+        if (current) {
+          pushChunk(current);
+          current = '';
+        }
+        // Fallback por palabras si una sola oración supera maxLen
+        const words = s.split(/\s+/);
+        let wBuf = '';
+        for (const w of words) {
+          if (wBuf && (wBuf.length + 1 + w.length) > maxLen) {
+            pushChunk(wBuf);
+            wBuf = w;
+          } else {
+            wBuf = wBuf ? `${wBuf} ${w}` : w;
+          }
+        }
+        if (wBuf) current = wBuf;
+      } else if ((current ? current.length + s.length : s.length) <= maxLen) {
+        current += s;
+      } else {
+        pushChunk(current);
+        current = s;
+      }
+    }
+  }
+
+  if (current) pushChunk(current);
+  return chunks;
+}
+
+async function traducirTextoEnEs(textoEn) {
+  const clean = String(textoEn || '').trim();
+  if (!clean) return null;
+  if (state.translationMemCache.has(clean)) {
+    return state.translationMemCache.get(clean);
+  }
+  if (!navigator.onLine) return null;
+
+  const chunks = chunkTextForTranslation(clean, 1500);
+  if (chunks.length === 0) return null;
+
+  try {
+    const translatedChunks = [];
+    for (const bloque of chunks) {
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=es&dt=t&q=${encodeURIComponent(bloque)}`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`Translate HTTP ${resp.status}`);
+      const data = await resp.json();
+      if (!Array.isArray(data?.[0])) throw new Error('Formato de traducción inesperado');
+      const translatedPart = data[0].map((item) => (Array.isArray(item) ? item[0] : '')).join('');
+      translatedChunks.push(translatedPart.trim());
+    }
+    const result = translatedChunks.filter(Boolean).join('\n\n');
+    if (!result) return null;
+    state.translationMemCache.set(clean, result);
+    return result;
+  } catch (err) {
+    console.warn('Traducción automática falló, usando texto original en inglés:', err);
+    return null;
+  }
+}
+
+function getPreviewRespectingSentence(text, maxChars = 1200) {
+  const clean = String(text || '').trim();
+  if (clean.length <= maxChars) {
+    return { preview: clean, isTruncated: false };
+  }
+
+  // Buscar cierre de oración antes o cerca de maxChars sin cortar palabras ni oraciones
+  let cutIdx = -1;
+  const searchUpper = Math.min(clean.length, maxChars + 260);
+  for (let i = Math.min(maxChars, clean.length - 1); i >= Math.floor(maxChars * 0.55); i--) {
+    const ch = clean[i];
+    if ((ch === '.' || ch === '!' || ch === '?') && (i + 1 === clean.length || /\s/.test(clean[i + 1]))) {
+      cutIdx = i + 1;
       break;
     }
   }
-  return matches;
+  if (cutIdx === -1) {
+    for (let i = maxChars; i < searchUpper; i++) {
+      const ch = clean[i];
+      if ((ch === '.' || ch === '!' || ch === '?') && (i + 1 === clean.length || /\s/.test(clean[i + 1]))) {
+        cutIdx = i + 1;
+        break;
+      }
+    }
+  }
+  if (cutIdx === -1) {
+    // Último recurso: salto de línea o espacio completo antes de maxChars
+    const nl = clean.lastIndexOf('\n', maxChars);
+    const sp = clean.lastIndexOf(' ', maxChars);
+    cutIdx = Math.max(nl, sp);
+    if (cutIdx <= 0) cutIdx = maxChars;
+  }
+
+  return {
+    preview: clean.slice(0, cutIdx).trim(),
+    isTruncated: cutIdx < clean.length
+  };
 }
 
-function highlightTermHtml(text, term) {
+function highlightTermHtml(text, terms = []) {
   const escaped = escapeHtml(text);
-  if (!term) return escaped;
-  const rx = new RegExp(`(${escapeRegExp(escapeHtml(term))})`, 'gi');
-  return escaped.replace(rx, '<mark>$1</mark>');
+  const termList = Array.isArray(terms) ? terms : [terms];
+  let out = escaped;
+  const seen = new Set();
+  for (const t of termList) {
+    const clean = String(t || '').trim();
+    if (clean.length < 3) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const rx = new RegExp(`(${escapeRegExp(escapeHtml(clean))})`, 'gi');
+    out = out.replace(rx, '<mark>$1</mark>');
+  }
+  return out;
+}
+
+function isValidTranslatedCacheEntry(entry) {
+  return Boolean(
+    entry &&
+    entry.status === 'detected' &&
+    Array.isArray(entry.matches) &&
+    entry.matches.length > 0 &&
+    entry.matches.every((m) => Boolean(m.extracto_es) && Boolean(m.extracto_en))
+  );
 }
 
 async function checkPairWithOpenFdaEnriched(drugA, drugB, rxA, rxB) {
   const pairKey = makePairKey(drugA.id, drugB.id);
   const cached = state.data.interacciones_cache[pairKey];
-  if (cached && cached.status === 'detected') {
+
+  if (isValidTranslatedCacheEntry(cached)) {
     return { ...cached, layer: 3, pairKey, fromCache: true };
   }
 
+  // Si el caché antiguo no tiene extracto_es completo y hay conexión, descartarlo y re-consultar
+  if (cached && navigator.onLine) {
+    delete state.data.interacciones_cache[pairKey];
+    saveLocalState(null);
+  }
+
   if (!navigator.onLine) {
-    if (cached) return { ...cached, layer: 3, pairKey, fromCache: true };
+    if (cached && cached.status === 'detected') {
+      return { ...cached, layer: 3, pairKey, fromCache: true };
+    }
     return {
       layer: 3,
       pairKey,
@@ -1623,29 +1941,43 @@ async function checkPairWithOpenFdaEnriched(drugA, drugB, rxA, rxB) {
     };
   }
 
-  const foundMatches = [];
+  const rawMatches = [];
   if (labelA.ok && labelA.text) {
-    for (const m of findDrugMentionsInText(labelA.text, drugB, rxB)) {
-      foundMatches.push({
+    for (const m of findDrugMentionsInText(labelA.text, drugB, rxB, drugA)) {
+      rawMatches.push({
         source: drugA.generic_en,
+        target_nombre: drugB.nombre,
         matched_term: m.matched_term,
         match_type: m.match_type,
-        excerpt: m.excerpt
+        extracto_en: m.extracto_en
       });
     }
   }
   if (labelB.ok && labelB.text) {
-    for (const m of findDrugMentionsInText(labelB.text, drugA, rxA)) {
-      foundMatches.push({
+    for (const m of findDrugMentionsInText(labelB.text, drugA, rxA, drugB)) {
+      rawMatches.push({
         source: drugB.generic_en,
+        target_nombre: drugA.nombre,
         matched_term: m.matched_term,
         match_type: m.match_type,
-        excerpt: m.excerpt
+        extracto_en: m.extracto_en
       });
     }
   }
 
-  if (foundMatches.length > 0) {
+  if (rawMatches.length > 0) {
+    const foundMatches = await Promise.all(rawMatches.map(async (m) => {
+      const extractoEs = await traducirTextoEnEs(m.extracto_en);
+      return {
+        source: m.source,
+        target_nombre: m.target_nombre,
+        matched_term: m.matched_term,
+        match_type: m.match_type,
+        extracto_es: extractoEs || null,
+        extracto_en: m.extracto_en
+      };
+    }));
+
     const positiveEntry = {
       pair: pairKey,
       drugA: { id: drugA.id, nombre: drugA.nombre, generic_en: drugA.generic_en },
@@ -1655,7 +1987,7 @@ async function checkPairWithOpenFdaEnriched(drugA, drugB, rxA, rxB) {
       checked_at: new Date().toISOString()
     };
 
-    // Guardar resultados positivos en interacciones_cache para disponibilidad offline
+    // Guardar resultados positivos (extracto_es + extracto_en) en interacciones_cache
     state.data.interacciones_cache[pairKey] = positiveEntry;
     saveLocalState(null);
 
@@ -1718,6 +2050,27 @@ function renderPolyActiveList() {
 }
 
 function renderCapa1AlertCard(alert) {
+  if (alert.isDuplication) {
+    return `
+      <article class="interaction-card severity-moderada">
+        <div class="interaction-head">
+          <div>
+            <div class="interaction-pair-title">${escapeHtml(alert.nombre)}</div>
+            <div class="meta-hint">${escapeHtml(alert.motivo)}</div>
+          </div>
+          <div class="interaction-badges">
+            <span class="status-badge badge-sev-moderada">Duplicidad Terapéutica</span>
+            <span class="badge-layer">Capa 1 · Guía Clínica Local</span>
+          </div>
+        </div>
+        <div class="interaction-detail-box conducta-box">
+          <span class="interaction-detail-label">Advertencia Clínica</span>
+          <div>${escapeHtml(alert.mensaje)}</div>
+        </div>
+      </article>
+    `;
+  }
+
   const sevLabels = {
     contraindicada: 'Contraindicada',
     mayor: 'Mayor',
@@ -1787,6 +2140,41 @@ function renderRxNormClassesBar(drugs, rxResultsMap) {
   `;
 }
 
+function formatExcerptHtml(m, uiState = { expanded: false, showEn: false }) {
+  const hasEs = Boolean(m.extracto_es);
+  const fullEn = m.extracto_en || m.excerpt || '';
+  const fullEs = m.extracto_es || '';
+  const useEn = uiState.showEn || !hasEs;
+  const activeFull = useEn ? fullEn : fullEs;
+
+  const { preview, isTruncated } = getPreviewRespectingSentence(activeFull, 1200);
+  const displayedText = uiState.expanded ? activeFull : preview;
+  const highlightCandidates = [m.matched_term, m.target_nombre].filter(Boolean);
+
+  const matchVia = m.match_type === 'rxnorm_class'
+    ? `Clase RxNorm: <strong>${escapeHtml(m.matched_term)}</strong>`
+    : `Genérico: <strong>${escapeHtml(m.matched_term)}</strong>`;
+  const langTag = useEn
+    ? '<span class="excerpt-lang-tag">EN (FDA)</span>'
+    : '<span class="excerpt-lang-tag es">ES (Traducido)</span>';
+
+  const expandBtn = isTruncated
+    ? `<button type="button" class="excerpt-link-btn" data-toggle-expand="1">${uiState.expanded ? 'Mostrar menos' : 'Mostrar sección completa'}</button>`
+    : '';
+  const langBtn = (hasEs && fullEn)
+    ? `<button type="button" class="excerpt-link-btn" data-toggle-lang="1">${useEn ? 'Ver traducción al español' : 'Ver original en inglés'}</button>`
+    : '';
+
+  return `
+    <div class="excerpt-header">
+      <div class="meta-hint">Fuente ficha OpenFDA <code>${escapeHtml(m.source)}</code> · Coincidencia por ${matchVia}</div>
+      ${langTag}
+    </div>
+    <div class="excerpt-body">${highlightTermHtml(displayedText, highlightCandidates)}</div>
+    ${(expandBtn || langBtn) ? `<div class="excerpt-actions">${expandBtn}${langBtn}</div>` : ''}
+  `;
+}
+
 function renderInteractionCard(res) {
   const title = `${escapeHtml(res.drugA.nombre)} + ${escapeHtml(res.drugB.nombre)}`;
   const sub = `${escapeHtml(res.drugA.generic_en)} ↔ ${escapeHtml(res.drugB.generic_en)}`;
@@ -1814,17 +2202,11 @@ function renderInteractionCard(res) {
 
   const recheckBtn = `<button type="button" class="btn btn-ghost btn-sm" data-recheck-pair="${escapeHtml(res.pairKey)}">Re-consultar</button>`;
 
-  const excerptsHtml = (res.matches || []).map((m) => {
-    const matchVia = m.match_type === 'rxnorm_class'
-      ? `Clase RxNorm: <strong>${escapeHtml(m.matched_term)}</strong>`
-      : `Genérico: <strong>${escapeHtml(m.matched_term)}</strong>`;
-    return `
-      <div class="interaction-excerpt">
-        <div class="meta-hint">Fuente ficha OpenFDA <code>${escapeHtml(m.source)}</code> · Coincidencia por ${matchVia}</div>
-        <div>${highlightTermHtml(m.excerpt, m.matched_term)}</div>
-      </div>
-    `;
-  }).join('');
+  const excerptsHtml = (res.matches || []).map((m, idx) => `
+    <div class="interaction-excerpt" data-pair-key="${escapeHtml(res.pairKey)}" data-match-idx="${idx}" data-expanded="0" data-show-en="0">
+      ${formatExcerptHtml(m, { expanded: false, showEn: false })}
+    </div>
+  `).join('');
 
   return `
     <article class="interaction-card status-detected severity-mayor">
@@ -1932,23 +2314,52 @@ async function runAllPairsInteractionCheck() {
 
     resultsEl.innerHTML = parts.join('');
 
+    const itemByPair = new Map(capa3Items.map((it) => [it.pairKey, it]));
+
     resultsEl.querySelectorAll('[data-recheck-pair]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.recheckPair;
         delete state.data.interacciones_cache[key];
         state.fdaLabelMemCache.clear();
         state.rxNormMemCache.clear();
+        state.translationMemCache.clear();
         saveLocalState(null);
         runAllPairsInteractionCheck();
       });
     });
+
+    const wireExcerptButtons = (box) => {
+      const pairKey = box.dataset.pairKey;
+      const idx = Number(box.dataset.matchIdx);
+      const item = itemByPair.get(pairKey) || state.data.interacciones_cache[pairKey];
+      const matchObj = item?.matches?.[idx];
+      if (!matchObj) return;
+
+      box.querySelector('[data-toggle-expand]')?.addEventListener('click', () => {
+        const expanded = box.dataset.expanded === '1' ? false : true;
+        box.dataset.expanded = expanded ? '1' : '0';
+        const showEn = box.dataset.showEn === '1';
+        box.innerHTML = formatExcerptHtml(matchObj, { expanded, showEn });
+        wireExcerptButtons(box);
+      });
+
+      box.querySelector('[data-toggle-lang]')?.addEventListener('click', () => {
+        const showEn = box.dataset.showEn === '1' ? false : true;
+        box.dataset.showEn = showEn ? '1' : '0';
+        const expanded = box.dataset.expanded === '1';
+        box.innerHTML = formatExcerptHtml(matchObj, { expanded, showEn });
+        wireExcerptButtons(box);
+      });
+    };
+
+    resultsEl.querySelectorAll('.interaction-excerpt[data-pair-key]').forEach(wireExcerptButtons);
   };
 
-  // Pintado inmediato (Capa 1 + caché Capa 3 existente)
+  // Pintado inmediato (Capa 1 + caché Capa 3 válido con traducción)
   const initialCached = remainingPairs
     .map((p) => {
       const c = state.data.interacciones_cache[p.pairKey];
-      return c && c.status === 'detected' ? { ...c, layer: 3, pairKey: p.pairKey, fromCache: true } : null;
+      return isValidTranslatedCacheEntry(c) ? { ...c, layer: 3, pairKey: p.pairKey, fromCache: true } : null;
     })
     .filter(Boolean);
 
@@ -2776,6 +3187,7 @@ function initSettingsModule() {
     state.data.interacciones_cache = {};
     state.fdaLabelMemCache.clear();
     state.rxNormMemCache.clear();
+    state.translationMemCache.clear();
     saveLocalState(null);
     refreshSettingsModalView();
     runAllPairsInteractionCheck();
