@@ -73,6 +73,7 @@ const state = {
   // UI Interacciones
   polyDrugs: [], // [{ id, nombre, generic_en }]
   fdaLabelMemCache: new Map(), // generic_en -> { ok, status, text, matchedName }
+  rxNormMemCache: new Map(), // generic_en -> { ok, rxcui, classes, searchTerms }
   interactionRunId: 0,
 
   // UI Anamnesis
@@ -1251,33 +1252,252 @@ function initVademecumModule() {
 }
 
 /* ==========================================================================
-   MÓDULO 2: Chequeador Automático de Interacciones (Caché + OpenFDA)
+   MÓDULO 2: Motor Híbrido en Cascada de 3 Capas
+   Capa 1: Guías Clínicas Locales (Offline instantáneo)
+   Capa 2: RxNorm NIH (Clases terapéuticas EPC/ATC)
+   Capa 3: OpenFDA SPL enriquecido + Caché local
    ========================================================================== */
 
 function makePairKey(idA, idB) {
   return [normalizeText(idA).replace(/\s+/g, '-'), normalizeText(idB).replace(/\s+/g, '-')].sort().join('__');
 }
 
-function getSearchTermsForDrug(drug) {
-  const generic = normalizeText(drug.generic_en || drug.nombre);
-  const terms = new Set([generic]);
+function getDrugTokens(str) {
+  return normalizeText(str).split(/[\s/+,-]+/).filter(Boolean);
+}
 
-  // Agregar palabras individuales si es fármaco combinado (ej. amoxicillin clavulanate)
-  generic.split(/[\s/+,-]+/).forEach((w) => {
-    if (w.length >= 4) terms.add(w);
+function drugMatchesRuleGroup(drug, groupTerms) {
+  if (!Array.isArray(groupTerms) || groupTerms.length === 0) return false;
+  const genericNorm = normalizeText(drug.generic_en || drug.nombre);
+  if (!genericNorm) return false;
+  const drugTokens = getDrugTokens(genericNorm);
+
+  return groupTerms.some((term) => {
+    const termNorm = normalizeText(term);
+    if (!termNorm) return false;
+    if (genericNorm === termNorm) return true;
+    const termTokens = getDrugTokens(termNorm);
+    if (termTokens.length === 0) return false;
+    return termTokens.every((tt) => drugTokens.includes(tt));
   });
+}
 
-  // Sinónimos / clases conocidos
-  if (DRUG_SYNONYMS[generic]) {
-    DRUG_SYNONYMS[generic].forEach((t) => terms.add(t));
+function evaluateLocalRules(drugs) {
+  const rules = Array.isArray(window.INTERACCIONES_CLINICAS) ? window.INTERACCIONES_CLINICAS : [];
+  const alerts = [];
+  const coveredPairs = new Set();
+
+  for (const rule of rules) {
+    const idxA = [];
+    const idxB = [];
+    const idxC = [];
+
+    drugs.forEach((d, idx) => {
+      if (drugMatchesRuleGroup(d, rule.grupoA)) idxA.push(idx);
+      if (drugMatchesRuleGroup(d, rule.grupoB)) idxB.push(idx);
+      if (Array.isArray(rule.grupoC_opcional) && drugMatchesRuleGroup(d, rule.grupoC_opcional)) {
+        idxC.push(idx);
+      }
+    });
+
+    const validPairs = [];
+    const involvedIndices = new Set();
+
+    for (const a of idxA) {
+      for (const b of idxB) {
+        if (a === b) continue;
+        const normA = normalizeText(drugs[a].generic_en || drugs[a].nombre);
+        const normB = normalizeText(drugs[b].generic_en || drugs[b].nombre);
+        if (normA === normB) continue;
+        validPairs.push([a, b]);
+        involvedIndices.add(a);
+        involvedIndices.add(b);
+      }
+    }
+
+    if (validPairs.length === 0) continue;
+
+    // Registrar pares A-B cubiertos por Capa 1
+    for (const [a, b] of validPairs) {
+      coveredPairs.add(makePairKey(drugs[a].id, drugs[b].id));
+    }
+
+    // Agregar grupo C opcional si hay fármacos distintos coincidentes
+    const matchedCIndices = idxC.filter((c) => !involvedIndices.has(c));
+    for (const c of matchedCIndices) {
+      involvedIndices.add(c);
+      for (const baseIdx of [...involvedIndices]) {
+        if (baseIdx !== c) {
+          coveredPairs.add(makePairKey(drugs[baseIdx].id, drugs[c].id));
+        }
+      }
+    }
+
+    alerts.push({
+      layer: 1,
+      ruleId: rule.id,
+      nombre: rule.nombre,
+      severidad: rule.severidad || 'moderada',
+      involvedDrugs: [...involvedIndices].map((i) => drugs[i]),
+      hasOptionalC: matchedCIndices.length > 0,
+      hasOptionalRule: Array.isArray(rule.grupoC_opcional) && rule.grupoC_opcional.length > 0,
+      mecanismo: rule.mecanismo,
+      conducta: rule.conducta
+    });
   }
-  for (const word of generic.split(/[\s/+,-]+/)) {
-    if (DRUG_SYNONYMS[word]) {
-      DRUG_SYNONYMS[word].forEach((t) => terms.add(t));
+
+  const sevRank = { contraindicated: 0, contraindicada: 0, mayor: 1, moderada: 2 };
+  alerts.sort((a, b) => (sevRank[a.severidad] ?? 9) - (sevRank[b.severidad] ?? 9));
+
+  return { alerts, coveredPairs };
+}
+
+function deriveClassSearchTerms(rawClassName) {
+  const cleaned = String(rawClassName || '')
+    .replace(/\[(EPC|MOA|PE|CS|ATC)\]/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return [];
+
+  const terms = new Set([cleaned]);
+  const lower = cleaned.toLowerCase();
+
+  // Mapeos frecuentes FDASPL -> terminología usada en fichas OpenFDA SPL
+  const classExpansions = [
+    ['nonsteroidal anti-inflammatory', ['NSAID', 'NSAIDs', 'nonsteroidal anti-inflammatory']],
+    ['macrolide', ['macrolide', 'macrolides']],
+    ['corticosteroid', ['corticosteroid', 'corticosteroids']],
+    ['proton pump inhibitor', ['proton pump inhibitor', 'proton pump inhibitors', 'PPI']],
+    ['serotonin reuptake inhibitor', ['SSRI', 'SSRIs', 'selective serotonin reuptake inhibitor', 'serotonergic']],
+    ['serotonin and norepinephrine reuptake', ['SNRI', 'SNRIs', 'serotonergic']],
+    ['angiotensin converting enzyme inhibitor', ['ACE inhibitor', 'ACE inhibitors']],
+    ['angiotensin 2 receptor blocker', ['angiotensin II receptor blocker', 'ARB', 'ARBs']],
+    ['beta-adrenergic blocker', ['beta-blocker', 'beta-blockers', 'beta blocker']],
+    ['calcium channel blocker', ['calcium channel blocker', 'calcium channel blockers']],
+    ['thiazide', ['thiazide', 'thiazides', 'diuretic']],
+    ['loop diuretic', ['loop diuretic', 'diuretic']],
+    ['hmg-coa reductase inhibitor', ['statin', 'statins', 'HMG-CoA reductase inhibitor']],
+    ['azole antifungal', ['azole', 'antifungal']],
+    ['fluoroquinolone', ['fluoroquinolone', 'fluoroquinolones', 'quinolone']],
+    ['aminoglycoside', ['aminoglycoside', 'aminoglycosides']],
+    ['penicillin', ['penicillin', 'penicillins']],
+    ['cephalosporin', ['cephalosporin', 'cephalosporins']],
+    ['benzodiazepine', ['benzodiazepine', 'benzodiazepines']],
+    ['opioid', ['opioid', 'opioids']]
+  ];
+
+  for (const [needle, extras] of classExpansions) {
+    if (lower.includes(needle)) {
+      extras.forEach((e) => terms.add(e));
     }
   }
 
+  const root = cleaned
+    .replace(/\s+(Drug|Agent|Antibacterial|Antifungal|Antidepressant|Antipsychotic|Inhibitor)s?$/i, '')
+    .trim();
+  if (root.length >= 5 && !['drug', 'agent', 'oral', 'systemic'].includes(root.toLowerCase())) {
+    terms.add(root);
+  }
+
   return [...terms].filter((t) => t.length >= 3);
+}
+
+async function fetchRxNormClasses(genericEn) {
+  const key = normalizeText(genericEn);
+  if (!key) return { ok: false, rxcui: null, classes: [], searchTerms: [] };
+  if (state.rxNormMemCache.has(key)) {
+    return state.rxNormMemCache.get(key);
+  }
+  if (!navigator.onLine) {
+    return { ok: false, offline: true, rxcui: null, classes: [], searchTerms: [] };
+  }
+
+  try {
+    const rxcuiUrl = `https://rxnav.nlm.nih.gov/REST/rxcui.json?name=${encodeURIComponent(genericEn.trim())}&search=2`;
+    const rxcuiResp = await fetch(rxcuiUrl);
+    if (!rxcuiResp.ok) throw new Error(`RxNorm rxcui HTTP ${rxcuiResp.status}`);
+    const rxcuiJson = await rxcuiResp.json();
+    const rxcui = rxcuiJson?.idGroup?.rxnormId?.[0] || null;
+
+    if (!rxcui) {
+      const emptyRes = { ok: true, rxcui: null, classes: [], searchTerms: [] };
+      state.rxNormMemCache.set(key, emptyRes);
+      return emptyRes;
+    }
+
+    const classUrl = `https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=${encodeURIComponent(rxcui)}&relaSource=FDASPL`;
+    const classResp = await fetch(classUrl);
+    if (!classResp.ok) throw new Error(`RxClass HTTP ${classResp.status}`);
+    const classJson = await classResp.json();
+
+    const rawList = classJson?.rxclassDrugInfoList?.rxclassDrugInfo || [];
+    const classMap = new Map();
+    const allTerms = new Set();
+
+    for (const entry of rawList) {
+      const item = entry?.rxclassMinConceptItem;
+      if (!item?.className) continue;
+      const cleanName = item.className.replace(/\[(EPC|MOA|PE|CS|ATC)\]/gi, '').trim();
+      if (!cleanName) continue;
+      const normName = normalizeText(cleanName);
+      if (!classMap.has(normName)) {
+        classMap.set(normName, {
+          name: cleanName,
+          type: item.classType || 'FDASPL'
+        });
+      }
+      deriveClassSearchTerms(cleanName).forEach((t) => allTerms.add(t));
+    }
+
+    const res = {
+      ok: true,
+      rxcui,
+      classes: [...classMap.values()],
+      searchTerms: [...allTerms]
+    };
+    state.rxNormMemCache.set(key, res);
+    return res;
+  } catch (err) {
+    console.warn(`RxNorm lookup falló para ${genericEn}:`, err);
+    return { ok: false, error: err.message, rxcui: null, classes: [], searchTerms: [] };
+  }
+}
+
+function getSearchTermsForDrug(drug, rxNormInfo = null) {
+  const generic = normalizeText(drug.generic_en || drug.nombre);
+  const terms = [];
+  const seen = new Set();
+
+  const pushTerm = (t, matchType) => {
+    const clean = String(t || '').trim();
+    const norm = clean.toLowerCase();
+    if (clean.length < 3 || seen.has(norm)) return;
+    seen.add(norm);
+    terms.push({ term: clean, matchType });
+  };
+
+  // 1. Nombre genérico exacto y componentes
+  pushTerm(generic, 'generic');
+  generic.split(/[\s/+,-]+/).forEach((w) => {
+    if (w.length >= 4) pushTerm(w, 'generic');
+  });
+
+  // 2. Sinónimos locales
+  if (DRUG_SYNONYMS[generic]) {
+    DRUG_SYNONYMS[generic].forEach((t) => pushTerm(t, 'generic'));
+  }
+  for (const word of generic.split(/[\s/+,-]+/)) {
+    if (DRUG_SYNONYMS[word]) {
+      DRUG_SYNONYMS[word].forEach((t) => pushTerm(t, 'generic'));
+    }
+  }
+
+  // 3. Clases terapéuticas enriquecidas desde RxNorm NIH (Capa 2)
+  if (rxNormInfo?.searchTerms?.length) {
+    rxNormInfo.searchTerms.forEach((t) => pushTerm(t, 'rxnorm_class'));
+  }
+
+  return terms;
 }
 
 async function fetchOpenFdaLabel(genericEn) {
@@ -1315,17 +1535,16 @@ async function fetchOpenFdaLabel(genericEn) {
     state.fdaLabelMemCache.set(key, res);
     return res;
   } catch (err) {
-    // Error de red / offline / timeout
     return { ok: false, networkError: true, error: err.message, text: '' };
   }
 }
 
-function findDrugMentionsInText(text, targetDrug) {
+function findDrugMentionsInText(text, targetDrug, targetRxInfo = null) {
   if (!text) return [];
-  const terms = getSearchTermsForDrug(targetDrug);
+  const candidates = getSearchTermsForDrug(targetDrug, targetRxInfo);
   const matches = [];
 
-  for (const term of terms) {
+  for (const { term, matchType } of candidates) {
     const rx = new RegExp(`\\b${escapeRegExp(term)}\\b`, 'i');
     const m = rx.exec(text);
     if (m) {
@@ -1338,9 +1557,10 @@ function findDrugMentionsInText(text, targetDrug) {
 
       matches.push({
         matched_term: m[0],
+        match_type: matchType,
         excerpt: snippet
       });
-      // Tomar la primera coincidencia más específica (términos exactos van primero en getSearchTermsForDrug)
+      // Tomar la coincidencia más específica (genérico antes que clase RxNorm)
       break;
     }
   }
@@ -1354,15 +1574,17 @@ function highlightTermHtml(text, term) {
   return escaped.replace(rx, '<mark>$1</mark>');
 }
 
-async function checkPairInteraction(drugA, drugB) {
+async function checkPairWithOpenFdaEnriched(drugA, drugB, rxA, rxB) {
   const pairKey = makePairKey(drugA.id, drugB.id);
   const cached = state.data.interacciones_cache[pairKey];
-  if (cached) {
-    return { ...cached, pairKey, fromCache: true };
+  if (cached && cached.status === 'detected') {
+    return { ...cached, layer: 3, pairKey, fromCache: true };
   }
 
   if (!navigator.onLine) {
+    if (cached) return { ...cached, layer: 3, pairKey, fromCache: true };
     return {
+      layer: 3,
       pairKey,
       drugA,
       drugB,
@@ -1379,6 +1601,7 @@ async function checkPairInteraction(drugA, drugB) {
 
   if (labelA.networkError && labelB.networkError) {
     return {
+      layer: 3,
       pairKey,
       drugA,
       drugB,
@@ -1390,6 +1613,7 @@ async function checkPairInteraction(drugA, drugB) {
 
   if (labelA.notFound && labelB.notFound) {
     return {
+      layer: 3,
       pairKey,
       drugA,
       drugB,
@@ -1401,38 +1625,52 @@ async function checkPairInteraction(drugA, drugB) {
 
   const foundMatches = [];
   if (labelA.ok && labelA.text) {
-    for (const m of findDrugMentionsInText(labelA.text, drugB)) {
+    for (const m of findDrugMentionsInText(labelA.text, drugB, rxB)) {
       foundMatches.push({
         source: drugA.generic_en,
         matched_term: m.matched_term,
+        match_type: m.match_type,
         excerpt: m.excerpt
       });
     }
   }
   if (labelB.ok && labelB.text) {
-    for (const m of findDrugMentionsInText(labelB.text, drugA)) {
+    for (const m of findDrugMentionsInText(labelB.text, drugA, rxA)) {
       foundMatches.push({
         source: drugB.generic_en,
         matched_term: m.matched_term,
+        match_type: m.match_type,
         excerpt: m.excerpt
       });
     }
   }
 
-  const resultEntry = {
-    pair: pairKey,
-    drugA: { id: drugA.id, nombre: drugA.nombre, generic_en: drugA.generic_en },
-    drugB: { id: drugB.id, nombre: drugB.nombre, generic_en: drugB.generic_en },
-    status: foundMatches.length > 0 ? 'detected' : 'none_found',
-    matches: foundMatches,
-    checked_at: new Date().toISOString()
+  if (foundMatches.length > 0) {
+    const positiveEntry = {
+      pair: pairKey,
+      drugA: { id: drugA.id, nombre: drugA.nombre, generic_en: drugA.generic_en },
+      drugB: { id: drugB.id, nombre: drugB.nombre, generic_en: drugB.generic_en },
+      status: 'detected',
+      matches: foundMatches,
+      checked_at: new Date().toISOString()
+    };
+
+    // Guardar resultados positivos en interacciones_cache para disponibilidad offline
+    state.data.interacciones_cache[pairKey] = positiveEntry;
+    saveLocalState(null);
+
+    return { ...positiveEntry, layer: 3, pairKey, fromCache: false };
+  }
+
+  return {
+    layer: 3,
+    pairKey,
+    drugA,
+    drugB,
+    status: 'none_found',
+    matches: [],
+    fromCache: false
   };
-
-  // Guardar resultado resuelto en caché localStorage sin marcar edición manual pendiente
-  state.data.interacciones_cache[pairKey] = resultEntry;
-  saveLocalState(null);
-
-  return { ...resultEntry, pairKey, fromCache: false };
 }
 
 function renderPolyActiveList() {
@@ -1453,8 +1691,8 @@ function renderPolyActiveList() {
   if (statusEl) {
     const pairs = (n * (n - 1)) / 2;
     statusEl.textContent = n < 2
-      ? 'Agrega al menos 2 fármacos para iniciar el cruce automático.'
-      : `Analizando ${pairs} ${pairs === 1 ? 'par' : 'pares'} (todos contra todos).`;
+      ? 'Agrega al menos 2 fármacos para iniciar el cruce en 3 capas.'
+      : `Motor híbrido analizando ${pairs} ${pairs === 1 ? 'par' : 'pares'} (Guías locales → RxNorm NIH → OpenFDA SPL).`;
   }
 
   if (!listEl) return;
@@ -1479,23 +1717,79 @@ function renderPolyActiveList() {
   });
 }
 
+function renderCapa1AlertCard(alert) {
+  const sevLabels = {
+    contraindicada: 'Contraindicada',
+    mayor: 'Mayor',
+    moderada: 'Moderada'
+  };
+  const sev = ['contraindicada', 'mayor', 'moderada'].includes(alert.severidad) ? alert.severidad : 'moderada';
+  const sevLabel = sevLabels[sev];
+  const drugsHtml = alert.involvedDrugs.map((d) => `
+    <span class="involved-pill">${escapeHtml(d.nombre)}</span>
+  `).join('');
+
+  const optionalNote = alert.hasOptionalRule && !alert.hasOptionalC
+    ? '<div class="meta-hint">Asociación de alto riesgo renal (IECA/ARA-II + AINE); riesgo extremo si se suma un diurético (Triple Whammy completo).</div>'
+    : '';
+
+  return `
+    <article class="interaction-card severity-${sev}">
+      <div class="interaction-head">
+        <div>
+          <div class="interaction-pair-title">${escapeHtml(alert.nombre)}</div>
+          ${optionalNote}
+        </div>
+        <div class="interaction-badges">
+          <span class="status-badge badge-sev-${sev}">${escapeHtml(sevLabel)}</span>
+          <span class="badge-layer">Capa 1 · Guía Clínica Local</span>
+        </div>
+      </div>
+
+      <div class="involved-drugs-row">
+        <span class="meta-hint">Fármacos involucrados:</span>
+        ${drugsHtml}
+      </div>
+
+      <div class="interaction-detail-grid">
+        <div class="interaction-detail-box">
+          <span class="interaction-detail-label">Mecanismo</span>
+          <div>${escapeHtml(alert.mecanismo)}</div>
+        </div>
+        <div class="interaction-detail-box conducta-box">
+          <span class="interaction-detail-label">Conducta Clínica</span>
+          <div>${escapeHtml(alert.conducta)}</div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderRxNormClassesBar(drugs, rxResultsMap) {
+  const chips = [];
+  for (const d of drugs) {
+    const info = rxResultsMap.get(normalizeText(d.generic_en));
+    if (info?.classes?.length) {
+      const topClasses = info.classes.slice(0, 3).map((c) => c.name).join(' · ');
+      chips.push(`
+        <span class="rxnorm-drug-chip">
+          <strong>${escapeHtml(d.nombre)}:</strong> ${escapeHtml(topClasses)}
+        </span>
+      `);
+    }
+  }
+  if (chips.length === 0) return '';
+  return `
+    <div class="rxnorm-classes-bar">
+      <strong>Capa 2 · Clases farmacológicas RxNorm (NIH / FDASPL)</strong>
+      <div class="rxnorm-classes-list">${chips.join('')}</div>
+    </div>
+  `;
+}
+
 function renderInteractionCard(res) {
   const title = `${escapeHtml(res.drugA.nombre)} + ${escapeHtml(res.drugB.nombre)}`;
   const sub = `${escapeHtml(res.drugA.generic_en)} ↔ ${escapeHtml(res.drugB.generic_en)}`;
-
-  if (res.status === 'loading') {
-    return `
-      <article class="interaction-card status-loading">
-        <div class="interaction-head">
-          <div>
-            <div class="interaction-pair-title">${title}</div>
-            <div class="meta-hint">${sub}</div>
-          </div>
-          <span class="status-badge badge-cache">Consultando OpenFDA...</span>
-        </div>
-      </article>
-    `;
-  }
 
   if (res.status === 'offline') {
     return `
@@ -1506,77 +1800,47 @@ function renderInteractionCard(res) {
             <div class="meta-hint">${sub}</div>
           </div>
           <div class="interaction-badges">
-            <span class="status-badge badge-warning">Modo Offline / Sin red</span>
+            <span class="status-badge badge-warning">Capa 3 Offline / Sin red</span>
           </div>
         </div>
-        <p class="clinical-disclaimer">No hay conexión para consultar OpenFDA y este par no está en caché local. Conéctate a internet o revisa referencias clínicas manualmente.</p>
-      </article>
-    `;
-  }
-
-  if (res.status === 'no_label') {
-    return `
-      <article class="interaction-card status-error">
-        <div class="interaction-head">
-          <div>
-            <div class="interaction-pair-title">${title}</div>
-            <div class="meta-hint">${sub}</div>
-          </div>
-          <span class="status-badge badge-warning">Ficha no encontrada en OpenFDA</span>
-        </div>
-        <p class="clinical-disclaimer">Verifica que el nombre genérico en inglés esté escrito correctamente (USAN, ej. <em>acetaminophen</em>, <em>albuterol</em>, <em>warfarin</em>) y evalúa clínicamente.</p>
+        <p class="clinical-disclaimer">No hay conexión para consultar RxNorm/OpenFDA y este par no tiene alerta en caché local. Las reglas clínicas locales (Capa 1) sí están activas.</p>
       </article>
     `;
   }
 
   const cacheBadge = res.fromCache
-    ? '<span class="status-badge badge-cache">Desde caché local</span>'
-    : '<span class="status-badge badge-cache">OpenFDA en vivo (guardado)</span>';
+    ? '<span class="status-badge badge-cache">Caché OpenFDA (offline)</span>'
+    : '<span class="badge-layer">Capa 3 · OpenFDA + RxNorm</span>';
 
   const recheckBtn = `<button type="button" class="btn btn-ghost btn-sm" data-recheck-pair="${escapeHtml(res.pairKey)}">Re-consultar</button>`;
 
-  if (res.status === 'detected') {
-    const excerptsHtml = (res.matches || []).map((m) => `
+  const excerptsHtml = (res.matches || []).map((m) => {
+    const matchVia = m.match_type === 'rxnorm_class'
+      ? `Clase RxNorm: <strong>${escapeHtml(m.matched_term)}</strong>`
+      : `Genérico: <strong>${escapeHtml(m.matched_term)}</strong>`;
+    return `
       <div class="interaction-excerpt">
-        <div class="meta-hint">Fuente ficha <code>${escapeHtml(m.source)}</code> · Coincidencia: <strong>${escapeHtml(m.matched_term)}</strong></div>
+        <div class="meta-hint">Fuente ficha OpenFDA <code>${escapeHtml(m.source)}</code> · Coincidencia por ${matchVia}</div>
         <div>${highlightTermHtml(m.excerpt, m.matched_term)}</div>
       </div>
-    `).join('');
-
-    return `
-      <article class="interaction-card status-detected">
-        <div class="interaction-head">
-          <div>
-            <div class="interaction-pair-title">⚠ ${title}</div>
-            <div class="meta-hint">${sub}</div>
-          </div>
-          <div class="interaction-badges">
-            <span class="status-badge badge-danger">Mención / Interacción Detectada</span>
-            ${cacheBadge}
-            ${recheckBtn}
-          </div>
-        </div>
-        ${excerptsHtml}
-        <p class="clinical-disclaimer">Evalúa significancia clínica, ajuste de dosis o monitoreo según contexto del paciente.</p>
-      </article>
     `;
-  }
+  }).join('');
 
-  // none_found
   return `
-    <article class="interaction-card status-none">
+    <article class="interaction-card status-detected severity-mayor">
       <div class="interaction-head">
         <div>
-          <div class="interaction-pair-title">${title}</div>
+          <div class="interaction-pair-title">⚠ ${title}</div>
           <div class="meta-hint">${sub}</div>
         </div>
         <div class="interaction-badges">
-          <span class="status-badge badge-success">Sin mención directa en OpenFDA</span>
+          <span class="status-badge badge-danger">Mención en Ficha OpenFDA</span>
           ${cacheBadge}
           ${recheckBtn}
         </div>
       </div>
-      <p class="clinical-disclaimer"><strong>Advertencia clínica:</strong> La ausencia de mención directa en la sección <code>drug_interactions</code> de OpenFDA no descarta interacciones farmacodinámicas, alergias cruzadas ni contraindicaciones por comorbilidad. Siempre confirmar con criterio clínico.</p>
+      ${excerptsHtml}
+      <p class="clinical-disclaimer">Evalúa significancia clínica, ajuste de dosis o monitoreo según contexto del paciente.</p>
     </article>
   `;
 }
@@ -1589,57 +1853,134 @@ async function runAllPairsInteractionCheck() {
   if (drugs.length < 2) {
     resultsEl.innerHTML = `
       <div class="empty-state">
-        Agrega 2 o más fármacos arriba para ejecutar automáticamente el cruce de interacciones.
+        Agrega 2 o más fármacos arriba para ejecutar automáticamente el análisis en cascada (Guías locales → RxNorm NIH → OpenFDA SPL).
       </div>
     `;
     return;
   }
 
   const runId = ++state.interactionRunId;
-  const pairs = [];
+
+  // CAPA 1: Evaluación instantánea offline con window.INTERACCIONES_CLINICAS
+  const { alerts: capa1Alerts, coveredPairs } = evaluateLocalRules(drugs);
+
+  // Determinar pares no cubiertos por Capa 1 para Capa 2 + Capa 3
+  const remainingPairs = [];
   for (let i = 0; i < drugs.length; i++) {
     for (let j = i + 1; j < drugs.length; j++) {
-      pairs.push({
-        pairKey: makePairKey(drugs[i].id, drugs[j].id),
-        drugA: drugs[i],
-        drugB: drugs[j],
-        status: 'loading'
-      });
+      const pairKey = makePairKey(drugs[i].id, drugs[j].id);
+      if (!coveredPairs.has(pairKey)) {
+        remainingPairs.push({
+          pairKey,
+          drugA: drugs[i],
+          drugB: drugs[j]
+        });
+      }
     }
   }
 
-  // Mostrar estado inicial (caché inmediato o cargando)
-  const currentResults = pairs.map((p) => {
-    const cached = state.data.interacciones_cache[p.pairKey];
-    return cached ? { ...cached, pairKey: p.pairKey, fromCache: true } : p;
-  });
+  const paintCascade = ({ rxMap = new Map(), capa3Items = [], isLoading = false }) => {
+    const parts = [];
 
-  const paintResults = (items) => {
-    // Ordenar alertas detectadas primero
-    const rank = { detected: 0, offline: 1, no_label: 2, loading: 3, none_found: 4 };
-    const sorted = [...items].sort((a, b) => (rank[a.status] ?? 9) - (rank[b.status] ?? 9));
-    resultsEl.innerHTML = sorted.map(renderInteractionCard).join('');
+    // Mostrar clases RxNorm si hay datos de Capa 2
+    const rxBarHtml = renderRxNormClassesBar(drugs, rxMap);
+    if (rxBarHtml) parts.push(rxBarHtml);
+
+    // 1) Alertas Capa 1
+    parts.push(...capa1Alerts.map(renderCapa1AlertCard));
+
+    // 2) Alertas positivas Capa 3 (OpenFDA + RxNorm / Caché)
+    const positiveCapa3 = capa3Items.filter((r) => r.status === 'detected');
+    parts.push(...positiveCapa3.map(renderInteractionCard));
+
+    // 3) Indicador de carga para Capa 2/3 si aún consulta en red
+    if (isLoading && remainingPairs.length > 0) {
+      parts.push(`
+        <article class="interaction-card status-loading">
+          <div class="interaction-head">
+            <div>
+              <div class="interaction-pair-title">Consultando RxNorm (NIH) y OpenFDA SPL...</div>
+              <div class="meta-hint">Analizando ${remainingPairs.length} ${remainingPairs.length === 1 ? 'par restante' : 'pares restantes'} por nombre genérico y clase terapéutica.</div>
+            </div>
+            <span class="status-badge badge-cache">Capas 2 y 3 en curso</span>
+          </div>
+        </article>
+      `);
+    }
+
+    // 4) Pares sin conexión cuando no estaban en caché
+    if (!isLoading) {
+      const offlineItems = capa3Items.filter((r) => r.status === 'offline');
+      parts.push(...offlineItems.map(renderInteractionCard));
+
+      // Si no hay alertas en Capa 1 ni en Capa 3 (y no quedó todo bloqueado offline)
+      if (capa1Alerts.length === 0 && positiveCapa3.length === 0 && offlineItems.length === 0) {
+        parts.push(`
+          <article class="interaction-card status-none">
+            <div class="interaction-head">
+              <div>
+                <div class="interaction-pair-title">✓ Sin interacciones mayores detectadas</div>
+                <div class="meta-hint">${drugs.map((d) => escapeHtml(d.nombre)).join(' + ')}</div>
+              </div>
+              <span class="status-badge badge-success">Capas 1, 2 y 3 verificadas</span>
+            </div>
+            <p class="clinical-disclaimer">No se detectaron interacciones mayores en las guías locales ni en OpenFDA/RxNorm. Confirmar siempre según función renal, hepática y antecedentes del paciente.</p>
+          </article>
+        `);
+      }
+    }
+
+    resultsEl.innerHTML = parts.join('');
 
     resultsEl.querySelectorAll('[data-recheck-pair]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.recheckPair;
         delete state.data.interacciones_cache[key];
         state.fdaLabelMemCache.clear();
-        saveLocalState(true);
+        state.rxNormMemCache.clear();
+        saveLocalState(null);
         runAllPairsInteractionCheck();
       });
     });
   };
 
-  paintResults(currentResults);
+  // Pintado inmediato (Capa 1 + caché Capa 3 existente)
+  const initialCached = remainingPairs
+    .map((p) => {
+      const c = state.data.interacciones_cache[p.pairKey];
+      return c && c.status === 'detected' ? { ...c, layer: 3, pairKey: p.pairKey, fromCache: true } : null;
+    })
+    .filter(Boolean);
 
-  // Resolver pares que no estaban en caché
-  const resolved = await Promise.all(
-    pairs.map((p) => checkPairInteraction(p.drugA, p.drugB))
+  if (remainingPairs.length === 0) {
+    paintCascade({ capa3Items: [], isLoading: false });
+    return;
+  }
+
+  paintCascade({ capa3Items: initialCached, isLoading: true });
+
+  // CAPA 2: Obtener clases terapéuticas RxNorm NIH en paralelo para todos los fármacos
+  const rxMap = new Map();
+  await Promise.all(
+    drugs.map(async (d) => {
+      const info = await fetchRxNormClasses(d.generic_en);
+      rxMap.set(normalizeText(d.generic_en), info);
+    })
   );
 
   if (runId !== state.interactionRunId) return;
-  paintResults(resolved);
+
+  // CAPA 3: Consultar OpenFDA SPL enriquecido con clases RxNorm para pares no cubiertos por Capa 1
+  const resolvedCapa3 = await Promise.all(
+    remainingPairs.map((p) => {
+      const rxA = rxMap.get(normalizeText(p.drugA.generic_en));
+      const rxB = rxMap.get(normalizeText(p.drugB.generic_en));
+      return checkPairWithOpenFdaEnriched(p.drugA, p.drugB, rxA, rxB);
+    })
+  );
+
+  if (runId !== state.interactionRunId) return;
+  paintCascade({ rxMap, capa3Items: resolvedCapa3, isLoading: false });
 }
 
 function addPolyDrug(item) {
@@ -2434,6 +2775,7 @@ function initSettingsModule() {
     if (!confirm('¿Vaciar el caché local de interacciones OpenFDA?')) return;
     state.data.interacciones_cache = {};
     state.fdaLabelMemCache.clear();
+    state.rxNormMemCache.clear();
     saveLocalState(null);
     refreshSettingsModalView();
     runAllPairsInteractionCheck();

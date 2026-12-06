@@ -174,7 +174,7 @@
           <div class="section-header-row">
             <div>
               <h1 class="section-title">Chequeador Automático de Interacciones</h1>
-              <p class="section-subtitle">Agrega 2 o más fármacos (locales o genéricos en inglés) para cruzar sus fichas clínicas mediante caché local y OpenFDA.</p>
+              <p class="section-subtitle">Motor híbrido en cascada de 3 capas: Guías clínicas locales (offline) → Clases terapéuticas RxNorm (NIH) → OpenFDA SPL enriquecido.</p>
             </div>
             <button type="button" id="clearPolyBtn" class="btn btn-ghost btn-sm hidden">Limpiar lista</button>
           </div>
@@ -546,6 +546,7 @@
   <!-- Contenedor de notificaciones toast -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
+  <script src="./interacciones_reglas.js"></script>
   <script src="./app.js" type="module"></script>
 </body>
 </html>
