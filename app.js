@@ -61,6 +61,7 @@ const state = {
   activeTab: 'vademecum',
   drugQuery: '',
   drugActiveChip: null,
+  drugAgeFilter: 'ALL', // 'ALL' | 'ADULT' | 'PEDIATRIC'
 
   // Calculadora Pediátrica Única
   pedCalc: {
@@ -80,8 +81,61 @@ const state = {
   // UI Anamnesis
   templateQuery: '',
   templateCategory: null,
-  quickFillContext: null // { template, tokens: [...] }
+  quickFillContext: null, // { template, tokens: [...] }
+
+  // UI Protocolos
+  protocolQuery: '',
+  protocolSpecialty: 'ALL',
+  detailDrugId: null
 };
+
+const DEFAULT_ANAMNESIS_TEMPLATES = [
+  {
+    id: 'control-nino-sano-aps',
+    titulo: 'Control Niño Sano (Chile Crece Contigo / MINSAL)',
+    categoria: 'Control Niño Sano',
+    texto: 'CONTROL DE SALUD INFANTIL (APS / MINSAL)\nEdad actual: [EDAD: meses/años] | Acompañado de: [MADRE / PADRE / TUTOR]\n\nAntecedentes:\n- Perinatales / Mórbidos: [RN término AEG / sin mórbidos]\n- Vacunas PNI: [Al día para la edad / pendientes: __]\n- Alergias / Fármacos: (-)\n\nAlimentación y Suplementación:\n- Alimentación: [LME / Fórmula láctea __ mL x __ tomas / Alimentación sólida __ veces + 2 postres, sin sal ni azúcar añadida]\n- Suplementación: Vitamina D [400 UI/día (10 gotas)] | Fierro profiláctico [1 mg/kg/día (desde 4 meses según indicación)]\n- Salud bucal: [Aseo encías con gasa / Cepillado 2 veces al día con pasta ≥ 1000 ppm flúor tamaño grano de arroz]\n\nAntropometría y Calificación Nutricional:\n- Peso: [ ] kg (P/E: [ ]) | Talla: [ ] cm (T/E: [ ]) | P/T o IMC/E: [ ] | CC: [ ] cm | PC: [ ] cm\n- Diagnóstico Nutricional Integrado: [Eutrófico / Riesgo de desnutrir / Sobrepeso / Obesidad]\n\nDesarrollo Psicomotor (DSM) y Riesgo Biopsicosocial:\n- Hitos / Pauta aplicada: [Breve / EEDP / TEPSI] -> Resultado: [Normal / Rezago / Riesgo / Retraso]\n- Vínculo y cuidado: [Apego seguro, sin signos de maltrato ni sobrecarga del cuidador]\n\nExamen Físico:\n- General: Activo, reactivo, eutrófico, mucosas hidratadas.\n- Cabeza/ORL/Ocular: Fontanela [normotensa / cerrada], rojo pupilar (+ bilateral), alineación ocular normal, otoscopía normal.\n- Cardiopulmonar: RR2TSS sin soplos, MP (+) sin ruidos agregados.\n- Abdomen/Genital/Caderas: Blando, sin masas, testículos en escroto / genitales normales, Ortolani-Barlow (-), simetría de pliegues.\n\nPlan y Guías Anticipatorias:\n- Mantener [LME / alimentación saludable] y suplementación con [Vitamina D / Fierro].\n- Estimulación temprana acorde a edad, sueño seguro (decúbito supino), prevención de accidentes domésticos y caídas.\n- Próximo control: [EN __ MESES / EDAD].'
+  },
+  {
+    id: 'urgencia-pediatrica-general',
+    titulo: 'Atención Urgencia Pediátrica (TEP + Plan por Peso)',
+    categoria: 'Urgencia Pediátrica',
+    texto: 'ATENCIÓN DE URGENCIA PEDIÁTRICA\nPeso: [ ] kg | Edad: [ ] | Acompañante: [MADRE / PADRE / TUTOR]\nMC: [MOTIVO DE CONSULTA]\n\nTriángulo de Evaluación Pediátrica (TEP):\n- Apariencia: [Normal: alerta, interactúa, llanto consolable / Alterada]\n- Trabajo Respiratorio: [Normal: sin ruidos audibles ni retracciones / Aumentado]\n- Circulación cutánea: [Normal: rosado, llene capilar < 2 seg / Pálido-moteado]\n-> Estado fisiológico inicial: [Estable / Dificultad respiratoria / Shock compensado]\n\nAnamnesis Próxima:\nCuadro de [ ] horas/días de evolución caracterizado por [SÍNTOMAS PRINCIPALES]. Fiebre hasta [ ] °C (último antipirético: [FÁRMACO / HORA]). Tolerancia oral: [Conservada / Vómitos __ episodios]. Diuresis: [Conservada / Disminuida]. Deposiciones: [Normales / Líquidas __ veces]. Niega [SÍNTOMAS NEGATIVOS].\n\nExamen Físico Segmentario:\n- SV: FC [ ] lpm | FR [ ] rpm | T° [ ] °C | SatO2 [ ] % amb.\n- Hidratación: [Hidratado / Deshidratación leve-moderada -> Plan A / Plan B con SRO 50-100 mL/kg en 4 h]. Mucosas húmedas, ojos no hundidos, signo del pliegue (-).\n- Cabeza/ORL: Faringe [normal / eritematosa sin exudado], otoscopía bilateral [normal / __].\n- Pulmonar: Tórax simétrico, sin retracciones, MP (+) [sin ruidos agregados / __].\n- Cardíaco: RR2TSS, pulsos periféricos simétricos, llene capilar < 2 s.\n- Abdomen: Blando, depresible, indoloro, RHA (+), sin signos peritoneales.\n- Piel/Neurológico: Sin petequias ni exantema purpúrico. Activo, reactivo, signos meníngeos (-).\n\nPlan por Peso ([ ] kg):\n- Hidratación: [Abundante líquido fraccionado / SRO Plan A: __ mL tras cada deposición o vómito].\n- [FÁRMACO 1]: dar [ ] mL / [ ] gotas cada [ ] horas VO por [ ] días.\n- [FÁRMACO 2]: dar [ ] mL cada [ ] horas VO.\n- Signos de alarma (Volver de inmediato a Urgencia): Decaimiento marcado o irritabilidad inconsolable, dificultad para respirar (hundimiento de costillas, aleteo nasal, respiración muy rápida), palidez o coloración azulada, rechazo total de líquidos o vómitos persistentes, disminución de pañales mojados/orina, manchas rojas/violáceas que no desaparecen al presionar la piel, o fiebre > 38°C por más de 48-72 h.'
+  },
+  {
+    id: 'control-pscv-cardiovascular',
+    titulo: 'Control Programa Salud Cardiovascular (PSCV - HTA / DM2 / DLP)',
+    categoria: 'Controles APS',
+    texto: 'CONTROL PROGRAMA SALUD CARDIOVASCULAR (PSCV)\nPatologías crónicas: [HTA / DM2 / Dislipidemia / ERC] | RCV Global: [BAJO / MODERADO / ALTO]\n\nAnamnesis y Adherencia:\n- Fármacos actuales y adherencia: [LISTA FÁRMACOS / Adherencia buena / Mala adherencia por __]\n- Síntomas cardiovasculares: Niega angina de esfuerzo, disnea paroxística nocturna, ortopnea, edema de EEII, claudicación intermitente o hipoglicemias.\n- Hábitos: Tabaco [No / Sí __ cig/día], OH [ ], Actividad física [__ min/sem], Dieta [hiposódica / baja en azúcares].\n\nParámetros y Metas Terapéuticas:\n- PA actual: [ ]/[ ] mmHg (Meta: [< 140/90 o < 130/80 mmHg]) | FC: [ ] lpm | Peso: [ ] kg | IMC: [ ] | CC: [ ] cm\n- HbA1c: [ ] % (Meta: [< 7,0% / < 8,0% adulto mayor frágil]) | Glicemia ayunas: [ ] mg/dL\n- Colesterol LDL: [ ] mg/dL (Meta: [< 100 / < 70 / < 55 mg/dL]) | TG: [ ] mg/dL | HDL: [ ] mg/dL\n\nTamizaje de Daño de Órgano Blanco (DOB):\n- Función renal: Creatinina [ ] mg/dL -> VFG (CKD-EPI) [ ] mL/min/1,73m² | RAC: [ ] mg/g\n- Fondo de ojo: [Vigente normal / Pendiente / Retinopatía __]\n- ECG: [Ritmo sinusal sin signos isquémicos / Pendiente]\n- Evaluación Pie Diabético: Piel/uñas [indemnes], pulsos pedios (+), monofilamento 10 g [conservado bilateral] -> Riesgo: [Bajo / Moderado / Alto].\n\nPlan y Ajuste Farmacológico:\n- Mantener / Ajustar: [FÁRMACO / DOSIS / HORARIO].\n- Educación en dieta DASH/mediterránea, reducción de sodio, actividad física aeróbica 150 min/sem y cuidado de pies.\n- Solicitud de exámenes de control: [HbA1c, perfil lipídico, creatinina/ELP, RAC, ECG].\n- Próximo control PSCV: en [ ] meses con [MÉDICO / ENFERMERA / NUTRICIONISTA].'
+  },
+  {
+    id: 'control-empam-adulto-mayor',
+    titulo: 'EMPAM (Examen de Medicina Preventiva del Adulto Mayor)',
+    categoria: 'Controles APS',
+    texto: 'EXAMEN DE MEDICINA PREVENTIVA DEL ADULTO MAYOR (EMPAM)\nEdad: [ ] años | Vive con: [SOLO / CÓNYUGE / FAMILIA] | Red de apoyo: [BUENA / FRÁGIL]\n\nAntropometría y Signos Vitales:\n- PA sentado/de pie: [ ]/[ ] mmHg (descartar hipotensión ortostática) | FC: [ ] lpm | Peso: [ ] kg | Talla: [ ] m | IMC: [ ] (Normal AM: 23,1 - 27,9) | CC: [ ] cm\n\nEvaluación Funcional y Geriátrica:\n- EFAM-Chile / Índice de Barthel: [ ] pts -> Clasificación: [Autovalente sin riesgo / Autovalente con riesgo / En riesgo de dependencia / Dependiente]\n- Actividades Instrumentales (Lawton-Brody / Pfeffer): [Conservadas / Asistencia en __]\n- Tamizaje Cognitivo (MMSE abreviado / Minimental): [ ]/[19 o 30] pts ([Normal / Sospecha deterioro cognitivo])\n- Tamizaje Depresión (Yesavage): [ ] pts ([Negativo / Positivo])\n\nRiesgo de Caídas y Sensorial:\n- Timed Up and Go (TUG): [ ] seg (Normal ≤ 10 s; Alto riesgo > 20 s)\n- Estación Unipodal: Der [ ] s / Izq [ ] s (< 5 s = alterado)\n- Caídas en últimos 12 meses: [0 / __ episodios]. Audición / Visión: [Conservada / Usa audífono-lentes / Sospecha hipoacusia-catarata].\n\nTamizajes Preventivos, Polifarmacia e Inmunizaciones:\n- Revisión de fármacos (Criterios de Beers): [Sin medicamentos potencialmente inapropiados / Evaluar retiro de __]\n- Tamizajes vigentes: [PAP / Mamografía / Sangre oculta en deposiciones / VDRL / Baciloscopía SOS]\n- Vacunas: Influenza [Al día], Neumococo (PPSV23/PCV) [Al día / Indicar], COVID-19 [Al día].\n- Programa PACAM (alimentación complementaria): [Retira / Indicar].\n\nPlan Integral:\n- [Mantener actividad física / Derivación a Kinesiología o taller de prevención de caídas / Estudio cognitivo / Ajuste farmacológico].\n- Próximo EMPAM / Control en [ ] meses.'
+  },
+  {
+    id: 'ingreso-hospitalizado-medicina',
+    titulo: 'Ingreso Médico Hospitalizado (Medicina / Sala)',
+    categoria: 'Hospitalizado',
+    texto: 'INGRESO MÉDICO DE HOSPITALIZACIÓN\nFecha/Hora: [FECHA] | Servicio: [MEDICINA INTERNA / SALA BÁSICA] | Procedencia: [URGENCIA / POLICLÍNICO]\n\n1. Motivo de Ingreso y Resumen del Problema Actual:\nPaciente de [EDAD] años, antecedentes de [MÓRBIDOS RELEVANTES], ingresa por cuadro de [TIEMPO] de evolución caracterizado por [HISTORIA CLÍNICA RESUMIDA, MANEJO EN URGENCIA Y EXÁMENES INICIALES].\n\n2. Antecedentes:\n- Mórbidos: [ ]\n- Quirúrgicos: [ ]\n- Fármacos habituales: [ ]\n- Alergias: [NINGUNA CONOCIDA / __]\n- Hábitos / Basal funcional: [TBQ / OH / Autovalente / Dependiente]\n\n3. Examen Físico de Ingreso:\n- SV: PA [ ]/[ ] mmHg | FC [ ] lpm | FR [ ] rpm | T° [ ] °C | SatO2 [ ] % con [FiO2 / Naricera __ L/min]\n- General: [CLOTE, vigil, perfusión distal, hidratación].\n- Cabeza y Cuello: Escleras [anicéricas], mucosas [húmedas], yugulares [no ingurgitadas], sin adenopatías.\n- Cardíaco: RR2TSS, [sin soplos / __], sin frote.\n- Pulmonar: MP (+), [crepitaciones en __ / sibilancias / sin ruidos agregados].\n- Abdomen: Blando, depresible, [indoloro / sensible en __], RHA (+), sin visceromegalia ni signos peritoneales.\n- Extremidades: Simétricas, [sin edema / edema +/+++], sin signos de TVP, pulsos distales (+).\n- Neurológico: Glasgow 15/15, sin focalidad motora ni sensitiva.\n\n4. Lista de Problemas Activos / Hipótesis Diagnósticas:\n1) [DIAGNÓSTICO PRINCIPAL Y GRAVEDAD]\n2) [COMORBILIDAD / ALTERACIÓN HIDROELECTROLÍTICA]\n3) [OTRO PROBLEMA ACTIVO]\n\n5. Indicaciones Hospitalarias:\n- Reposo: [Relativo / Semisentado 30-45° / Absoluto con cambio de posición]\n- Régimen: [Común / Liviano / Hiposódico / Diabético / Cero]\n- Oxigenoterapia: [O2 por naricera __ L/min para meta SatO2 92-96% (88-92% si EPOC)]\n- Hidratación parenteral: [Solución Fisiológica 0,9% __ mL/día a __ mL/h / VVP permeable]\n- Tratamiento farmacológico:\n  1. [ANTIBIÓTICO / FÁRMACO PRINCIPAL: dosis, vía, intervalo]\n  2. [TERAPIA CRÓNICA CONCILIADA / ANALGESIA SOS]\n- Profilaxis:\n  * ETE / TVP: [Enoxaparina 40 mg SC c/24 h (ajustar si VFG < 30) / Deambulación precoz]\n  * Úlcera por estrés: [No requiere / Omeprazol 20-40 mg si alto riesgo]\n- Exámenes solicitados: [Hemograma, PCR, VHS, Crea/BUN/ELP, Orina completa, Hemocultivos, Rx Tórax, ECG].\n- Control y Monitoreo: Control de signos vitales cada [4 / 6] horas, balance hídrico [estrícto / diario], HGT cada [6 / 8] h si diabético o con corticoides. Avisar SOS ante deterioro clínico.'
+  }
+];
+
+function ensureExtraAnamnesisTemplates() {
+  const deletedSet = new Set(state.deletedIds?.anamnesis || []);
+  const existingIds = new Set((state.data.anamnesis || []).map((t) => t.id));
+  let added = false;
+
+  for (const tpl of DEFAULT_ANAMNESIS_TEMPLATES) {
+    if (!existingIds.has(tpl.id) && !deletedSet.has(tpl.id)) {
+      state.data.anamnesis.push({ ...tpl });
+      existingIds.add(tpl.id);
+      added = true;
+    }
+  }
+  return added;
+}
 
 /* ==========================================================================
    Utilidades Generales
@@ -375,6 +429,7 @@ async function initDataStore() {
     showToast('No se encontró data.json ni caché local.', 'error');
   }
 
+  ensureExtraAnamnesisTemplates();
   updateSyncIndicators();
 }
 
@@ -562,12 +617,78 @@ function getDrugQuickChips() {
   return [...chips, ...topCats, ...topPaths];
 }
 
+function isPediatricNotIndicated(drug) {
+  if (drug?.calc_pediatrica) return false;
+  const txt = String(drug?.posologia_pediatrica_texto || '').trim();
+  if (!txt) return true;
+  return /^\s*(no indicad[oa]|no aprobad[oa]|no recomendad[oa]|no aplica|evitar uso|contraindicad[oa])/i.test(txt);
+}
+
+function drugHasPediatricDosing(drug) {
+  return Boolean(drug?.calc_pediatrica) || !isPediatricNotIndicated(drug);
+}
+
+function drugHasAdultDosing(drug) {
+  const txt = String(drug?.posologia_adulto || '').trim();
+  return Boolean(txt) && !/^\s*no aplica\b/i.test(txt);
+}
+
+function formatAdultDoseHtml(text) {
+  const escaped = escapeHtml(text || '');
+  const labelPattern = /(^|\s|\n)(Carga:|Mantenci[oó]n:|Mantenimiento:|Ajuste renal:|Dosis m[aá]xima:|M[aá]x\.?:|Urgencia:|Oral:|Ambulatorio:|Adulto joven sano:|Adulto mayor o card[ií]opata:|Intensidad moderada:|Alta intensidad:|Anafilaxia:)/gi;
+  return escaped.replace(labelPattern, (match, prefix, label, offset) => {
+    const needsBreak = offset > 0 && prefix !== '\n' ? '<br>' : prefix;
+    return `${needsBreak}<strong class="dose-key-label">${label}</strong>`;
+  });
+}
+
+function buildDrugDoseBlocksHtml(drug, { highlightPed = false } = {}) {
+  const hasCalc = drug.calc_pediatrica !== null && drug.calc_pediatrica !== undefined;
+  const pedNotIndicated = isPediatricNotIndicated(drug);
+
+  const adultHtml = drug.posologia_adulto ? `
+    <div class="info-block adult-block">
+      <div class="dose-block-header">
+        <span class="dose-badge dose-badge-adult">ADULTO</span>
+      </div>
+      <div>${formatAdultDoseHtml(drug.posologia_adulto)}</div>
+    </div>` : '';
+
+  const pedContent = pedNotIndicated
+    ? '<span class="dose-not-indicated-badge">No indicado en pediatría</span>'
+    : `<div>${escapeHtml(drug.posologia_pediatrica_texto)}</div>`;
+
+  const pedCalcAction = hasCalc
+    ? `<div class="ped-block-actions">
+         <button type="button" class="btn btn-sm btn-calc-card" data-open-calc="${escapeHtml(drug.id)}">
+           Calcular dosis por peso
+         </button>
+       </div>`
+    : '';
+
+  const pedHtml = `
+    <div class="info-block ped-block ${highlightPed ? 'ped-highlight' : ''}">
+      <div class="dose-block-header">
+        <span class="dose-badge dose-badge-ped">PEDIATRÍA</span>
+      </div>
+      ${pedContent}
+      ${pedCalcAction}
+    </div>
+  `;
+
+  return `${adultHtml}${pedHtml}`;
+}
+
 function filterDrugs() {
   const qNorm = normalizeText(state.drugQuery);
   const tokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
   const chip = state.drugActiveChip;
 
   return state.data.farmacos.filter((drug) => {
+    // Filtro rápido por grupo etario
+    if (state.drugAgeFilter === 'PEDIATRIC' && !drugHasPediatricDosing(drug)) return false;
+    if (state.drugAgeFilter === 'ADULT' && !drugHasAdultDosing(drug)) return false;
+
     // Filtro chip rápido
     if (chip === 'CALC_PED' && !drug.calc_pediatrica) return false;
     if (chip && chip.startsWith('cat:')) {
@@ -883,8 +1004,12 @@ function renderVademecum() {
   const showAllBtn = document.getElementById('showAllDrugsBtn');
   if (!grid) return;
 
+  document.querySelectorAll('#drugAgeFilterGroup .age-pill-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.ageFilter === state.drugAgeFilter);
+  });
+
   const hasQuery = state.drugQuery.trim().length >= 1;
-  const hasFilter = state.drugActiveChip !== null;
+  const hasFilter = state.drugActiveChip !== null || state.drugAgeFilter !== 'ALL';
   const isSearchIdle = !hasQuery && !hasFilter;
 
   toolbar?.classList.toggle('is-hero', isSearchIdle);
@@ -931,6 +1056,7 @@ function renderVademecum() {
     document.getElementById('resetDrugFilterBtn')?.addEventListener('click', () => {
       state.drugQuery = '';
       state.drugActiveChip = 'ALL';
+      state.drugAgeFilter = 'ALL';
       const inp = document.getElementById('drugSearchInput');
       if (inp) inp.value = '';
       document.getElementById('clearDrugSearchBtn')?.classList.add('hidden');
@@ -940,7 +1066,7 @@ function renderVademecum() {
   }
 
   grid.innerHTML = list.map((drug) => {
-    const hasCalc = drug.calc_pediatrica !== null && drug.calc_pediatrica !== undefined;
+    const highlightPed = state.drugAgeFilter === 'PEDIATRIC';
     const tagsHtml = (drug.patologias || []).map((p) => `
       <button type="button" class="path-tag" data-path-filter="${escapeHtml(p)}" title="Filtrar por ${escapeHtml(p)}">${escapeHtml(p)}</button>
     `).join('');
@@ -969,30 +1095,13 @@ function renderVademecum() {
               <span class="info-block-label">Indicaciones</span>
               <span>${escapeHtml(drug.indicaciones)}</span>
             </div>` : ''}
-          ${drug.posologia_adulto ? `
-            <div class="info-block">
-              <span class="info-block-label">Posología Adulto</span>
-              <span>${escapeHtml(drug.posologia_adulto)}</span>
-            </div>` : ''}
-          ${drug.posologia_pediatrica_texto ? `
-            <div class="info-block">
-              <span class="info-block-label">Posología Pediátrica</span>
-              <span>${escapeHtml(drug.posologia_pediatrica_texto)}</span>
-            </div>` : ''}
+          ${buildDrugDoseBlocksHtml(drug, { highlightPed })}
           ${drug.observaciones ? `
             <div class="info-block obs-block">
               <span class="info-block-label">Observaciones Clínicas</span>
               <span>${escapeHtml(drug.observaciones)}</span>
             </div>` : ''}
         </div>
-
-        ${hasCalc ? `
-          <div class="drug-card-footer">
-            <button type="button" class="btn btn-sm btn-calc-card" data-open-calc="${escapeHtml(drug.id)}">
-              Calcular dosis
-            </button>
-          </div>
-        ` : ''}
       </article>
     `;
   }).join('');
@@ -1125,6 +1234,14 @@ function initVademecumModule() {
   document.getElementById('showAllDrugsBtn')?.addEventListener('click', () => {
     state.drugActiveChip = state.drugActiveChip === 'ALL' ? null : 'ALL';
     renderVademecum();
+  });
+
+  document.querySelectorAll('#drugAgeFilterGroup .age-pill-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.ageFilter || 'ALL';
+      state.drugAgeFilter = state.drugAgeFilter === next && next !== 'ALL' ? 'ALL' : next;
+      renderVademecum();
+    });
   });
 
   document.getElementById('addDrugBtn')?.addEventListener('click', () => openDrugModal(null));
@@ -2557,24 +2674,65 @@ function highlightBracketsHtml(text) {
   return escaped.replace(/(\[[^\]]*\])/g, '<span class="template-token">$1</span>');
 }
 
+const FEATURED_TEMPLATE_CHIPS = [
+  'Urgencia Adulto',
+  'Urgencia Pediátrica',
+  'Control Niño Sano',
+  'Controles APS',
+  'Hospitalizado'
+];
+
+const ADULT_URGENCY_SUBCATS = new Set([
+  'Urgencia Adulto',
+  'Respiratorio',
+  'Urología / Nefrología',
+  'Gastrointestinal',
+  'Traumatología',
+  'ORL',
+  'Oftalmología',
+  'Dermatología / Infeccioso'
+]);
+
+function templateMatchesCategory(tpl, cat) {
+  if (!cat || cat === 'ALL') return true;
+  if (tpl.categoria === cat) return true;
+  if (cat === 'Urgencia Adulto') {
+    return ADULT_URGENCY_SUBCATS.has(tpl.categoria) && !normalizeText(tpl.titulo).includes('pediatric');
+  }
+  if (cat === 'Urgencia Pediátrica') {
+    return tpl.categoria === 'Pediatría' || normalizeText(tpl.titulo).includes('pediatric');
+  }
+  return false;
+}
+
 function renderTemplateChips() {
   const bar = document.getElementById('templateChipsBar');
   if (!bar) return;
 
-  const categories = [...new Set(state.data.anamnesis.map((t) => t.categoria).filter(Boolean))];
+  const existingCats = [...new Set(state.data.anamnesis.map((t) => t.categoria).filter(Boolean))];
+  const extraCats = existingCats.filter((c) => !FEATURED_TEMPLATE_CHIPS.includes(c));
+  const chips = [
+    { id: 'ALL', label: 'Todas' },
+    ...FEATURED_TEMPLATE_CHIPS.map((c) => ({ id: c, label: c })),
+    ...extraCats.map((c) => ({ id: c, label: c }))
+  ];
 
-  bar.innerHTML = categories.map((cat) => `
+  bar.innerHTML = chips.map((ch) => `
     <button type="button"
-      class="chip-btn ${state.templateCategory === cat ? 'active' : ''}"
-      data-tpl-cat="${escapeHtml(cat)}">
-      ${escapeHtml(cat)}
+      class="chip-btn ${state.templateCategory === ch.id ? 'active' : ''}"
+      data-tpl-cat="${escapeHtml(ch.id)}">
+      ${escapeHtml(ch.label)}
     </button>
   `).join('');
 
   bar.querySelectorAll('.chip-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const cat = btn.dataset.tplCat;
-      state.templateCategory = state.templateCategory === cat ? null : cat;
+      if (cat === 'ALL') {
+        state.templateCategory = state.templateCategory === 'ALL' ? null : 'ALL';
+      } else {
+        state.templateCategory = state.templateCategory === cat ? null : cat;
+      }
       renderTemplates();
     });
   });
@@ -2626,7 +2784,7 @@ function renderTemplates() {
   const tokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
 
   const filtered = state.data.anamnesis.filter((tpl) => {
-    if (state.templateCategory && state.templateCategory !== 'ALL' && tpl.categoria !== state.templateCategory) {
+    if (!templateMatchesCategory(tpl, state.templateCategory)) {
       return false;
     }
     if (tokens.length > 0) {
@@ -3222,11 +3380,13 @@ function initSettingsModule() {
         anamnesis: remote.anamnesis.map((a) => a.id)
       };
       state.deletedIds = { farmacos: [], anamnesis: [] };
+      ensureExtraAnamnesisTemplates();
       saveLocalState(false);
       setTopbarSyncStatus('synced', `✓ ${remote.farmacos.length} fármacos cargados`, 4500);
       renderVademecum();
       renderPolyQuickChips();
       renderTemplates();
+      renderProtocols();
       refreshSettingsModalView();
       showToast(`✓ ${remote.farmacos.length} fármacos cargados desde el repositorio`, 'success');
     } catch (err) {
@@ -3251,6 +3411,246 @@ function initSettingsModule() {
     e.preventDefault();
     const cfg = saveGhConfigFromForm();
     pushDataToGitHub(cfg);
+  });
+}
+
+/* ==========================================================================
+   MÓDULO 4: Protocolos Clínicos y Escalamiento por Patología
+   ========================================================================== */
+
+function findDrugInVademecum(drugId, labelHint = '') {
+  const byId = state.data.farmacos.find((d) => d.id === drugId);
+  if (byId) return byId;
+
+  const normId = normalizeText(drugId).replace(/-/g, ' ');
+  const normHint = normalizeText(labelHint);
+  return state.data.farmacos.find((d) => {
+    const pNorm = normalizeText(d.principio_activo);
+    const gNorm = normalizeText(d.generic_en);
+    return pNorm === normHint || gNorm === normId || (normHint.length >= 4 && pNorm.includes(normHint));
+  }) || null;
+}
+
+function openDrugDetailModal(drugId, labelHint = '') {
+  const drug = findDrugInVademecum(drugId, labelHint);
+  if (!drug) {
+    // Si el fármaco aún no existe en el data.json local, redirigir al buscador de Vademécum
+    showToast(`"${labelHint || drugId}" no está en el data.json local actual; buscando en Vademécum...`, 'info');
+    state.drugQuery = labelHint || drugId;
+    const inp = document.getElementById('drugSearchInput');
+    if (inp) inp.value = state.drugQuery;
+    document.getElementById('clearDrugSearchBtn')?.classList.remove('hidden');
+    switchTab('vademecum');
+    renderVademecum();
+    return;
+  }
+
+  state.detailDrugId = drug.id;
+  document.getElementById('drugDetailTitle').textContent = drug.principio_activo;
+  document.getElementById('drugDetailSubtitle').textContent = `${drug.categoria}${drug.generic_en ? ` · ${drug.generic_en}` : ''}`;
+
+  const bodyEl = document.getElementById('drugDetailBody');
+  if (bodyEl) {
+    const tags = (drug.patologias || []).map((p) => `<span class="path-tag">${escapeHtml(p)}</span>`).join('');
+    bodyEl.innerHTML = `
+      ${tags ? `<div class="pathologies-list">${tags}</div>` : ''}
+      <div class="drug-info-list">
+        ${drug.indicaciones ? `
+          <div class="info-block">
+            <span class="info-block-label">Indicaciones</span>
+            <span>${escapeHtml(drug.indicaciones)}</span>
+          </div>` : ''}
+        ${buildDrugDoseBlocksHtml(drug, { highlightPed: false })}
+        ${drug.observaciones ? `
+          <div class="info-block obs-block">
+            <span class="info-block-label">Observaciones Clínicas</span>
+            <span>${escapeHtml(drug.observaciones)}</span>
+          </div>` : ''}
+      </div>
+    `;
+    bodyEl.querySelectorAll('[data-open-calc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        closeModal('drugDetailModal');
+        openPedCalcModal(btn.dataset.openCalc);
+      });
+    });
+  }
+
+  const hasCalc = Boolean(drug.calc_pediatrica);
+  const calcBtn = document.getElementById('drugDetailCalcBtn');
+  if (calcBtn) {
+    calcBtn.classList.toggle('hidden', !hasCalc);
+  }
+
+  openModal('drugDetailModal');
+}
+
+function getProtocolSpecialties(protocols) {
+  const set = new Set();
+  for (const p of protocols) {
+    for (const part of String(p.especialidad || '').split('/')) {
+      const clean = part.trim();
+      if (clean) set.add(clean);
+    }
+  }
+  return ['ALL', ...set];
+}
+
+function renderProtocolChips() {
+  const bar = document.getElementById('protocolChipsBar');
+  if (!bar) return;
+  const protocols = Array.isArray(window.PROTOCOLOS_CLINICOS) ? window.PROTOCOLOS_CLINICOS : [];
+  const specialties = getProtocolSpecialties(protocols);
+
+  bar.innerHTML = specialties.map((sp) => `
+    <button type="button"
+      class="chip-btn ${state.protocolSpecialty === sp ? 'active' : ''}"
+      data-proto-sp="${escapeHtml(sp)}">
+      ${sp === 'ALL' ? 'Todas' : escapeHtml(sp)}
+    </button>
+  `).join('');
+
+  bar.querySelectorAll('.chip-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sp = btn.dataset.protoSp;
+      state.protocolSpecialty = state.protocolSpecialty === sp && sp !== 'ALL' ? 'ALL' : sp;
+      renderProtocols();
+    });
+  });
+}
+
+function renderProtocols() {
+  renderProtocolChips();
+  const grid = document.getElementById('protocolGrid');
+  const countEl = document.getElementById('protocolCountText');
+  if (!grid) return;
+
+  const protocols = Array.isArray(window.PROTOCOLOS_CLINICOS) ? window.PROTOCOLOS_CLINICOS : [];
+  const qNorm = normalizeText(state.protocolQuery);
+  const tokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
+
+  const filtered = protocols.filter((p) => {
+    if (state.protocolSpecialty !== 'ALL') {
+      const spNorm = normalizeText(state.protocolSpecialty);
+      if (!normalizeText(p.especialidad).includes(spNorm)) return false;
+    }
+    if (tokens.length > 0) {
+      const escText = (p.escalones || []).map((e) => `${e.nivel} ${e.primera_linea} ${e.alternativa_alergia} ${e.notas}`).join(' ');
+      const haystack = normalizeText(`${p.titulo} ${p.especialidad} ${p.criterios_estratificacion} ${escText} ${p.signos_alarma}`);
+      return tokens.every((t) => haystack.includes(t));
+    }
+    return true;
+  });
+
+  if (countEl) {
+    countEl.textContent = `Mostrando ${filtered.length} de ${protocols.length} protocolos clínicos`;
+  }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-state">No se encontraron protocolos con esa búsqueda o especialidad.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map((p) => {
+    const escalonesHtml = (p.escalones || []).map((esc, idx) => {
+      const isHigh = /grave|sever|uci|emergencia|hospitaliz/i.test(esc.nivel || '');
+      const chipsHtml = (esc.farmacos_ids || []).map((item) => {
+        const drugId = typeof item === 'string' ? item : item.id;
+        const label = typeof item === 'string' ? item : item.label;
+        return `
+          <button type="button" class="protocol-drug-chip" data-proto-drug-id="${escapeHtml(drugId)}" data-proto-drug-label="${escapeHtml(label)}" title="Ver dosis y detalles">
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="escalon-item ${isHigh ? 'escalon-high' : ''}">
+          <div class="escalon-header">
+            <span class="escalon-num">${idx + 1}</span>
+            <span class="escalon-level">${escapeHtml(esc.nivel)}</span>
+          </div>
+          <div class="escalon-grid">
+            <div class="escalon-box">
+              <span class="escalon-box-label">Primera Línea</span>
+              <div>${escapeHtml(esc.primera_linea)}</div>
+            </div>
+            <div class="escalon-box">
+              <span class="escalon-box-label">Alternativa / Alergia</span>
+              <div>${escapeHtml(esc.alternativa_alergia)}</div>
+            </div>
+          </div>
+          ${esc.notas ? `<div class="escalon-notes"><strong>Nota clínica:</strong> ${escapeHtml(esc.notas)}</div>` : ''}
+          ${chipsHtml ? `<div class="protocol-drug-chips"><span class="meta-hint">Fármacos:</span>${chipsHtml}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <article class="protocol-card">
+        <div class="protocol-header">
+          <h2>${escapeHtml(p.titulo)}</h2>
+          <span class="badge-cat">${escapeHtml(p.especialidad)}</span>
+        </div>
+
+        ${p.criterios_estratificacion ? `
+          <div class="protocol-criteria">
+            <strong>Estratificación:</strong> ${escapeHtml(p.criterios_estratificacion)}
+          </div>
+        ` : ''}
+
+        <div class="escalones-list">${escalonesHtml}</div>
+
+        ${p.signos_alarma ? `
+          <div class="protocol-alarm-box">
+            <strong>Signos de alarma / Derivación urgente:</strong> ${escapeHtml(p.signos_alarma)}
+          </div>
+        ` : ''}
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-proto-drug-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openDrugDetailModal(btn.dataset.protoDrugId, btn.dataset.protoDrugLabel);
+    });
+  });
+}
+
+function initProtocolsModule() {
+  const searchInp = document.getElementById('protocolSearchInput');
+  const clearBtn = document.getElementById('clearProtocolSearchBtn');
+
+  searchInp?.addEventListener('input', () => {
+    state.protocolQuery = searchInp.value;
+    clearBtn?.classList.toggle('hidden', !searchInp.value);
+    renderProtocols();
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    state.protocolQuery = '';
+    searchInp.value = '';
+    clearBtn.classList.add('hidden');
+    searchInp.focus();
+    renderProtocols();
+  });
+
+  document.getElementById('drugDetailCalcBtn')?.addEventListener('click', () => {
+    if (!state.detailDrugId) return;
+    closeModal('drugDetailModal');
+    openPedCalcModal(state.detailDrugId);
+  });
+
+  document.getElementById('drugDetailSendPolyBtn')?.addEventListener('click', () => {
+    const drug = state.data.farmacos.find((d) => d.id === state.detailDrugId);
+    if (!drug) return;
+    addPolyDrug({
+      id: drug.id,
+      nombre: drug.principio_activo,
+      generic_en: drug.generic_en || normalizeText(drug.principio_activo)
+    });
+    closeModal('drugDetailModal');
+    switchTab('interacciones');
   });
 }
 
@@ -3280,10 +3680,12 @@ async function bootstrap() {
   initPedCalcModal();
   initInteractionsModule();
   initTemplatesModule();
+  initProtocolsModule();
   initSettingsModule();
 
   renderVademecum();
   renderTemplates();
+  renderProtocols();
 }
 
 bootstrap();

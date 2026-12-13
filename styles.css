@@ -770,6 +770,310 @@ input[type="search"]::-webkit-search-results-decoration {
   color: var(--warning);
 }
 
+/* Filtro etario y bloques diferenciados Adulto / Pediatría */
+.age-filter-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 3px;
+}
+
+.age-pill-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.age-pill-btn:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.age-pill-btn.active {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.age-pill-btn.adult-pill.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .age-pill-btn.adult-pill.active {
+  color: #082f49;
+}
+
+.age-pill-btn.ped-pill.active {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .age-pill-btn.ped-pill.active {
+  color: #042f2e;
+}
+
+.info-block.adult-block {
+  border-left: 4px solid var(--primary);
+  background: rgba(3, 105, 161, 0.04);
+}
+
+:root[data-theme="dark"] .info-block.adult-block {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.info-block.ped-block {
+  border-left: 4px solid var(--teal);
+  background: rgba(15, 118, 110, 0.05);
+}
+
+:root[data-theme="dark"] .info-block.ped-block {
+  background: rgba(45, 212, 191, 0.08);
+}
+
+.info-block.ped-block.ped-highlight {
+  box-shadow: 0 0 0 1.5px var(--teal-border);
+  background: var(--surface-calc);
+}
+
+.dose-block-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.dose-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.dose-badge-adult {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border: 1px solid rgba(3, 105, 161, 0.25);
+}
+
+.dose-badge-ped {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid var(--teal-border);
+}
+
+.dose-key-label {
+  color: var(--primary-text);
+  font-weight: 800;
+}
+
+:root[data-theme="dark"] .dose-key-label {
+  color: var(--primary);
+}
+
+.dose-not-indicated-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.ped-block-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Módulo 4: Protocolos y Escalamiento por Patología
+   ========================================================================== */
+
+.protocols-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.protocol-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.protocol-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.protocol-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.protocol-criteria {
+  background: var(--primary-soft);
+  border: 1px solid rgba(3, 105, 161, 0.22);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.protocol-criteria strong {
+  color: var(--primary-text);
+}
+
+.escalones-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.escalon-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.escalon-item.escalon-high {
+  border-left-color: var(--danger);
+}
+
+.escalon-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.escalon-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.escalon-item.escalon-high .escalon-num {
+  background: var(--danger);
+}
+
+.escalon-level {
+  font-weight: 800;
+  font-size: 0.96rem;
+}
+
+.escalon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.escalon-box {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.87rem;
+}
+
+.escalon-box-label {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.escalon-notes {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.protocol-drug-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.protocol-drug-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.14s ease;
+}
+
+.protocol-drug-chip:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .protocol-drug-chip:hover {
+  color: #082f49;
+}
+
+.protocol-alarm-box {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.protocol-alarm-box strong {
+  color: var(--danger);
+}
+
 /* Calculadora Pediátrica */
 .ped-calc-box {
   background: var(--surface-calc);
@@ -1914,7 +2218,7 @@ input[type="search"]::-webkit-search-results-decoration {
    Responsive Móvil / Tablet
    ========================================================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .topbar-inner {
     gap: 8px;
   }
@@ -1932,7 +2236,8 @@ input[type="search"]::-webkit-search-results-decoration {
     font-size: 0.83rem;
   }
 
-  .quickfill-layout {
+  .quickfill-layout,
+  .escalon-grid {
     grid-template-columns: 1fr;
   }
 }

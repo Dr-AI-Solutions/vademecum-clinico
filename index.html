@@ -80,6 +80,21 @@
             </svg>
             <span>Plantillas de Anamnesis</span>
           </button>
+
+          <button
+            type="button"
+            class="nav-tab"
+            role="tab"
+            id="tab-protocolos"
+            data-tab="protocolos"
+            aria-selected="false"
+            aria-controls="panel-protocolos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+            <span>Protocolos / Escalamiento</span>
+          </button>
         </nav>
 
         <div class="header-actions">
@@ -147,6 +162,11 @@
             </div>
 
             <div class="toolbar-actions">
+              <div class="age-filter-group" id="drugAgeFilterGroup" role="group" aria-label="Filtro por grupo etario">
+                <button type="button" class="age-pill-btn active" data-age-filter="ALL">Todos</button>
+                <button type="button" class="age-pill-btn adult-pill" data-age-filter="ADULT">Adulto</button>
+                <button type="button" class="age-pill-btn ped-pill" data-age-filter="PEDIATRIC">Pediatría</button>
+              </div>
               <button type="button" id="addDrugBtn" class="btn btn-primary">
                 <span>+ Agregar Fármaco</span>
               </button>
@@ -242,6 +262,42 @@
 
         <div id="templateLandingPrompt" class="search-landing-hint"></div>
         <div id="templateGrid" class="templates-grid hidden"></div>
+      </section>
+
+      <!-- MÓDULO 4: PROTOCOLOS Y ESCALAMIENTO TERAPÉUTICO -->
+      <section id="panel-protocolos" class="tab-panel" role="tabpanel" aria-labelledby="tab-protocolos" hidden>
+        <div class="toolbar-card">
+          <div class="section-header-row">
+            <div>
+              <h1 class="section-title">Protocolos y Escalamiento por Patología</h1>
+              <p class="section-subtitle">Guías clínicas estructuradas por gravedad y comorbilidades. Haz clic en cualquier fármaco sugerido para ver su posología y calculadora.</p>
+            </div>
+          </div>
+
+          <div class="toolbar-top">
+            <div class="search-wrap">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                type="search"
+                id="protocolSearchInput"
+                class="search-input"
+                placeholder="Buscar protocolo, patología, criterio o fármaco (ej. CURB-65, Crup, Westley, ITU)..."
+                autocomplete="off">
+              <button type="button" id="clearProtocolSearchBtn" class="clear-input-btn hidden" aria-label="Limpiar búsqueda">&times;</button>
+            </div>
+          </div>
+
+          <div class="chips-bar" id="protocolChipsBar" aria-label="Filtros por especialidad"></div>
+
+          <div class="results-meta">
+            <span id="protocolCountText">Cargando protocolos...</span>
+          </div>
+        </div>
+
+        <div id="protocolGrid" class="protocols-grid"></div>
       </section>
     </main>
   </div>
@@ -543,10 +599,32 @@
     </div>
   </div>
 
+  <!-- MODAL: DETALLE RÁPIDO DE FÁRMACO (DESDE PROTOCOLOS) -->
+  <div id="drugDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drugDetailTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="drugDetailTitle">Detalle de Fármaco</h2>
+          <p id="drugDetailSubtitle" class="modal-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="drugDetailModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="drugDetailBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="drugDetailSendPolyBtn" class="btn btn-secondary btn-sm">+ Analizar Interacción</button>
+        <div class="modal-footer-right">
+          <button type="button" id="drugDetailCalcBtn" class="btn btn-calc-card hidden">Calcular dosis por peso</button>
+          <button type="button" class="btn btn-primary" data-close-modal="drugDetailModal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Contenedor de notificaciones toast -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script src="./interacciones_reglas.js"></script>
+  <script src="./protocolos_clinicos.js"></script>
   <script src="./app.js" type="module"></script>
 </body>
 </html>
