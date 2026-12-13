@@ -179,6 +179,7 @@
             <span id="drugCountText">Cargando fármacos...</span>
             <div class="results-meta-right">
               <span id="activeUnsyncedNotice" class="unsynced-text hidden">● Cambios locales sin sincronizar</span>
+              <button type="button" id="toggleAllDrugsBtn" class="btn btn-ghost btn-sm hidden">Expandir todo</button>
               <button type="button" id="showAllDrugsBtn" class="btn btn-ghost btn-sm">Ver todo</button>
             </div>
           </div>
@@ -294,6 +295,9 @@
 
           <div class="results-meta">
             <span id="protocolCountText">Cargando protocolos...</span>
+            <div class="results-meta-right">
+              <button type="button" id="toggleAllProtocolsBtn" class="btn btn-ghost btn-sm">Expandir todo</button>
+            </div>
           </div>
         </div>
 
@@ -611,7 +615,10 @@
       </div>
       <div id="drugDetailBody" class="modal-body"></div>
       <div class="modal-footer">
-        <button type="button" id="drugDetailSendPolyBtn" class="btn btn-secondary btn-sm">+ Analizar Interacción</button>
+        <div class="modal-footer-left">
+          <button type="button" id="drugDetailSendPolyBtn" class="btn btn-secondary btn-sm">+ Analizar Interacción</button>
+          <button type="button" id="drugDetailJumpBtn" class="btn btn-ghost btn-sm">Ver en Vademécum</button>
+        </div>
         <div class="modal-footer-right">
           <button type="button" id="drugDetailCalcBtn" class="btn btn-calc-card hidden">Calcular dosis por peso</button>
           <button type="button" class="btn btn-primary" data-close-modal="drugDetailModal">Cerrar</button>

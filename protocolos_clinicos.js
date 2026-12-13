@@ -456,55 +456,54 @@
     },
     {
       id: 'hta-cronica-pscv',
-      titulo: 'Hipertensión Arterial — Protocolo HEARTS (OPS / MINSAL Chile)',
+      titulo: 'Hipertensión Arterial — Vía Clínica HEARTS Chile (MINSAL)',
       especialidad: 'Cardiovascular / PSCV',
       criterios_estratificacion: 'Confirmación diagnóstica con perfil de PA (>= 140/90 mmHg) o MAPA/AMPA. Meta general < 140/90 mmHg; meta < 130/80 mmHg en RCV alto, DM2, ERC o prevención secundaria.',
       escalones: [
         {
-          nivel: 'Escalón 1: Inicio HEARTS (Combinada dosis bajas o Monoterapia según PA/RCV)',
-          primera_linea: 'Terapia combinada a dosis bajas desde el diagnóstico si PA >= 150/95 o RCV alto (monoterapia si PA 140-149/90-94 y RCV bajo): Losartán 50 mg + Amlodipino 5 mg (o Enalapril 10 mg + Amlodipino 5 mg, o Losartán 50 mg + Hidroclorotiazida 12,5 mg). Control cada 4 semanas.',
-          alternativa_alergia: 'Si tos por IECA (Enalapril), cambiar a ARA-II (Losartán). Si edema maleolar por Amlodipino, asociar IECA/ARA-II o preferir Hidroclorotiazida.',
+          nivel: 'Escalón 1: Inicio — Terapia Dual Estándar',
+          primera_linea: 'Losartán 50 mg + Hidroclorotiazida 12,5 mg/día VO (o Enalapril 10 mg + Hidroclorotiazida 12,5 mg/día VO).',
+          alternativa_alergia: 'Si tos por IECA (Enalapril), cambiar a ARA-II (Losartán). Si alergia/contraindicación a tiazida (gota severa, hiponatremia), combinar IECA/ARA-II + Amlodipino 5 mg/día.',
           farmacos_ids: [
-            { id: 'losartan', label: 'Losartán' },
-            { id: 'amlodipino', label: 'Amlodipino' },
-            { id: 'enalapril', label: 'Enalapril' },
-            { id: 'hidroclorotiazida', label: 'Hidroclorotiazida' }
+            { id: 'losartan', label: 'Losartán 50 mg' },
+            { id: 'enalapril', label: 'Enalapril 10 mg' },
+            { id: 'hidroclorotiazida', label: 'Hidroclorotiazida 12,5 mg' }
           ],
-          notas: 'La combinación fija/dual inicial alcanza meta más rápido con menor incidencia de efectos adversos. Nunca combinar IECA + ARA-II.'
+          notas: 'Reservar monoterapia solo para adulto mayor frágil o casos seleccionados con PA limítrofe y riesgo de hipotensión ortostática.'
         },
         {
-          nivel: 'Escalón 2: Titulación a Dosis Plena Dual (Semana 4 si no alcanza meta)',
-          primera_linea: 'Losartán 100 mg/día + Amlodipino 10 mg/día (o Enalapril 20 mg c/12 h + Amlodipino 10 mg/día). Verificar adherencia terapéutica y técnica estandarizada de toma de PA.',
-          alternativa_alergia: 'Amlodipino 10 mg + Hidroclorotiazida 25 mg si contraindicación a IECA/ARA-II (hiperkalemia o estenosis bilateral de arteria renal).',
+          nivel: 'Escalón 2: Semana 4 (Si fuera de meta) — Duplicar Dosis de Terapia Dual',
+          primera_linea: 'Losartán 100 mg + Hidroclorotiazida 25 mg/día VO (o Enalapril 20 mg + Hidroclorotiazida 25 mg/día VO).',
+          alternativa_alergia: 'Verificar adherencia terapéutica, técnica correcta de medición de PA y descartar consumo crónico de AINEs o exceso de sodio.',
           farmacos_ids: [
             { id: 'losartan', label: 'Losartán 100 mg' },
             { id: 'enalapril', label: 'Enalapril 20 mg' },
-            { id: 'amlodipino', label: 'Amlodipino 10 mg' }
+            { id: 'hidroclorotiazida', label: 'Hidroclorotiazida 25 mg' }
           ],
-          notas: 'Evaluar consumo oculto de sodio, AINEs o alcohol si persiste sobre la meta en semana 4.'
+          notas: 'Controlar electrolitos plasmáticos y creatinina si no se cuenta con control reciente tras ajustar IECA/ARA-II + tiazida.'
         },
         {
-          nivel: 'Escalón 3: Terapia Triple Estándar HEARTS (Semana 8)',
-          primera_linea: 'IECA o ARA-II + Calcioantagonista + Diurético Tiazídico: Losartán 100 mg/día + Amlodipino 10 mg/día + Hidroclorotiazida 25 mg/día VO. Controlar electrolitos plasmáticos (ELP) y creatinina a las 2-4 semanas.',
-          alternativa_alergia: 'Si VFG < 30 mL/min reemplazar Hidroclorotiazida por diurético de asa (Furosemida) según estado de volemia.',
+          nivel: 'Escalón 3: Semana 8 — Agregar Calcioantagonista a Dosis Inicial',
+          primera_linea: 'Losartán 100 mg + Hidroclorotiazida 25 mg + Amlodipino 5 mg/día VO (o Enalapril 20 mg + Hidroclorotiazida 25 mg + Amlodipino 5 mg/día VO).',
+          alternativa_alergia: 'Si edema maleolar molesto por Amlodipino o VFG < 30 mL/min, evaluar ajuste diurético o reemplazo según nivel secundario.',
           farmacos_ids: [
-            { id: 'losartan', label: 'Losartán' },
-            { id: 'amlodipino', label: 'Amlodipino' },
-            { id: 'hidroclorotiazida', label: 'Hidroclorotiazida' },
-            { id: 'furosemida', label: 'Furosemida (si VFG < 30)' }
+            { id: 'losartan', label: 'Losartán 100 mg' },
+            { id: 'hidroclorotiazida', label: 'Hidroclorotiazida 25 mg' },
+            { id: 'amlodipino', label: 'Amlodipino 5 mg' }
           ],
-          notas: 'Antes de catalogar HTA resistente, descartar seudoresistencia (efecto bata blanca, manguito inadecuado, mala adherencia, SAOS).'
+          notas: 'Triple terapia estandarizada de alta eficacia; administrar idealmente en el mismo horario cada mañana para favorecer adherencia.'
         },
         {
-          nivel: 'Escalón 4: HTA Resistente (Semana 12)',
-          primera_linea: 'Descartar pseudoresistencia y causas secundarias; agregar Espironolactona 25 a 50 mg/día VO (si VFG >= 30 mL/min y K+ < 4,5 mEq/L) o Betabloqueador (Carvedilol / Bisoprolol), y derivar a nivel secundario.',
-          alternativa_alergia: 'Si ginecomastia o intolerancia a Espironolactona / K+ límite: preferir Bisoprolol 5-10 mg/día o Carvedilol.',
+          nivel: 'Escalón 4: Semana 12 — Duplicar Dosis de Calcioantagonista',
+          primera_linea: 'Losartán 100 mg + Hidroclorotiazida 25 mg + Amlodipino 10 mg/día VO. Monitorizar función renal y electrolitos plasmáticos (ELP). Si persiste PA >= 140/90 mmHg tras confirmar adherencia, derivar a nivel secundario o evaluar Espironolactona 25 mg/día VO.',
+          alternativa_alergia: 'Si hiperkalemia o intolerancia a Espironolactona (K+ >= 4,5 mEq/L o VFG < 30 mL/min): considerar Carvedilol o Bisoprolol junto con derivación a Cardiología/Medicina Interna.',
           farmacos_ids: [
-            { id: 'espironolactona', label: 'Espironolactona' },
-            { id: 'carvedilol', label: 'Carvedilol' },
-            { id: 'bisoprolol', label: 'Bisoprolol' }
+            { id: 'losartan', label: 'Losartán 100 mg' },
+            { id: 'hidroclorotiazida', label: 'Hidroclorotiazida 25 mg' },
+            { id: 'amlodipino', label: 'Amlodipino 10 mg' },
+            { id: 'espironolactona', label: 'Espironolactona 25 mg' }
           ],
-          notas: 'Monitorizar estrictamente potasio sérico y creatinina al combinar IECA/ARA-II + Espironolactona.'
+          notas: 'Vigilar potasio sérico y creatinina a las 2-4 semanas de agregar Espironolactona sobre bloqueo SRAA.'
         }
       ],
       signos_alarma: 'PA >= 180/110-120 mmHg con daño agudo de órgano blanco, deterioro rápido de VFG > 30% tras iniciar IECA/ARA-II o sospecha de HTA secundaria (hipokalemia espontánea, soplo abdominal, inicio < 30 años).'

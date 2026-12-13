@@ -86,7 +86,12 @@ const state = {
   // UI Protocolos
   protocolQuery: '',
   protocolSpecialty: 'ALL',
-  detailDrugId: null
+  detailDrugId: null,
+
+  // Acordeones
+  expandedDrugIds: new Set(),
+  highlightedDrugId: null,
+  expandedProtocolIds: new Set()
 };
 
 const DEFAULT_ANAMNESIS_TEMPLATES = [
@@ -1015,6 +1020,43 @@ function renderDrugChips() {
   });
 }
 
+function updateToggleAllDrugsButton(list) {
+  const toggleBtn = document.getElementById('toggleAllDrugsBtn');
+  if (!toggleBtn) return;
+  if (!Array.isArray(list) || list.length === 0) {
+    toggleBtn.classList.add('hidden');
+    return;
+  }
+  toggleBtn.classList.remove('hidden');
+  const allOpen = list.every((d) => state.expandedDrugIds.has(d.id));
+  toggleBtn.textContent = allOpen ? 'Colapsar todo' : 'Expandir todo';
+  toggleBtn.classList.toggle('active', allOpen);
+}
+
+function toggleDrugAccordionCard(cardEl, drugId, visibleList) {
+  if (!cardEl) return;
+  const collapseEl = cardEl.querySelector('.accordion-collapse');
+  const headerEl = cardEl.querySelector('.drug-card-header');
+  const chevronEl = cardEl.querySelector('.accordion-chevron');
+  const willOpen = !state.expandedDrugIds.has(drugId);
+
+  if (willOpen) {
+    state.expandedDrugIds.add(drugId);
+  } else {
+    state.expandedDrugIds.delete(drugId);
+  }
+  if (state.highlightedDrugId === drugId) {
+    state.highlightedDrugId = null;
+    cardEl.classList.remove('is-highlighted');
+  }
+
+  cardEl.classList.toggle('is-expanded', willOpen);
+  collapseEl?.classList.toggle('is-open', willOpen);
+  headerEl?.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  if (chevronEl) chevronEl.textContent = willOpen ? '▾' : '▸';
+  updateToggleAllDrugsButton(visibleList);
+}
+
 function renderVademecum() {
   renderDrugChips();
   const toolbar = document.getElementById('vademecumToolbar');
@@ -1041,6 +1083,7 @@ function renderVademecum() {
   if (isSearchIdle) {
     grid.classList.add('hidden');
     grid.innerHTML = '';
+    updateToggleAllDrugsButton([]);
     if (countEl) {
       countEl.textContent = `${state.data.farmacos.length} fichas clínicas disponibles`;
     }
@@ -1062,6 +1105,7 @@ function renderVademecum() {
   grid.classList.remove('hidden');
 
   const list = filterDrugs();
+  updateToggleAllDrugsButton(list);
   if (countEl) {
     countEl.textContent = `Mostrando ${list.length} de ${state.data.farmacos.length} fármacos`;
   }
@@ -1087,63 +1131,106 @@ function renderVademecum() {
 
   grid.innerHTML = list.map((drug) => {
     const highlightPed = state.drugAgeFilter === 'PEDIATRIC';
-    const tagsHtml = (drug.patologias || []).map((p) => `
+    const isExpanded = state.expandedDrugIds.has(drug.id);
+    const isHighlighted = state.highlightedDrugId === drug.id;
+    const allPaths = Array.isArray(drug.patologias) ? drug.patologias : [];
+    const compactPaths = allPaths.slice(0, 3);
+    const extraCount = Math.max(0, allPaths.length - 3);
+
+    const compactTagsHtml = compactPaths.map((p) => `
       <button type="button" class="path-tag" data-path-filter="${escapeHtml(p)}" title="Filtrar por ${escapeHtml(p)}">${escapeHtml(p)}</button>
     `).join('');
 
+    const extraTagsHtml = extraCount > 0 ? allPaths.slice(3).map((p) => `
+      <button type="button" class="path-tag" data-path-filter="${escapeHtml(p)}" title="Filtrar por ${escapeHtml(p)}">${escapeHtml(p)}</button>
+    `).join('') : '';
+
     return `
-      <article class="drug-card" data-drug-card="${escapeHtml(drug.id)}">
-        <div class="drug-card-header">
+      <article class="drug-card ${isExpanded ? 'is-expanded' : ''} ${isHighlighted ? 'is-highlighted' : ''}" data-drug-card="${escapeHtml(drug.id)}">
+        <div class="drug-card-header accordion-trigger" role="button" tabindex="0" aria-expanded="${isExpanded}">
           <div class="drug-title-block">
             <h2>${escapeHtml(drug.principio_activo)}</h2>
             <div class="drug-subtitle-row">
               <span class="badge-cat">${escapeHtml(drug.categoria)}</span>
               ${drug.generic_en ? `<span class="badge-generic" title="Nombre genérico OpenFDA">${escapeHtml(drug.generic_en)}</span>` : ''}
             </div>
+            ${compactTagsHtml ? `
+              <div class="pathologies-list header-pathologies-list">
+                ${compactTagsHtml}
+                ${extraCount > 0 ? `<span class="path-tag-more" title="Ver más patologías al desplegar">+${extraCount}</span>` : ''}
+              </div>` : ''}
           </div>
           <div class="card-mini-actions">
             <button type="button" class="btn btn-ghost btn-sm" data-send-poly="${escapeHtml(drug.id)}" title="Enviar a chequeo de interacciones">+ Interac.</button>
             <button type="button" class="btn btn-ghost btn-sm" data-edit-drug="${escapeHtml(drug.id)}" title="Editar fármaco">Editar</button>
+            <span class="accordion-chevron" aria-hidden="true">${isExpanded ? '▾' : '▸'}</span>
           </div>
         </div>
 
-        ${tagsHtml ? `<div class="pathologies-list">${tagsHtml}</div>` : ''}
-
-        <div class="drug-info-list">
-          ${drug.indicaciones ? `
-            <div class="info-block">
-              <span class="info-block-label">Indicaciones</span>
-              <span>${escapeHtml(drug.indicaciones)}</span>
-            </div>` : ''}
-          ${buildDrugDoseBlocksHtml(drug, { highlightPed })}
-          ${drug.observaciones ? `
-            <div class="info-block obs-block">
-              <span class="info-block-label">Observaciones Clínicas</span>
-              <span>${escapeHtml(drug.observaciones)}</span>
-            </div>` : ''}
+        <div class="accordion-collapse ${isExpanded ? 'is-open' : ''}">
+          <div class="accordion-collapse-inner">
+            ${extraTagsHtml ? `<div class="pathologies-list extra-pathologies-list">${extraTagsHtml}</div>` : ''}
+            <div class="drug-info-list">
+              ${drug.indicaciones ? `
+                <div class="info-block">
+                  <span class="info-block-label">Indicaciones</span>
+                  <span>${escapeHtml(drug.indicaciones)}</span>
+                </div>` : ''}
+              ${buildDrugDoseBlocksHtml(drug, { highlightPed })}
+              ${drug.observaciones ? `
+                <div class="info-block obs-block">
+                  <span class="info-block-label">Observaciones Clínicas</span>
+                  <span>${escapeHtml(drug.observaciones)}</span>
+                </div>` : ''}
+            </div>
+          </div>
         </div>
       </article>
     `;
   }).join('');
 
   // Eventos dentro de tarjetas
+  grid.querySelectorAll('.drug-card').forEach((cardEl) => {
+    const drugId = cardEl.dataset.drugCard;
+    const headerEl = cardEl.querySelector('.drug-card-header');
+    headerEl?.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      toggleDrugAccordionCard(cardEl, drugId, list);
+    });
+    headerEl?.addEventListener('keydown', (e) => {
+      if (e.target.closest('button')) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleDrugAccordionCard(cardEl, drugId, list);
+      }
+    });
+  });
+
   grid.querySelectorAll('.path-tag').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
       state.drugActiveChip = `path:${btn.dataset.pathFilter}`;
       renderVademecum();
     });
   });
 
   grid.querySelectorAll('[data-edit-drug]').forEach((btn) => {
-    btn.addEventListener('click', () => openDrugModal(btn.dataset.editDrug));
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openDrugModal(btn.dataset.editDrug);
+    });
   });
 
   grid.querySelectorAll('[data-open-calc]').forEach((btn) => {
-    btn.addEventListener('click', () => openPedCalcModal(btn.dataset.openCalc));
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openPedCalcModal(btn.dataset.openCalc);
+    });
   });
 
   grid.querySelectorAll('[data-send-poly]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const drug = state.data.farmacos.find((d) => d.id === btn.dataset.sendPoly);
       if (!drug) return;
       addPolyDrug({
@@ -1253,6 +1340,19 @@ function initVademecumModule() {
 
   document.getElementById('showAllDrugsBtn')?.addEventListener('click', () => {
     state.drugActiveChip = state.drugActiveChip === 'ALL' ? null : 'ALL';
+    renderVademecum();
+  });
+
+  document.getElementById('toggleAllDrugsBtn')?.addEventListener('click', () => {
+    const list = filterDrugs();
+    if (!list.length) return;
+    const allOpen = list.every((d) => state.expandedDrugIds.has(d.id));
+    if (allOpen) {
+      list.forEach((d) => state.expandedDrugIds.delete(d.id));
+    } else {
+      list.forEach((d) => state.expandedDrugIds.add(d.id));
+    }
+    state.highlightedDrugId = null;
     renderVademecum();
   });
 
@@ -3454,17 +3554,46 @@ function findDrugInVademecum(drugId, labelHint = '') {
   }) || null;
 }
 
+function jumpToDrugInVademecum(drugId, labelHint = '') {
+  const drug = findDrugInVademecum(drugId, labelHint);
+  state.drugAgeFilter = 'ALL';
+  state.drugActiveChip = null;
+  state.drugQuery = drug ? drug.principio_activo : (labelHint || drugId);
+
+  const inp = document.getElementById('drugSearchInput');
+  if (inp) inp.value = state.drugQuery;
+  document.getElementById('clearDrugSearchBtn')?.classList.toggle('hidden', !state.drugQuery);
+
+  let targetId = drug ? drug.id : null;
+  if (!targetId) {
+    const matches = filterDrugs();
+    if (matches.length > 0) targetId = matches[0].id;
+  }
+
+  if (targetId) {
+    state.expandedDrugIds.add(targetId);
+    state.highlightedDrugId = targetId;
+  } else {
+    state.highlightedDrugId = null;
+  }
+
+  switchTab('vademecum');
+  renderVademecum();
+
+  if (targetId) {
+    requestAnimationFrame(() => {
+      const card = document.querySelector(`[data-drug-card="${CSS.escape(targetId)}"]`);
+      card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+}
+
 function openDrugDetailModal(drugId, labelHint = '') {
   const drug = findDrugInVademecum(drugId, labelHint);
   if (!drug) {
     // Si el fármaco aún no existe en el data.json local, redirigir al buscador de Vademécum
     showToast(`"${labelHint || drugId}" no está en el data.json local actual; buscando en Vademécum...`, 'info');
-    state.drugQuery = labelHint || drugId;
-    const inp = document.getElementById('drugSearchInput');
-    if (inp) inp.value = state.drugQuery;
-    document.getElementById('clearDrugSearchBtn')?.classList.remove('hidden');
-    switchTab('vademecum');
-    renderVademecum();
+    jumpToDrugInVademecum(drugId, labelHint);
     return;
   }
 
@@ -3548,18 +3677,13 @@ function renderProtocolChips() {
   });
 }
 
-function renderProtocols() {
-  renderProtocolChips();
-  const grid = document.getElementById('protocolGrid');
-  const countEl = document.getElementById('protocolCountText');
-  if (!grid) return;
-
+function getFilteredProtocols() {
   const protocols = Array.isArray(window.PROTOCOLOS_CLINICOS) ? window.PROTOCOLOS_CLINICOS : [];
   const qNorm = normalizeText(state.protocolQuery);
   const tokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
   const activeArea = PROTOCOL_AREA_FILTERS.find((a) => a.key === state.protocolSpecialty);
 
-  const filtered = protocols.filter((p) => {
+  return protocols.filter((p) => {
     if (activeArea && activeArea.pattern) {
       const areaTarget = normalizeText(`${p.especialidad || ''} ${p.titulo || ''}`);
       if (!activeArea.pattern.test(areaTarget)) return false;
@@ -3571,6 +3695,50 @@ function renderProtocols() {
     }
     return true;
   });
+}
+
+function updateToggleAllProtocolsButton(filtered) {
+  const toggleBtn = document.getElementById('toggleAllProtocolsBtn');
+  if (!toggleBtn) return;
+  if (!Array.isArray(filtered) || filtered.length === 0) {
+    toggleBtn.classList.add('hidden');
+    return;
+  }
+  toggleBtn.classList.remove('hidden');
+  const allOpen = filtered.every((p) => state.expandedProtocolIds.has(p.id));
+  toggleBtn.textContent = allOpen ? 'Colapsar todo' : 'Expandir todo';
+  toggleBtn.classList.toggle('active', allOpen);
+}
+
+function toggleProtocolAccordionCard(cardEl, protocolId, filteredList) {
+  if (!cardEl) return;
+  const collapseEl = cardEl.querySelector('.accordion-collapse');
+  const headerEl = cardEl.querySelector('.protocol-header');
+  const chevronEl = cardEl.querySelector('.accordion-chevron');
+  const willOpen = !state.expandedProtocolIds.has(protocolId);
+
+  if (willOpen) {
+    state.expandedProtocolIds.add(protocolId);
+  } else {
+    state.expandedProtocolIds.delete(protocolId);
+  }
+
+  cardEl.classList.toggle('is-expanded', willOpen);
+  collapseEl?.classList.toggle('is-open', willOpen);
+  headerEl?.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  if (chevronEl) chevronEl.textContent = willOpen ? '▾' : '▸';
+  updateToggleAllProtocolsButton(filteredList);
+}
+
+function renderProtocols() {
+  renderProtocolChips();
+  const grid = document.getElementById('protocolGrid');
+  const countEl = document.getElementById('protocolCountText');
+  if (!grid) return;
+
+  const protocols = Array.isArray(window.PROTOCOLOS_CLINICOS) ? window.PROTOCOLOS_CLINICOS : [];
+  const filtered = getFilteredProtocols();
+  updateToggleAllProtocolsButton(filtered);
 
   if (countEl) {
     countEl.textContent = `Mostrando ${filtered.length} de ${protocols.length} protocolos clínicos`;
@@ -3582,6 +3750,8 @@ function renderProtocols() {
   }
 
   grid.innerHTML = filtered.map((p) => {
+    const isExpanded = state.expandedProtocolIds.has(p.id);
+    const stepCount = (p.escalones || []).length;
     const escalonesHtml = (p.escalones || []).map((esc, idx) => {
       const isHigh = /grave|sever|uci|emergencia|hospitaliz/i.test(esc.nivel || '');
       const chipsHtml = (esc.farmacos_ids || []).map((item) => {
@@ -3617,31 +3787,56 @@ function renderProtocols() {
     }).join('');
 
     return `
-      <article class="protocol-card">
-        <div class="protocol-header">
+      <article class="protocol-card ${isExpanded ? 'is-expanded' : ''}" data-protocol-card="${escapeHtml(p.id)}">
+        <div class="protocol-header accordion-trigger" role="button" tabindex="0" aria-expanded="${isExpanded}">
           <h2>${escapeHtml(p.titulo)}</h2>
-          <span class="badge-cat">${escapeHtml(p.especialidad)}</span>
+          <div class="protocol-header-meta">
+            <span class="badge-cat">${escapeHtml(p.especialidad)}</span>
+            <span class="badge-steps">${stepCount} ${stepCount === 1 ? 'escalón' : 'escalones'}</span>
+            <span class="accordion-chevron" aria-hidden="true">${isExpanded ? '▾' : '▸'}</span>
+          </div>
         </div>
 
-        ${p.criterios_estratificacion ? `
-          <div class="protocol-criteria">
-            <strong>Estratificación:</strong> ${escapeHtml(p.criterios_estratificacion)}
-          </div>
-        ` : ''}
+        <div class="accordion-collapse ${isExpanded ? 'is-open' : ''}">
+          <div class="accordion-collapse-inner">
+            ${p.criterios_estratificacion ? `
+              <div class="protocol-criteria">
+                <strong>Estratificación:</strong> ${escapeHtml(p.criterios_estratificacion)}
+              </div>
+            ` : ''}
 
-        <div class="escalones-list">${escalonesHtml}</div>
+            <div class="escalones-list">${escalonesHtml}</div>
 
-        ${p.signos_alarma ? `
-          <div class="protocol-alarm-box">
-            <strong>Signos de alarma / Derivación urgente:</strong> ${escapeHtml(p.signos_alarma)}
+            ${p.signos_alarma ? `
+              <div class="protocol-alarm-box">
+                <strong>Signos de alarma / Derivación urgente:</strong> ${escapeHtml(p.signos_alarma)}
+              </div>
+            ` : ''}
           </div>
-        ` : ''}
+        </div>
       </article>
     `;
   }).join('');
 
+  grid.querySelectorAll('.protocol-card').forEach((cardEl) => {
+    const protocolId = cardEl.dataset.protocolCard;
+    const headerEl = cardEl.querySelector('.protocol-header');
+    headerEl?.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      toggleProtocolAccordionCard(cardEl, protocolId, filtered);
+    });
+    headerEl?.addEventListener('keydown', (e) => {
+      if (e.target.closest('button')) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleProtocolAccordionCard(cardEl, protocolId, filtered);
+      }
+    });
+  });
+
   grid.querySelectorAll('[data-proto-drug-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
       openDrugDetailModal(btn.dataset.protoDrugId, btn.dataset.protoDrugLabel);
     });
   });
@@ -3663,6 +3858,25 @@ function initProtocolsModule() {
     clearBtn.classList.add('hidden');
     searchInp.focus();
     renderProtocols();
+  });
+
+  document.getElementById('toggleAllProtocolsBtn')?.addEventListener('click', () => {
+    const filtered = getFilteredProtocols();
+    if (!filtered.length) return;
+    const allOpen = filtered.every((p) => state.expandedProtocolIds.has(p.id));
+    if (allOpen) {
+      filtered.forEach((p) => state.expandedProtocolIds.delete(p.id));
+    } else {
+      filtered.forEach((p) => state.expandedProtocolIds.add(p.id));
+    }
+    renderProtocols();
+  });
+
+  document.getElementById('drugDetailJumpBtn')?.addEventListener('click', () => {
+    if (!state.detailDrugId) return;
+    const targetId = state.detailDrugId;
+    closeModal('drugDetailModal');
+    jumpToDrugInVademecum(targetId);
   });
 
   document.getElementById('drugDetailCalcBtn')?.addEventListener('click', () => {
