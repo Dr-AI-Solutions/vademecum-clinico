@@ -106,39 +106,40 @@
     },
     {
       id: 'crisis-asmatica',
-      titulo: 'Crisis Asmática — Adulto y Pediátrica',
+      titulo: 'Crisis Asmática — Adulto y Pediátrica (GINA 2026)',
       especialidad: 'Urgencia / Respiratorio',
-      criterios_estratificacion: 'Clasificar severidad por clínica, habla en frases vs. palabras, uso de musculatura accesoria, FR, FC, SatO2 y PEF (% del mejor teórico o personal): Leve (> 70% PEF, SatO2 > 95%), Moderada (50-70%, SatO2 91-95%), Severa (< 50%, SatO2 ≤ 90%, tórax silente o agotamiento).',
+      criterios_estratificacion: 'Evaluar clínica, habla (frases vs. palabras), musculatura accesoria, FR, FC, SatO2 y PEF (% del mejor personal/teórico): Leve (> 70% PEF, SatO2 > 95%), Moderada (50-70%, SatO2 91-95%), Severa (< 50%, SatO2 ≤ 90%, tórax silente o agotamiento). Según GINA 2026, priorizar rescate antiinflamatorio (Track 1 AIR/MART) frente a SABA solo.',
       escalones: [
         {
-          nivel: 'Crisis Leve — Manejo Inicial (APS / Urgencia)',
-          primera_linea: 'Salbutamol IDM (100 mcg/puff): 4 a 8 puff (4-6 en niños) cada 20 minutos por 1 hora con aerocámara valvulada + Prednisona 40-50 mg VO en adulto (1-2 mg/kg/día en niños, máx. 40 mg) si no responde tras 1ª serie o usa corticoides previos.',
-          alternativa_alergia: 'En lactantes/niños que rechazan vía oral: Dexametasona 0,3-0,6 mg/kg dosis única o Betametasona gotas 0,4 mg/kg.',
+          nivel: 'Track 1 Preferente (≥ 12 años y Adultos con crisis leve-moderada) — Rescate Antiinflamatorio AIR/MART',
+          primera_linea: 'Budesonida / Formoterol (160/4,5 mcg o 200/6 mcg): 1 a 2 inhalaciones a demanda según síntomas (máximo 12 inhalaciones/día en total). Alternativa preferente GINA 2026 frente a SABA solo por reducir exacerbaciones severas.',
+          alternativa_alergia: 'Si no se dispone de Budesonida/Formoterol: usar Track 2 (Salbutamol IDM con aerocámara + corticoide inhalado en dosis altas o Prednisona precoz según respuesta).',
           farmacos_ids: [
+            { id: 'budesonida-formoterol', label: 'Budesonida / Formoterol' },
             { id: 'salbutamol', label: 'Salbutamol IDM' },
-            { id: 'prednisona', label: 'Prednisona' },
-            { id: 'dexametasona', label: 'Dexametasona' },
-            { id: 'betametasona', label: 'Betametasona' }
+            { id: 'prednisona', label: 'Prednisona' }
           ],
-          notas: 'Reevaluar a los 60 minutos. Al alta: mantener Salbutamol 2 puff c/4-6 h con aerocámara + Prednisona por 3-5 días y revisar/iniciar corticoide inhalado (Budesonida).'
+          notas: 'En mayores de 12 años nunca indicar SABA solo como estrategia crónica; asegurar continuación o inicio de terapia AIR/MART al alta.'
         },
         {
-          nivel: 'Crisis Moderada — Reanimador / Sala ERA-IRA',
-          primera_linea: 'Oxígeno para SatO2 93-95% (94-98% en niños) + Salbutamol IDM 6-8 puff c/20 min x 3 veces + Bromuro de Ipratropio IDM 4-8 puff (2-4 en niños) cada 20 min durante la primera hora + Prednisona 40-50 mg VO (o Hidrocortisona 100-200 mg EV / 4-8 mg/kg EV si intolerancia oral).',
-          alternativa_alergia: 'Si no tolera IDM: nebulización continua o intermitente con Salbutamol + Ipratropio (0,5 mg adulto / 0,25-0,5 mg pediatría) impulsada por O2.',
+          nivel: 'Track 2 / Crisis Moderada en Urgencia (Adulto y Pediátrica)',
+          primera_linea: 'Oxígeno para SatO2 93-95% (94-98% en niños) + Salbutamol IDM con aerocámara (4-8 puffs cada 20 min por 1 hora) + Bromuro de Ipratropio IDM (4-8 puffs cada 20 min en crisis moderada/severa durante la 1ª hora) + Corticoide sistémico precoz: Prednisona 40-50 mg/día VO por 5-7 días en adultos; 1-2 mg/kg/día (máx. 40 mg) por 3-5 días en pediatría (o Hidrocortisona EV si intolerancia oral).',
+          alternativa_alergia: 'Corticoides inhalados en dosis altas en urgencia/alta cuando no se dispone de Budesonida/Formoterol: Budesonida nebulizada 1-2 mg c/12 h en pediatría (o inhalada en dosis altas) o Fluticasona propionato 250-500 mcg c/12 h con aerocámara en adultos (125-250 mcg c/12 h en pediatría). En lactantes/niños que vomitan corticoides orales: Dexametasona 0,3-0,6 mg/kg dosis única o Betametasona gotas.',
           farmacos_ids: [
             { id: 'salbutamol', label: 'Salbutamol IDM' },
             { id: 'ipratropio', label: 'Ipratropio' },
             { id: 'prednisona', label: 'Prednisona' },
             { id: 'hidrocortisona', label: 'Hidrocortisona' },
-            { id: 'budesonida', label: 'Budesonida' }
+            { id: 'budesonida', label: 'Budesonida' },
+            { id: 'fluticasona', label: 'Fluticasona' },
+            { id: 'dexametasona', label: 'Dexametasona' }
           ],
-          notas: 'El bromuro de ipratropio reduce hospitalizaciones cuando se asocia en las primeras 1-3 horas; suspender al estabilizar.'
+          notas: 'El Bromuro de Ipratropio reduce hospitalizaciones cuando se asocia en las primeras 1-3 horas; suspender al estabilizar. Al alta, asegurar corticoide inhalado (Budesonida/Formoterol, Budesonida o Fluticasona).'
         },
         {
           nivel: 'Crisis Severa / Riesgo Vital — Polichoque / UCI',
-          primera_linea: 'Oxígeno alto flujo + Salbutamol + Ipratropio nebulizado o IDM continuo + Hidrocortisona 200 mg EV (o Metilprednisolona 40-80 mg EV; niños 1-2 mg/kg EV) + Sulfato de Magnesio 2 g EV diluido en 20 min (niños 40-50 mg/kg EV en 20 min, máx. 2 g).',
-          alternativa_alergia: 'Si hay broncoespasmo refractario o anafilaxia asociada: considerar Adrenalina IM 0,3-0,5 mg (0,01 mg/kg en niños) y preparar soporte ventilatorio no invasivo/intubación.',
+          primera_linea: 'Oxígeno alto flujo + Salbutamol + Ipratropio IDM/nebulizado continuo + Hidrocortisona 200 mg EV (o Metilprednisolona 40-80 mg EV; niños 1-2 mg/kg EV) + Sulfato de Magnesio 2 g EV diluido en 20 min (niños 40-50 mg/kg EV en 20 min, máx. 2 g).',
+          alternativa_alergia: 'Si hay broncoespasmo refractario o anafilaxia asociada: Adrenalina IM 0,3-0,5 mg (0,01 mg/kg en niños) y preparar soporte ventilatorio no invasivo o intubación.',
           farmacos_ids: [
             { id: 'salbutamol', label: 'Salbutamol IDM' },
             { id: 'ipratropio', label: 'Ipratropio' },
@@ -147,7 +148,7 @@
             { id: 'sulfato-magnesio', label: 'Sulfato de Magnesio' },
             { id: 'adrenalina', label: 'Adrenalina' }
           ],
-          notas: 'Solicitar gases arteriales/venosos si persiste compromiso. Vigilar presión arterial durante infusión de Sulfato de Magnesio.'
+          notas: 'Al egreso hospitalario iniciar o escalar terapia controladora con CI + Formoterol (Track 1) o dosis altas de Budesonida/Fluticasona con aerocámara.'
         }
       ],
       signos_alarma: 'Tórax silente, bradicardia, hipotensión, incapacidad para hablar, confusión/somnolencia, cianosis, SatO2 < 90% pese a oxígeno o PEF < 33%.'

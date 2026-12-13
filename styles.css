@@ -205,8 +205,9 @@ code {
 
 .main-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: var(--surface-alt);
   padding: 4px;
   border-radius: var(--radius-md);
@@ -216,14 +217,14 @@ code {
 .nav-tab {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
+  gap: 6px;
+  padding: 7px 11px;
   border: none;
   border-radius: 7px;
   background: transparent;
   color: var(--text-secondary);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
   white-space: nowrap;

@@ -151,7 +151,8 @@
         "Otitis media refractaria",
         "Mordeduras",
         "Exacerbación EPOC",
-        "Celulitis"
+        "Celulitis",
+        "NAC"
       ],
       "indicaciones": "Infecciones por bacterias productoras de betalactamasas.",
       "posologia_adulto": "875/125 mg cada 12 horas o 500/125 mg cada 8 horas VO por 7 días (junto con comidas).",
@@ -599,7 +600,8 @@
         "NAC atípica",
         "Uretritis / Cervicitis",
         "Faringitis en alérgicos a penicilina",
-        "Coqueluche"
+        "Coqueluche",
+        "NAC"
       ],
       "indicaciones": "Macrólido de acción prolongada útil en gérmenes atípicos y alergia a betalactámicos.",
       "posologia_adulto": "500 mg cada 24 horas VO por 3 a 5 días (o 1 g dosis única en uretritis por Chlamydia).",
@@ -734,11 +736,12 @@
       "patologias": [
         "Asma bronquial",
         "Bronquitis obstructiva recurrente",
-        "Tos post-infecciosa hiperreactiva"
+        "Tos post-infecciosa hiperreactiva",
+        "Crisis asmática"
       ],
       "indicaciones": "Corticoide inhalado de mantenimiento en asma persistente y prevención de exacerbaciones.",
       "posologia_adulto": "200 mcg: 1 a 2 puff cada 12 horas con aerocámara (dosis baja 200-400 mcg/día; media > 400-800 mcg/día).",
-      "posologia_pediatrica_texto": "100 a 200 mcg cada 12 horas con aerocámara valvulada.",
+      "posologia_pediatrica_texto": "Mantenimiento: 100 a 200 mcg cada 12 horas con aerocámara valvulada. Urgencia / dosis alta: 1 a 2 mg nebulizada cada 12 horas en crisis moderada-severa.",
       "observaciones": "Indicar siempre enjuague bucal con agua tras inhalar para prevenir candidiasis orofaríngea y disfonía.",
       "calc_pediatrica": null
     },
@@ -899,7 +902,8 @@
         "Pielonefritis aguda",
         "Neumonía (NAC)",
         "Gonorrea",
-        "Sepsis / Infección bacteriana moderada-severa"
+        "Sepsis / Infección bacteriana moderada-severa",
+        "NAC"
       ],
       "indicaciones": "Cefalosporina de amplio espectro EV/IM de administración cada 24 h, clave en polichoque antes de derivar o dar alta supervisada.",
       "posologia_adulto": "1 a 2 g EV o IM cada 24 horas (en uretritis gonocócica: 500 mg IM dosis única + azitromicina).",
@@ -936,6 +940,134 @@
       "posologia_adulto": "0,6 mg sublingual; puede repetirse cada 5 minutos hasta máximo 3 dosis mientras se traslada o monitoriza PA.",
       "posologia_pediatrica_texto": "No aplica en APS.",
       "observaciones": "CONTRAINDICADA si PAS < 90 mmHg, bradicardia/taquicardia extrema, sospecha de infarto de ventrículo derecho o uso reciente de sildenafil/tadalafilo (< 24-48 h).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "claritromicina",
+      "principio_activo": "Claritromicina",
+      "generic_en": "clarithromycin",
+      "categoria": "Antibiótico (Macrólido)",
+      "patologias": [
+        "NAC",
+        "Exacerbación EPOC",
+        "Faringitis en alérgicos a penicilina",
+        "Erradicación H. pylori"
+      ],
+      "indicaciones": "Macrólido de espectro respiratorio (gérmenes atípicos y Gram positivos) alternativo en NAC y alergia a penicilina.",
+      "posologia_adulto": "500 mg cada 12 horas VO por 7 días (en NAC o exacerbación EPOC).",
+      "posologia_pediatrica_texto": "15 mg/kg/día dividido cada 12 horas VO por 7 a 10 días (máx. 1 g/día).",
+      "observaciones": "Inhibidor potente de CYP3A4 y prolonga intervalo QTc. Precaución con estatinas, warfarina, amiodarona y escitalopram.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 15,
+        "dosis_max_mg_kg": 15,
+        "dosis_max_absoluta_mg": 1000,
+        "frecuencias_horas": [
+          12
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 250 mg / 5 mL",
+            "mg": 250,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión 125 mg / 5 mL",
+            "mg": 125,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "levofloxacino",
+      "principio_activo": "Levofloxacino",
+      "generic_en": "levofloxacin",
+      "categoria": "Antibiótico (Fluoroquinolona respiratoria)",
+      "patologias": [
+        "NAC",
+        "Exacerbación EPOC",
+        "Pielonefritis aguda",
+        "Sinusitis refractaria"
+      ],
+      "indicaciones": "Fluoroquinolona respiratoria de segunda línea en NAC con comorbilidades, alergia severa a betalactámicos o falla terapéutica.",
+      "posologia_adulto": "NAC: 750 mg cada 24 horas VO/EV por 5 a 7 días (o 500 mg c/24 h x 7-10 días). Ajuste renal: si VFG 20-49 mL/min, 750 mg c/48 h.",
+      "posologia_pediatrica_texto": "No recomendado de rutina en pediatría (reservar solo para infecciones graves sin alternativa segura).",
+      "observaciones": "Riesgo de tendinopatía, neuropatía periférica, prolongación QTc y disglucemia. Evitar en embarazo.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "cefuroxima",
+      "principio_activo": "Cefuroxima Axetilo",
+      "generic_en": "cefuroxime",
+      "categoria": "Antibiótico (Cefalosporina 2ª gen)",
+      "patologias": [
+        "NAC",
+        "Otitis media aguda",
+        "Sinusitis bacteriana",
+        "ITU"
+      ],
+      "indicaciones": "Cefalosporina oral/parenteral de segunda generación activa frente a neumococo, H. influenzae y M. catarrhalis.",
+      "posologia_adulto": "500 mg cada 12 horas VO (administrar después de comidas) por 7 días.",
+      "posologia_pediatrica_texto": "20 a 30 mg/kg/día dividido cada 12 horas VO por 7 a 10 días (máx. 1 g/día).",
+      "observaciones": "Mayor biodisponibilidad si se administra con alimentos. Útil en alergia no anafiláctica a penicilinas.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 20,
+        "dosis_max_mg_kg": 30,
+        "dosis_max_absoluta_mg": 1000,
+        "frecuencias_horas": [
+          12
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 250 mg / 5 mL",
+            "mg": 250,
+            "ml": 5,
+            "es_gotas": false
+          },
+          {
+            "nombre": "Suspensión 125 mg / 5 mL",
+            "mg": 125,
+            "ml": 5,
+            "es_gotas": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "budesonida-formoterol",
+      "principio_activo": "Budesonida / Formoterol (Inhalador)",
+      "generic_en": "budesonide formoterol",
+      "categoria": "Inhalador Combinado (CI + LABA inicio rápido - GINA Track 1)",
+      "patologias": [
+        "Asma bronquial",
+        "Crisis asmática",
+        "Exacerbación EPOC",
+        "EPOC"
+      ],
+      "indicaciones": "Terapia de rescate antiinflamatorio (AIR) y mantenimiento + rescate (MART) de elección según GINA 2026 en mayores de 12 años y adultos.",
+      "posologia_adulto": "Asma leve (AIR): 160/4,5 mcg (o 200/6 mcg), 1 a 2 inhalaciones a demanda según síntomas (máx. 12 inhalaciones/día en total). MART: 1-2 puff c/12 h + rescates a demanda.",
+      "posologia_pediatrica_texto": "Adolescentes ≥ 12 años (AIR/MART): 160/4,5 mcg, 1 inhalación a demanda según síntomas (máx. 12 inhalaciones/día). En 6-11 años usar MART bajo indicación especialista (dosis bajas 80/4,5 mcg o equivalente, máx. 8 puff/día).",
+      "observaciones": "El formoterol tiene inicio de acción rápido (1-3 min), permitiendo su uso como rescatador junto con corticoide inhalado. Enjuagar boca tras uso regular.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "fluticasona",
+      "principio_activo": "Fluticasona Propionato (Inhalador IDM)",
+      "generic_en": "fluticasone",
+      "categoria": "Inhalador (Corticoide inhalado - CI)",
+      "patologias": [
+        "Asma bronquial",
+        "Crisis asmática",
+        "Bronquitis obstructiva recurrente"
+      ],
+      "indicaciones": "Corticoide inhalado de alta potencia para control de asma persistente y coadyuvante en dosis altas al alta de crisis asmática cuando no se dispone de Budesonida/Formoterol.",
+      "posologia_adulto": "Mantenimiento: 100 a 250 mcg cada 12 horas con aerocámara. Dosis alta al alta / crisis: 250 a 500 mcg cada 12 horas con aerocámara.",
+      "posologia_pediatrica_texto": "Mantenimiento: 50 a 125 mcg cada 12 horas con aerocámara valvulada. Dosis alta al alta / crisis: 125 a 250 mcg cada 12 horas con aerocámara.",
+      "observaciones": "Indicar siempre con aerocámara y enjuague bucal posterior para prevenir candidiasis orofaríngea y disfonía.",
       "calc_pediatrica": null
     }
   ],
@@ -996,14 +1128,14 @@
     },
     {
       "id": "control-nino-sano-aps",
-      "titulo": "Control Niño Sano (Chile Crece Contigo / MINSAL)",
-      "categoria": "Control Niño Sano",
+      "titulo": "Control Niño Sano — Chile Crece Contigo",
+      "categoria": "Pediatría",
       "texto": "CONTROL DE SALUD INFANTIL (APS / MINSAL)\nEdad actual: [EDAD: meses/años] | Acompañado de: [MADRE / PADRE / TUTOR]\n\nAntecedentes:\n- Perinatales / Mórbidos: [RN término AEG / sin mórbidos]\n- Vacunas PNI: [Al día para la edad / pendientes: __]\n- Alergias / Fármacos: (-)\n\nAlimentación y Suplementación:\n- Alimentación: [LME / Fórmula láctea __ mL x __ tomas / Alimentación sólida __ veces + 2 postres, sin sal ni azúcar añadida]\n- Suplementación: Vitamina D [400 UI/día (10 gotas)] | Fierro profiláctico [1 mg/kg/día (desde 4 meses según indicación)]\n- Salud bucal: [Aseo encías con gasa / Cepillado 2 veces al día con pasta ≥ 1000 ppm flúor tamaño grano de arroz]\n\nAntropometría y Calificación Nutricional:\n- Peso: [ ] kg (P/E: [ ]) | Talla: [ ] cm (T/E: [ ]) | P/T o IMC/E: [ ] | CC: [ ] cm | PC: [ ] cm\n- Diagnóstico Nutricional Integrado: [Eutrófico / Riesgo de desnutrir / Sobrepeso / Obesidad]\n\nDesarrollo Psicomotor (DSM) y Riesgo Biopsicosocial:\n- Hitos / Pauta aplicada: [Breve / EEDP / TEPSI] -> Resultado: [Normal / Rezago / Riesgo / Retraso]\n- Vínculo y cuidado: [Apego seguro, sin signos de maltrato ni sobrecarga del cuidador]\n\nExamen Físico:\n- General: Activo, reactivo, eutrófico, mucosas hidratadas.\n- Cabeza/ORL/Ocular: Fontanela [normotensa / cerrada], rojo pupilar (+ bilateral), alineación ocular normal, otoscopía normal.\n- Cardiopulmonar: RR2TSS sin soplos, MP (+) sin ruidos agregados.\n- Abdomen/Genital/Caderas: Blando, sin masas, testículos en escroto / genitales normales, Ortolani-Barlow (-), simetría de pliegues.\n\nPlan y Guías Anticipatorias:\n- Mantener [LME / alimentación saludable] y suplementación con [Vitamina D / Fierro].\n- Estimulación temprana acorde a edad, sueño seguro (decúbito supino), prevención de accidentes domésticos y caídas.\n- Próximo control: [EN __ MESES / EDAD]."
     },
     {
       "id": "urgencia-pediatrica-general",
-      "titulo": "Atención Urgencia Pediátrica (TEP + Plan por Peso)",
-      "categoria": "Urgencia Pediátrica",
+      "titulo": "Urgencia Pediátrica — Evaluación General (TEP)",
+      "categoria": "Pediatría",
       "texto": "ATENCIÓN DE URGENCIA PEDIÁTRICA\nPeso: [ ] kg | Edad: [ ] | Acompañante: [MADRE / PADRE / TUTOR]\nMC: [MOTIVO DE CONSULTA]\n\nTriángulo de Evaluación Pediátrica (TEP):\n- Apariencia: [Normal: alerta, interactúa, llanto consolable / Alterada]\n- Trabajo Respiratorio: [Normal: sin ruidos audibles ni retracciones / Aumentado]\n- Circulación cutánea: [Normal: rosado, llene capilar < 2 seg / Pálido-moteado]\n-> Estado fisiológico inicial: [Estable / Dificultad respiratoria / Shock compensado]\n\nAnamnesis Próxima:\nCuadro de [ ] horas/días de evolución caracterizado por [SÍNTOMAS PRINCIPALES]. Fiebre hasta [ ] °C (último antipirético: [FÁRMACO / HORA]). Tolerancia oral: [Conservada / Vómitos __ episodios]. Diuresis: [Conservada / Disminuida]. Deposiciones: [Normales / Líquidas __ veces]. Niega [SÍNTOMAS NEGATIVOS].\n\nExamen Físico Segmentario:\n- SV: FC [ ] lpm | FR [ ] rpm | T° [ ] °C | SatO2 [ ] % amb.\n- Hidratación: [Hidratado / Deshidratación leve-moderada -> Plan A / Plan B con SRO 50-100 mL/kg en 4 h]. Mucosas húmedas, ojos no hundidos, signo del pliegue (-).\n- Cabeza/ORL: Faringe [normal / eritematosa sin exudado], otoscopía bilateral [normal / __].\n- Pulmonar: Tórax simétrico, sin retracciones, MP (+) [sin ruidos agregados / __].\n- Cardíaco: RR2TSS, pulsos periféricos simétricos, llene capilar < 2 s.\n- Abdomen: Blando, depresible, indoloro, RHA (+), sin signos peritoneales.\n- Piel/Neurológico: Sin petequias ni exantema purpúrico. Activo, reactivo, signos meníngeos (-).\n\nPlan por Peso ([ ] kg):\n- Hidratación: [Abundante líquido fraccionado / SRO Plan A: __ mL tras cada deposición o vómito].\n- [FÁRMACO 1]: dar [ ] mL / [ ] gotas cada [ ] horas VO por [ ] días.\n- [FÁRMACO 2]: dar [ ] mL cada [ ] horas VO.\n- Signos de alarma (Volver de inmediato a Urgencia): Decaimiento marcado o irritabilidad inconsolable, dificultad para respirar (hundimiento de costillas, aleteo nasal, respiración muy rápida), palidez o coloración azulada, rechazo total de líquidos o vómitos persistentes, disminución de pañales mojados/orina, manchas rojas/violáceas que no desaparecen al presionar la piel, o fiebre > 38°C por más de 48-72 h."
     },
     {

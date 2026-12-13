@@ -92,14 +92,14 @@ const state = {
 const DEFAULT_ANAMNESIS_TEMPLATES = [
   {
     id: 'control-nino-sano-aps',
-    titulo: 'Control Niño Sano (Chile Crece Contigo / MINSAL)',
-    categoria: 'Control Niño Sano',
+    titulo: 'Control Niño Sano — Chile Crece Contigo',
+    categoria: 'Pediatría',
     texto: 'CONTROL DE SALUD INFANTIL (APS / MINSAL)\nEdad actual: [EDAD: meses/años] | Acompañado de: [MADRE / PADRE / TUTOR]\n\nAntecedentes:\n- Perinatales / Mórbidos: [RN término AEG / sin mórbidos]\n- Vacunas PNI: [Al día para la edad / pendientes: __]\n- Alergias / Fármacos: (-)\n\nAlimentación y Suplementación:\n- Alimentación: [LME / Fórmula láctea __ mL x __ tomas / Alimentación sólida __ veces + 2 postres, sin sal ni azúcar añadida]\n- Suplementación: Vitamina D [400 UI/día (10 gotas)] | Fierro profiláctico [1 mg/kg/día (desde 4 meses según indicación)]\n- Salud bucal: [Aseo encías con gasa / Cepillado 2 veces al día con pasta ≥ 1000 ppm flúor tamaño grano de arroz]\n\nAntropometría y Calificación Nutricional:\n- Peso: [ ] kg (P/E: [ ]) | Talla: [ ] cm (T/E: [ ]) | P/T o IMC/E: [ ] | CC: [ ] cm | PC: [ ] cm\n- Diagnóstico Nutricional Integrado: [Eutrófico / Riesgo de desnutrir / Sobrepeso / Obesidad]\n\nDesarrollo Psicomotor (DSM) y Riesgo Biopsicosocial:\n- Hitos / Pauta aplicada: [Breve / EEDP / TEPSI] -> Resultado: [Normal / Rezago / Riesgo / Retraso]\n- Vínculo y cuidado: [Apego seguro, sin signos de maltrato ni sobrecarga del cuidador]\n\nExamen Físico:\n- General: Activo, reactivo, eutrófico, mucosas hidratadas.\n- Cabeza/ORL/Ocular: Fontanela [normotensa / cerrada], rojo pupilar (+ bilateral), alineación ocular normal, otoscopía normal.\n- Cardiopulmonar: RR2TSS sin soplos, MP (+) sin ruidos agregados.\n- Abdomen/Genital/Caderas: Blando, sin masas, testículos en escroto / genitales normales, Ortolani-Barlow (-), simetría de pliegues.\n\nPlan y Guías Anticipatorias:\n- Mantener [LME / alimentación saludable] y suplementación con [Vitamina D / Fierro].\n- Estimulación temprana acorde a edad, sueño seguro (decúbito supino), prevención de accidentes domésticos y caídas.\n- Próximo control: [EN __ MESES / EDAD].'
   },
   {
     id: 'urgencia-pediatrica-general',
-    titulo: 'Atención Urgencia Pediátrica (TEP + Plan por Peso)',
-    categoria: 'Urgencia Pediátrica',
+    titulo: 'Urgencia Pediátrica — Evaluación General (TEP)',
+    categoria: 'Pediatría',
     texto: 'ATENCIÓN DE URGENCIA PEDIÁTRICA\nPeso: [ ] kg | Edad: [ ] | Acompañante: [MADRE / PADRE / TUTOR]\nMC: [MOTIVO DE CONSULTA]\n\nTriángulo de Evaluación Pediátrica (TEP):\n- Apariencia: [Normal: alerta, interactúa, llanto consolable / Alterada]\n- Trabajo Respiratorio: [Normal: sin ruidos audibles ni retracciones / Aumentado]\n- Circulación cutánea: [Normal: rosado, llene capilar < 2 seg / Pálido-moteado]\n-> Estado fisiológico inicial: [Estable / Dificultad respiratoria / Shock compensado]\n\nAnamnesis Próxima:\nCuadro de [ ] horas/días de evolución caracterizado por [SÍNTOMAS PRINCIPALES]. Fiebre hasta [ ] °C (último antipirético: [FÁRMACO / HORA]). Tolerancia oral: [Conservada / Vómitos __ episodios]. Diuresis: [Conservada / Disminuida]. Deposiciones: [Normales / Líquidas __ veces]. Niega [SÍNTOMAS NEGATIVOS].\n\nExamen Físico Segmentario:\n- SV: FC [ ] lpm | FR [ ] rpm | T° [ ] °C | SatO2 [ ] % amb.\n- Hidratación: [Hidratado / Deshidratación leve-moderada -> Plan A / Plan B con SRO 50-100 mL/kg en 4 h]. Mucosas húmedas, ojos no hundidos, signo del pliegue (-).\n- Cabeza/ORL: Faringe [normal / eritematosa sin exudado], otoscopía bilateral [normal / __].\n- Pulmonar: Tórax simétrico, sin retracciones, MP (+) [sin ruidos agregados / __].\n- Cardíaco: RR2TSS, pulsos periféricos simétricos, llene capilar < 2 s.\n- Abdomen: Blando, depresible, indoloro, RHA (+), sin signos peritoneales.\n- Piel/Neurológico: Sin petequias ni exantema purpúrico. Activo, reactivo, signos meníngeos (-).\n\nPlan por Peso ([ ] kg):\n- Hidratación: [Abundante líquido fraccionado / SRO Plan A: __ mL tras cada deposición o vómito].\n- [FÁRMACO 1]: dar [ ] mL / [ ] gotas cada [ ] horas VO por [ ] días.\n- [FÁRMACO 2]: dar [ ] mL cada [ ] horas VO.\n- Signos de alarma (Volver de inmediato a Urgencia): Decaimiento marcado o irritabilidad inconsolable, dificultad para respirar (hundimiento de costillas, aleteo nasal, respiración muy rápida), palidez o coloración azulada, rechazo total de líquidos o vómitos persistentes, disminución de pañales mojados/orina, manchas rojas/violáceas que no desaparecen al presionar la piel, o fiebre > 38°C por más de 48-72 h.'
   },
   {
@@ -124,14 +124,20 @@ const DEFAULT_ANAMNESIS_TEMPLATES = [
 
 function ensureExtraAnamnesisTemplates() {
   const deletedSet = new Set(state.deletedIds?.anamnesis || []);
-  const existingIds = new Set((state.data.anamnesis || []).map((t) => t.id));
+  const byId = new Map((state.data.anamnesis || []).map((t) => [t.id, t]));
   let added = false;
 
   for (const tpl of DEFAULT_ANAMNESIS_TEMPLATES) {
-    if (!existingIds.has(tpl.id) && !deletedSet.has(tpl.id)) {
+    if (!byId.has(tpl.id) && !deletedSet.has(tpl.id)) {
       state.data.anamnesis.push({ ...tpl });
-      existingIds.add(tpl.id);
+      byId.set(tpl.id, tpl);
       added = true;
+    } else if (byId.has(tpl.id) && !state.hasUnsyncedChanges && tpl.categoria === 'Pediatría') {
+      const existing = byId.get(tpl.id);
+      if (existing.categoria !== 'Pediatría') {
+        existing.categoria = 'Pediatría';
+        existing.titulo = tpl.titulo;
+      }
     }
   }
   return added;
@@ -587,6 +593,7 @@ function initNavigationAndModals() {
 function getDrugQuickChips() {
   const catCounts = new Map();
   const pathCounts = new Map();
+  const priorityPaths = ['NAC', 'Crisis asmática', 'Exacerbación EPOC'];
 
   for (const drug of state.data.farmacos) {
     if (drug.categoria) {
@@ -598,23 +605,28 @@ function getDrugQuickChips() {
     }
   }
 
-  const chips = [
-    { id: 'CALC_PED', label: 'Calc. Pediátrica', type: 'calc' }
-  ];
-
   // Top categorías
   const topCats = [...catCounts.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, 4)
     .map(([label]) => ({ id: `cat:${label}`, label, type: 'cat', value: label }));
 
-  // Top patologías frecuentes
+  // Patologías prioritarias solicitadas + top frecuentes
+  const priorityNorms = new Set(priorityPaths.map((p) => normalizeText(p)));
+  const priorityChips = priorityPaths.map((label) => ({
+    id: `path:${label}`,
+    label: label === 'NAC' ? 'NAC (Neumonía)' : label,
+    type: 'path',
+    value: label
+  }));
+
   const topPaths = [...pathCounts.entries()]
+    .filter(([label]) => !priorityNorms.has(normalizeText(label)))
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 7)
+    .slice(0, 5)
     .map(([label]) => ({ id: `path:${label}`, label, type: 'path', value: label }));
 
-  return [...chips, ...topCats, ...topPaths];
+  return [...topCats, ...priorityChips, ...topPaths];
 }
 
 function isPediatricNotIndicated(drug) {
@@ -690,18 +702,21 @@ function filterDrugs() {
     if (state.drugAgeFilter === 'ADULT' && !drugHasAdultDosing(drug)) return false;
 
     // Filtro chip rápido
-    if (chip === 'CALC_PED' && !drug.calc_pediatrica) return false;
     if (chip && chip.startsWith('cat:')) {
       const targetCat = normalizeText(chip.slice(4));
       if (!normalizeText(drug.categoria).includes(targetCat)) return false;
     }
     if (chip && chip.startsWith('path:')) {
       const targetPath = normalizeText(chip.slice(5));
-      const hasPath = (drug.patologias || []).some((p) => normalizeText(p).includes(targetPath));
+      const hasPath = (drug.patologias || []).some((p) => {
+        const pNorm = normalizeText(p);
+        if (targetPath === 'nac') return pNorm.includes('nac') || pNorm.includes('neumonia');
+        return pNorm.includes(targetPath);
+      });
       if (!hasPath) return false;
     }
 
-    // Búsqueda instantánea simultánea por principio_activo, categoria y patologias
+    // Búsqueda instantánea simultánea por principio_activo, categoria y patologias (con alias NAC <-> neumonia)
     if (tokens.length > 0) {
       const haystack = normalizeText([
         drug.principio_activo,
@@ -709,7 +724,12 @@ function filterDrugs() {
         drug.categoria,
         ...(drug.patologias || [])
       ].join(' '));
-      return tokens.every((t) => haystack.includes(t));
+      return tokens.every((t) => {
+        if (t === 'neumonia' || t === 'nac') {
+          return haystack.includes('neumonia') || haystack.includes('nac');
+        }
+        return haystack.includes(t);
+      });
     }
     return true;
   });
@@ -2676,8 +2696,7 @@ function highlightBracketsHtml(text) {
 
 const FEATURED_TEMPLATE_CHIPS = [
   'Urgencia Adulto',
-  'Urgencia Pediátrica',
-  'Control Niño Sano',
+  'Pediatría',
   'Controles APS',
   'Hospitalizado'
 ];
@@ -2699,8 +2718,12 @@ function templateMatchesCategory(tpl, cat) {
   if (cat === 'Urgencia Adulto') {
     return ADULT_URGENCY_SUBCATS.has(tpl.categoria) && !normalizeText(tpl.titulo).includes('pediatric');
   }
-  if (cat === 'Urgencia Pediátrica') {
-    return tpl.categoria === 'Pediatría' || normalizeText(tpl.titulo).includes('pediatric');
+  if (cat === 'Pediatría') {
+    return tpl.categoria === 'Pediatría' ||
+      tpl.categoria === 'Urgencia Pediátrica' ||
+      tpl.categoria === 'Control Niño Sano' ||
+      normalizeText(tpl.titulo).includes('pediatric') ||
+      normalizeText(tpl.titulo).includes('nino sano');
   }
   return false;
 }
