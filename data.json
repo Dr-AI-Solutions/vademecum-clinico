@@ -1069,6 +1069,692 @@
       "posologia_pediatrica_texto": "Mantenimiento: 50 a 125 mcg cada 12 horas con aerocámara valvulada. Dosis alta al alta / crisis: 125 a 250 mcg cada 12 horas con aerocámara.",
       "observaciones": "Indicar siempre con aerocámara y enjuague bucal posterior para prevenir candidiasis orofaríngea y disfonía.",
       "calc_pediatrica": null
+    },
+    {
+      "id": "clopidogrel",
+      "principio_activo": "Clopidogrel",
+      "generic_en": "clopidogrel",
+      "categoria": "Cardiovascular (Antiagregante plaquetario)",
+      "patologias": [
+        "Síndrome coronario agudo",
+        "IAM",
+        "Prevención secundaria CV",
+        "ACV isquémico"
+      ],
+      "indicaciones": "Inhibidor irreversible del receptor P2Y12 plaquetario en SCA, angioplastía coronaria y prevención secundaria cardiovascular.",
+      "posologia_adulto": "Carga SCA/IAM: 300 mg VO dosis única (600 mg si angioplastía primaria; 75 mg si >= 75 años candidato a trombólisis). Mantención: 75 mg cada 24 horas VO.",
+      "posologia_pediatrica_texto": "No indicado de rutina en menores de 18 años.",
+      "observaciones": "Evitar asociar con omeprazol o esomeprazol por inhibición de CYP2C19 (preferir pantoprazol o famotidina si requiere gastroprotección). Suspender 5 días antes de cirugía mayor electiva.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "aspirina",
+      "principio_activo": "Ácido Acetilsalicílico (Aspirina)",
+      "generic_en": "aspirin",
+      "categoria": "Cardiovascular (Antiagregante plaquetario / AINE)",
+      "patologias": [
+        "Síndrome coronario agudo",
+        "IAM",
+        "Prevención secundaria CV",
+        "ACV isquémico"
+      ],
+      "indicaciones": "Antiagregante plaquetario de primera línea en SCA/IAM y prevención secundaria cardiovascular.",
+      "posologia_adulto": "Carga SCA/IAM: 250 a 300 mg VO masticados de inmediato (comprimido sin recubrimiento entérico). Mantención / Prevención secundaria: 100 mg cada 24 horas VO.",
+      "posologia_pediatrica_texto": "No recomendado en menores de 16 años con cuadros febriles virales por riesgo de síndrome de Reye (solo indicaciones específicas como Kawasaki).",
+      "observaciones": "Aumenta riesgo de hemorragia digestiva si se asocia a AINEs o anticoagulantes. En SCA administrar junto a Clopidogrel según protocolo GES IAM.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "espironolactona",
+      "principio_activo": "Espironolactona",
+      "generic_en": "spironolactone",
+      "categoria": "Cardiovascular (Antagonista mineralocorticoide / Diurético)",
+      "patologias": [
+        "Hipertensión arterial resistente",
+        "Insuficiencia cardíaca",
+        "Ascitis cirrótica"
+      ],
+      "indicaciones": "Antagonista de aldosterona, pilar pronóstico en insuficiencia cardíaca con FEVI reducida y cuarta línea en HTA resistente.",
+      "posologia_adulto": "HTA resistente / IC FEVI reducida: iniciar 25 mg cada 24 horas VO; titular según tolerancia y K+ a 25-50 mg/día.",
+      "posologia_pediatrica_texto": "Manejo especialista: 1 a 3 mg/kg/día VO dividido cada 12-24 horas.",
+      "observaciones": "Vigilar potasio sérico y creatinina a las 1-4 semanas y ante cambios de dosis. Alto riesgo de hiperkalemia al asociar con IECA/ARA-II/ARNI o cotrimoxazol. Evitar si K+ > 5,0 mEq/L o VFG < 30 mL/min.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "sacubitril-valsartan",
+      "principio_activo": "Sacubitrilo / Valsartán",
+      "generic_en": "sacubitril valsartan",
+      "categoria": "Cardiovascular (ARNI - Insuficiencia Cardíaca)",
+      "patologias": [
+        "Insuficiencia cardíaca",
+        "IC FEVI reducida"
+      ],
+      "indicaciones": "Inhibidor dual de neprilisina y receptor de angiotensina II en insuficiencia cardíaca crónica sintomática con FEVI reducida.",
+      "posologia_adulto": "Inicio: 24/26 mg o 49/51 mg cada 12 horas VO según PA basal y exposición previa a IECA/ARA-II; titular cada 2-4 semanas hasta dosis objetivo 97/103 mg cada 12 horas VO.",
+      "posologia_pediatrica_texto": "No indicado de rutina en APS pediátrica (uso especialista en casos seleccionados).",
+      "observaciones": "CONTRAINDICADO junto a IECA por alto riesgo de angioedema: exige período de lavado (washout) estricto de al menos 36 horas tras suspender Enalapril/Captopril antes de iniciar.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "carvedilol",
+      "principio_activo": "Carvedilol",
+      "generic_en": "carvedilol",
+      "categoria": "Cardiovascular (Betabloqueador alfa/beta)",
+      "patologias": [
+        "Insuficiencia cardíaca",
+        "Hipertensión arterial",
+        "Cardiopatía coronaria"
+      ],
+      "indicaciones": "Betabloqueador no selectivo con bloqueo alfa-1, pilar en insuficiencia cardíaca crónica estable con FEVI reducida.",
+      "posologia_adulto": "IC crónica (iniciar en euvolemia): 3,125 mg cada 12 horas VO con alimentos; duplicar dosis cada 2 semanas según tolerancia hasta 25 mg cada 12 horas (50 mg c/12 h si > 85 kg).",
+      "posologia_pediatrica_texto": "No indicado de rutina en menores de 18 años en APS.",
+      "observaciones": "No iniciar en insuficiencia cardíaca agudamente descompensada congestiva ni en bradicardia < 50 lpm o bloqueo AV avanzado. Precaución en asma/EPOC con hiperreactividad severa.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "bisoprolol",
+      "principio_activo": "Bisoprolol",
+      "generic_en": "bisoprolol",
+      "categoria": "Cardiovascular (Betabloqueador beta-1 selectivo)",
+      "patologias": [
+        "Insuficiencia cardíaca",
+        "Cardiopatía coronaria",
+        "Fibrilación auricular",
+        "Hipertensión arterial"
+      ],
+      "indicaciones": "Betabloqueador cardioselectivo (beta-1) de vida media larga para insuficiencia cardíaca y control de frecuencia.",
+      "posologia_adulto": "IC crónica: iniciar 1,25 mg cada 24 horas VO; titular progresivamente cada 2 semanas (2,5 -> 5 -> 7,5 -> 10 mg/día) según FC y PA.",
+      "posologia_pediatrica_texto": "No recomendado en menores de 18 años.",
+      "observaciones": "Más seguro que betabloqueadores no selectivos en EPOC estable; igualmente vigilar broncoespasmo, bradicardia e hipotensión. No suspender bruscamente por riesgo de angina/taquicardia de rebote.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "furosemida",
+      "principio_activo": "Furosemida",
+      "generic_en": "furosemide",
+      "categoria": "Cardiovascular (Diurético de asa)",
+      "patologias": [
+        "Insuficiencia cardíaca",
+        "Edema pulmonar agudo",
+        "Sobrecarga de volumen",
+        "Emergencia hipertensiva"
+      ],
+      "indicaciones": "Diurético de asa de acción rápida para manejo de congestión en insuficiencia cardíaca y edema pulmonar agudo.",
+      "posologia_adulto": "Mantención VO: 20 a 40 mg cada 12-24 horas en la mañana (ajustar según balance hídrico/congestión). Urgencia EPA EV: 40 mg EV lento (hasta 80 mg si uso crónico previo).",
+      "posologia_pediatrica_texto": "1 a 2 mg/kg/dosis VO o EV cada 6-12 horas según estado de volemia (máx. 6 mg/kg/día).",
+      "observaciones": "Puede producir hipokalemia, hiponatremia, alcalosis metabólica, hipotensión y elevación de creatinina por depleción de volumen. Vigilar electrolitos y evitar asociar con AINEs.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "labetalol",
+      "principio_activo": "Labetalol",
+      "generic_en": "labetalol",
+      "categoria": "Cardiovascular (Antihipertensivo EV - Urgencia)",
+      "patologias": [
+        "Emergencia hipertensiva",
+        "Preeclampsia severa",
+        "Disección aórtica",
+        "ACV agudo"
+      ],
+      "indicaciones": "Bloqueador alfa y beta adrenérgico de elección por vía endovenosa en emergencias hipertensivas y crisis hipertensiva del embarazo.",
+      "posologia_adulto": "Emergencia HTA EV: bolo inicial 10 a 20 mg EV en 2 min; repetir 20-40 mg c/10-15 min según respuesta (máx. acumulado 300 mg) o infusión continua 0,5-2 mg/min. Mantención embarazo VO: 100-400 mg c/8-12 h.",
+      "posologia_pediatrica_texto": "Uso hospitalario/UCI pediátrica: 0,2 a 1 mg/kg EV en bolo (máx. 20 mg).",
+      "observaciones": "Contraindicado en asma bronquial, bradicardia severa, bloqueo AV 2°-3° grado y shock cardiogénico. Monitorizar PA y FC de forma continua durante uso EV.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "morfina",
+      "principio_activo": "Morfina (Clorhidrato)",
+      "generic_en": "morphine",
+      "categoria": "Analgésico Opioide Fuerte (Urgencia / Cuidados Paliativos)",
+      "patologias": [
+        "Síndrome coronario agudo",
+        "Edema pulmonar agudo",
+        "Dolor oncológico severo"
+      ],
+      "indicaciones": "Opioide potente para dolor torácico isquémico refractario a nitratos, disnea severa en EPA y dolor severo.",
+      "posologia_adulto": "SCA refractario a nitratos / EPA: 2 a 4 mg EV lento titulados cada 5-15 min según dolor, PA y frecuencia respiratoria.",
+      "posologia_pediatrica_texto": "Dolor severo hospitalario: 0,05 a 0,1 mg/kg EV lento cada 4 horas con monitorización cardiorrespiratoria.",
+      "observaciones": "Vigilar depresión respiratoria, hipotensión (especialmente en infarto de VD) y retención urinaria. En SCA se reserva solo si dolor persiste tras nitratos porque puede retrasar absorción de antiagregantes.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "gemfibrozilo",
+      "principio_activo": "Gemfibrozilo",
+      "generic_en": "gemfibrozil",
+      "categoria": "Cardiovascular / Lípidos (Fibrato)",
+      "patologias": [
+        "Hipertrigliceridemia severa",
+        "Dislipidemia"
+      ],
+      "indicaciones": "Fibrato indicado en hipertrigliceridemia severa (>= 500 mg/dL) para prevención de pancreatitis aguda.",
+      "posologia_adulto": "600 mg cada 12 horas VO, administrado 30 minutos antes del desayuno y de la cena.",
+      "posologia_pediatrica_texto": "No indicado de rutina en menores de 18 años.",
+      "observaciones": "EVITAR combinar Gemfibrozilo con estatinas (Atorvastatina/Simvastatina) por altísimo riesgo de miopatía severa y rabdomiólisis (si se requiere fibrato + estatina en especialista, preferir Fenofibrato). Ajustar/evitar en ERC avanzada.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "fenofibrato",
+      "principio_activo": "Fenofibrato",
+      "generic_en": "fenofibrate",
+      "categoria": "Cardiovascular / Lípidos (Fibrato)",
+      "patologias": [
+        "Hipertrigliceridemia severa",
+        "Dislipidemia mixta"
+      ],
+      "indicaciones": "Fibrato para hipertrigliceridemia severa (> 500 mg/dL) con menor interacción farmacocinética con estatinas que gemfibrozilo.",
+      "posologia_adulto": "160 a 200 mg (o 145 mg micronizado) cada 24 horas VO junto a la comida principal.",
+      "posologia_pediatrica_texto": "No indicado de rutina en menores de 18 años.",
+      "observaciones": "Controlar creatinina y transaminasas; reducir dosis si VFG 30-59 mL/min y contraindicar si VFG < 30 mL/min.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "empagliflozina",
+      "principio_activo": "Empagliflozina",
+      "generic_en": "empagliflozin",
+      "categoria": "Endocrino / Cardiovascular (iSGLT2)",
+      "patologias": [
+        "Diabetes mellitus tipo 2",
+        "Insuficiencia cardíaca",
+        "Enfermedad renal crónica"
+      ],
+      "indicaciones": "Inhibidor SGLT2 con beneficio demostrado de protección renal y reducción de hospitalización/mortalidad en IC y DM2.",
+      "posologia_adulto": "DM2 / IC / ERC: 10 mg cada 24 horas VO en la mañana (en DM2 puede aumentarse a 25 mg/día si VFG >= 45 mL/min y requiere mayor control glicémico).",
+      "posologia_pediatrica_texto": "No indicado de rutina en menores de 18 años en APS.",
+      "observaciones": "Advertir riesgo de infecciones micóticas genitales (higiene) y cetoacidosis diabética euglicémica (suspender temporalmente ante ayuno prolongado, cirugía mayor o enfermedad aguda severa).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "dapagliflozina",
+      "principio_activo": "Dapagliflozina",
+      "generic_en": "dapagliflozin",
+      "categoria": "Endocrino / Cardiovascular (iSGLT2)",
+      "patologias": [
+        "Diabetes mellitus tipo 2",
+        "Insuficiencia cardíaca",
+        "Enfermedad renal crónica"
+      ],
+      "indicaciones": "Inhibidor SGLT2 de primera línea en DM2 con enfermedad renal diabética, insuficiencia cardíaca o alto riesgo cardiovascular.",
+      "posologia_adulto": "10 mg cada 24 horas VO en cualquier momento del día, independiente de las comidas.",
+      "posologia_pediatrica_texto": "No indicado de rutina en menores de 18 años en APS.",
+      "observaciones": "Puede producir descenso leve y reversible de VFG las primeras semanas (nefroprotector a largo plazo). Vigilar depleción de volumen en adultos mayores con diuréticos y suspender en ayuno/enfermedad aguda.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "sitagliptina",
+      "principio_activo": "Sitagliptina",
+      "generic_en": "sitagliptin",
+      "categoria": "Endocrino / Metabolismo (iDPP4)",
+      "patologias": [
+        "Diabetes mellitus tipo 2"
+      ],
+      "indicaciones": "Inhibidor de DPP-4 con bajo riesgo de hipoglicemia y efecto neutro sobre el peso corporal en DM2.",
+      "posologia_adulto": "100 mg cada 24 horas VO (ajustar a 50 mg/día si VFG 30-44 mL/min; 25 mg/día si VFG < 30 mL/min).",
+      "posologia_pediatrica_texto": "No indicado de rutina en menores de 18 años.",
+      "observaciones": "Alternativa segura en adulto mayor o riesgo de hipoglicemia. Suspender ante sospecha clínica de pancreatitis aguda.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "glibenclamida",
+      "principio_activo": "Glibenclamida",
+      "generic_en": "glyburide",
+      "categoria": "Endocrino / Metabolismo (Sulfonilurea)",
+      "patologias": [
+        "Diabetes mellitus tipo 2"
+      ],
+      "indicaciones": "Secretagogo de insulina (sulfonilurea de acción prolongada) disponible en arsenal APS para DM2 cuando no se dispone de iSGLT2/iDPP4.",
+      "posologia_adulto": "Iniciar 2,5 a 5 mg cada 24 horas VO antes del desayuno; titular según glicemia hasta máx. 15-20 mg/día dividido antes de desayuno y cena.",
+      "posologia_pediatrica_texto": "No indicado en pediatría.",
+      "observaciones": "ALTO RIESGO DE HIPOGLICEMIA PROLONGADA (sobre todo en >= 65 años, ERC o ingesta irregular). Evitar en adulto mayor frágil o VFG < 45 mL/min. Si causa hipoglicemia, derivar por riesgo de recurrencia.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "insulina-nph",
+      "principio_activo": "Insulina Humana NPH (Isofana)",
+      "generic_en": "insulin isophane",
+      "categoria": "Endocrino / Metabolismo (Insulina Basal)",
+      "patologias": [
+        "Diabetes mellitus tipo 2",
+        "Diabetes gestacional",
+        "Insulinización APS"
+      ],
+      "indicaciones": "Insulina basal de acción intermedia utilizada en insulinización oportuna de DM2 en APS.",
+      "posologia_adulto": "Inicio basal nocturna (22:00 h): 0,1 a 0,2 UI/kg/día SC (o 10 UI SC nocturnas). Titular 2 UI cada 3 días según glicemia capilar de ayuno (meta 80-130 mg/dL); en dosis mayores o esquema doble dividir 2/3 AM y 1/3 PM.",
+      "posologia_pediatrica_texto": "Manejo especialista endocrinología infantil (DM1): esquema individualizado por kg/día.",
+      "observaciones": "Agitar suavemente (rodar entre las palmas, nunca sacudir) hasta aspecto lechoso homogéneo antes de inyectar. Rotar sitios de punción abdominal y educar prevención/manejo de hipoglicemia (regla 15x15).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "insulina-cristalina",
+      "principio_activo": "Insulina Humana Cristalina (Regular)",
+      "generic_en": "insulin human",
+      "categoria": "Endocrino / Metabolismo (Insulina Rápida)",
+      "patologias": [
+        "Diabetes mellitus tipo 2",
+        "Hiperglicemia severa",
+        "Cetoacidosis diabética",
+        "Hiperkalemia"
+      ],
+      "indicaciones": "Insulina de acción rápida para refuerzo prandial en esquema basal-bolus, corrección de hiperglicemia aguda e hiperkalemia severa.",
+      "posologia_adulto": "Esquema basal-bolus SC: administrar 30 min antes de las comidas (inicio típico 0,05-0,1 UI/kg o 4 UI preprandial ajustado por HGT). Hiperkalemia EV: 10 UI EV junto a SG 30%/50% según protocolo.",
+      "posologia_pediatrica_texto": "Manejo especialista / urgencia hospitalaria según protocolo de DM1 o CAD.",
+      "observaciones": "Solución transparente (NO usar si está turbia). Riesgo elevado de hipoglicemia si el paciente no ingiere alimentos tras inyección prandial o en falla renal.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "naproxeno",
+      "principio_activo": "Naproxeno",
+      "generic_en": "naproxen",
+      "categoria": "Analgésico / Antiinflamatorio (AINE)",
+      "patologias": [
+        "Lumbago agudo",
+        "Crisis migrañosa",
+        "Dolor musculoesquelético",
+        "Gota aguda"
+      ],
+      "indicaciones": "AINE con mejor perfil cardiovascular relativo entre los AINEs clásicos; útil en dolor lumbar, artritis y migraña aguda.",
+      "posologia_adulto": "Dolor agudo / Lumbago: 500 mg cada 12 horas VO con alimentos (máx. 1000-1250 mg/día) por ciclo corto 3-5 días. Crisis migrañosa: 500-550 mg VO dosis inicial.",
+      "posologia_pediatrica_texto": "5 a 7 mg/kg/dosis cada 12 horas VO en artritis juvenil o dolor inflamatorio (> 2 años).",
+      "observaciones": "Evitar en ERC, insuficiencia cardíaca, úlcera péptica activa o tercer trimestre de embarazo. Asociar omeprazol si riesgo gastrointestinal.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "pregabalina",
+      "principio_activo": "Pregabalina",
+      "generic_en": "pregabalin",
+      "categoria": "Neurología / Dolor Neuropático (Gabapentinoide)",
+      "patologias": [
+        "Radiculopatía / Ciática",
+        "Dolor neuropático",
+        "Neuropatía diabética",
+        "Fibromialgia"
+      ],
+      "indicaciones": "Gabapentinoide de primera línea en dolor neuropático periférico, neuropatía diabética y dolor radicular.",
+      "posologia_adulto": "Iniciar 75 mg en la noche (o 25-50 mg en adulto mayor) VO por 3-7 días; titular a 75 mg cada 12 horas hasta 150 mg cada 12 horas según tolerancia y respuesta.",
+      "posologia_pediatrica_texto": "No indicado de rutina en menores de 18 años para dolor neuropático en APS.",
+      "observaciones": "Ajustar obligatoriamente según VFG en ERC. Advertir mareos, somnolencia y riesgo de caídas; evitar combinar con opioides o benzodiacepinas por depresión del SNC.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "sumatriptan",
+      "principio_activo": "Sumatriptán",
+      "generic_en": "sumatriptan",
+      "categoria": "Neurología (Triptán - Antimigrañoso)",
+      "patologias": [
+        "Crisis migrañosa",
+        "Cefalea en racimos"
+      ],
+      "indicaciones": "Agonista 5-HT1B/1D específico para abortar crisis migrañosa moderada a severa o refractaria a AINEs.",
+      "posologia_adulto": "50 a 100 mg VO al inicio de la fase de cefalea (no durante el aura); si recurre tras mejoría, puede repetirse 1 dosis a las 2 horas (máx. 200 mg/día).",
+      "posologia_pediatrica_texto": "No recomendado vía oral en menores de 18 años en APS.",
+      "observaciones": "CONTRAINDICADO en cardiopatía isquémica, angina, HTA no controlada, ACV/AIT previo, enfermedad arterial periférica o uso dentro de 24 h con ergotamina. Precaución si usa ISRS/IRSN (síndrome serotoninérgico).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "amitriptilina",
+      "principio_activo": "Amitriptilina",
+      "generic_en": "amitriptyline",
+      "categoria": "Neurología / Salud Mental (Antidepresivo Tricíclico)",
+      "patologias": [
+        "Profilaxis de migraña",
+        "Cefalea tensional crónica",
+        "Dolor neuropático",
+        "Insomnio secundario"
+      ],
+      "indicaciones": "Antidepresivo tricíclico usado en APS principalmente en dosis bajas para profilaxis de migraña y dolor neuropático.",
+      "posologia_adulto": "Profilaxis migraña / Dolor neuropático: iniciar 12,5 mg (1/2 comp de 25 mg) en la noche; titular lento hasta 25-50 mg en la noche.",
+      "posologia_pediatrica_texto": "No indicado de rutina en menores de 18 años en APS.",
+      "observaciones": "Efectos anticolinérgicos frecuentes (boca seca, estreñimiento, retención urinaria, visión borrosa, somnolencia) y riesgo de prolongación QTc/arritmias. Evitar en adulto mayor (criterios Beers), glaucoma ángulo estrecho e ideación suicida.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "propranolol",
+      "principio_activo": "Propranolol",
+      "generic_en": "propranolol",
+      "categoria": "Cardiovascular / Neurología (Betabloqueador no selectivo)",
+      "patologias": [
+        "Profilaxis de migraña",
+        "Temblor esencial",
+        "Hipertiroidismo sintomático"
+      ],
+      "indicaciones": "Betabloqueador lipofílico de primera línea para profilaxis de migraña episódica frecuente y control adrenérgico en tirotoxicosis.",
+      "posologia_adulto": "Profilaxis migraña: iniciar 20 mg cada 12 horas VO; titular según respuesta y FC a 40-80 mg cada 12 horas (40-160 mg/día). Tirotoxicosis sintomática: 20-40 mg c/6-8 h.",
+      "posologia_pediatrica_texto": "Profilaxis migraña pediátrica (> 7 años): 1 a 2 mg/kg/día dividido cada 8-12 horas (máx. 40-80 mg/día).",
+      "observaciones": "CONTRAINDICADO en asma bronquial, EPOC con hiperreactividad, bradicardia sinusal severa o bloqueo AV 2°-3° grado. No suspender bruscamente.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "duloxetina",
+      "principio_activo": "Duloxetina",
+      "generic_en": "duloxetine",
+      "categoria": "Salud Mental / Dolor (IRSN Dual)",
+      "patologias": [
+        "Episodio depresivo",
+        "Trastorno de ansiedad generalizada",
+        "Dolor neuropático diabético",
+        "Fibromialgia"
+      ],
+      "indicaciones": "Inhibidor dual de recaptación de serotonina y noradrenalina útil en depresión, TAG y comorbilidad con dolor crónico/neuropático.",
+      "posologia_adulto": "Iniciar 30 mg cada 24 horas VO por 7 días (reduce náuseas) y luego 60 mg cada 24 horas VO en la mañana.",
+      "posologia_pediatrica_texto": "No indicado de rutina en menores de 18 años en APS.",
+      "observaciones": "Evitar en hepatopatía crónica, alcoholismo activo o VFG < 30 mL/min. Vigilar hipertensión arterial y síndrome de discontinuación si se suspende de golpe.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "mirtazapina",
+      "principio_activo": "Mirtazapina",
+      "generic_en": "mirtazapine",
+      "categoria": "Salud Mental (Antidepresivo NaSSA)",
+      "patologias": [
+        "Episodio depresivo",
+        "Depresión con insomnio",
+        "Hiporexia en adulto mayor"
+      ],
+      "indicaciones": "Antidepresivo noradrenérgico y serotoninérgico específico, útil en depresión asociada a insomnio severo o pérdida de peso.",
+      "posologia_adulto": "15 mg en la noche al acostarse VO; puede aumentarse a 30 mg (máx. 45 mg) en la noche según respuesta tras 2-4 semanas.",
+      "posologia_pediatrica_texto": "No indicado en menores de 18 años.",
+      "observaciones": "Produce sedación marcada (especialmente a dosis bajas de 15 mg) y aumento de apetito/peso. Baja incidencia de disfunción sexual y náuseas.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "hidroxicina",
+      "principio_activo": "Hidroxicina",
+      "generic_en": "hydroxyzine",
+      "categoria": "Dermatología / Alergia (Antihistamínico sedante)",
+      "patologias": [
+        "Dermatitis atópica",
+        "Prurito nocturno",
+        "Urticaria"
+      ],
+      "indicaciones": "Antihistamínico H1 de primera generación útil a corto plazo para prurito nocturno intenso que interrumpe el sueño.",
+      "posologia_adulto": "25 mg cada 8-24 horas VO (preferir dosis única nocturna de 25 mg para minimizar somnolencia diurna).",
+      "posologia_pediatrica_texto": "1 a 2 mg/kg/día dividido cada 6-8 horas VO o dosis nocturna 0,5-1 mg/kg (máx. 25-50 mg/día).",
+      "observaciones": "Precaución por riesgo de prolongación de QT a dosis altas (máx. 100 mg/día en adultos, evitar en adulto mayor o junto a fármacos que prolonguen QT).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "hidrocortisona-topica",
+      "principio_activo": "Hidrocortisona 1% (Crema Tópica)",
+      "generic_en": "hydrocortisone",
+      "categoria": "Dermatología (Corticoide tópico baja potencia)",
+      "patologias": [
+        "Dermatitis atópica",
+        "Eccema facial o de pliegues",
+        "Dermatitis de contacto leve"
+      ],
+      "indicaciones": "Corticoide tópico de baja potencia de elección para cara, cuello, pliegues, zona del pañal y brotes leves en lactantes.",
+      "posologia_adulto": "Aplicar capa fina cada 12 horas en zonas afectadas por 7 a 14 días (hasta control del eritema/prurito), luego mantener solo emoliente.",
+      "posologia_pediatrica_texto": "Lactantes y niños: capa fina cada 12 horas en cara, pliegues o brote leve por 5-10 días.",
+      "observaciones": "Seguro en áreas de piel delgada por su baja potencia. Educar unidad punta del dedo (FTU) y uso continuo de emolientes sin perfume.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "mometasona-topica",
+      "principio_activo": "Mometasona Furoato 0,1% (Crema Tópica)",
+      "generic_en": "mometasone",
+      "categoria": "Dermatología (Corticoide tópico potencia alta/media)",
+      "patologias": [
+        "Dermatitis atópica",
+        "Eccema agudo en tronco/extremidades",
+        "Psoriasis leve"
+      ],
+      "indicaciones": "Corticoide tópico de potencia media-alta con aplicación única diaria para brotes moderados de dermatitis en tronco y extremidades.",
+      "posologia_adulto": "Aplicar capa fina cada 24 horas en placas de tronco o extremidades por 7 a 14 días.",
+      "posologia_pediatrica_texto": "Niños >= 2 años: capa fina cada 24 horas por máximo 5-7 días en tronco o extremidades; NO usar en cara, pliegues ni bajo pañal.",
+      "observaciones": "Evitar uso prolongado (> 2-3 semanas seguidas) y evitar en rostro o pliegues por riesgo de atrofia cutánea, estrías y telangiectasias.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "permetrina-5",
+      "principio_activo": "Permetrina 5% (Crema Tópica)",
+      "generic_en": "permethrin",
+      "categoria": "Dermatología / Antiparasitario (Escabicida)",
+      "patologias": [
+        "Escabiosis (Sarna)",
+        "Pediculosis"
+      ],
+      "indicaciones": "Escabicida tópico de primera línea (piretroides) para tratamiento de sarna en adultos, embarazadas y niños >= 2 meses.",
+      "posologia_adulto": "Aplicar desde el cuello hacia abajo cubriendo todo el cuerpo (incluyendo pliegues, espacio interdigital, bajo uñas y genitales externos); dejar 8-12 horas (noche) y lavar en la ducha. REPETIR estrictamente al día 7.",
+      "posologia_pediatrica_texto": "Niños >= 2 meses: igual esquema (dejar 8-12 h y repetir a los 7 días). En lactantes pequeños/ancianos incluir cuero cabelludo y retroauricular evitando ojos y boca.",
+      "observaciones": "Tratar SIMULTÁNEAMENTE a todos los contactos intradomiciliarios aunque estén asintomáticos. Lavar ropa de cama/vestir en agua caliente >= 60 °C o aislar en bolsa plástica sellada por 72 horas. El prurito residual puede persistir 2-4 semanas post-curación (usar emoliente/antihistamínico).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "nitrofurantoina",
+      "principio_activo": "Nitrofurantoína",
+      "generic_en": "nitrofurantoin",
+      "categoria": "Antibiótico (Antiséptico urinario)",
+      "patologias": [
+        "ITU baja (Cistitis aguda)",
+        "Infección del tracto urinario"
+      ],
+      "indicaciones": "Antibiótico de primera línea para cistitis aguda no complicada en mujeres y adultos sin compromiso sistémico.",
+      "posologia_adulto": "Macrocristales / liberación prolongada: 100 mg cada 12 horas VO (o 50-100 mg c/6 h formulación estándar) con alimentos por 5 días.",
+      "posologia_pediatrica_texto": "ITU baja > 1 mes: 5 a 7 mg/kg/día dividido cada 6 horas VO por 5-7 días (solo en cistitis afebril, NO en pielonefritis).",
+      "observaciones": "NO usar en pielonefritis/ITU febril (no alcanza concentración parenquimatosa renal). Contraindicada si VFG < 30 mL/min y al término del embarazo (>= 38 semanas o trabajo de parto).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "ciprofloxacino",
+      "principio_activo": "Ciprofloxacino",
+      "generic_en": "ciprofloxacin",
+      "categoria": "Antibiótico (Fluoroquinolona)",
+      "patologias": [
+        "Pielonefritis aguda",
+        "Prostatitis aguda",
+        "ITU complicada"
+      ],
+      "indicaciones": "Fluoroquinolona con excelente penetración urinaria y prostática, reservada para pielonefritis o prostatitis cuando betalactámicos no son opción.",
+      "posologia_adulto": "Pielonefritis ambulatoria / Prostatitis: 500 mg cada 12 horas VO por 7 días (pielonefritis) a 14-28 días (prostatitis).",
+      "posologia_pediatrica_texto": "Uso restringido en pediatría a infecciones graves sin alternativa (10-15 mg/kg/dosis c/12 h).",
+      "observaciones": "Advertencias de clase: tendinopatía/rotura tendínea (especialmente > 60 años o con corticoides), prolongación QTc, neuropatía periférica y alteración de SNC. Separar 2-4 h de hierro, calcio, magnesio/aluminio y sucralfato.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "cefixima",
+      "principio_activo": "Cefixima",
+      "generic_en": "cefixime",
+      "categoria": "Antibiótico (Cefalosporina 3ª gen oral)",
+      "patologias": [
+        "Pielonefritis pediátrica",
+        "ITU febril pediátrica"
+      ],
+      "indicaciones": "Cefalosporina oral de 3ª generación de primera línea para ITU febril / pielonefritis pediátrica sin criterios de hospitalización.",
+      "posologia_adulto": "400 mg cada 24 horas VO (o 200 mg cada 12 horas) por 7-10 días.",
+      "posologia_pediatrica_texto": "ITU febril (>= 3 meses): 8 mg/kg/día VO cada 24 horas (máx. 400 mg/día) por 7-10 días (algunas guías 16 mg/kg el día 1 dividido c/12 h).",
+      "observaciones": "Ajustar según urocultivo y antibiograma a las 48-72 h. Vigilar diarrea asociada a antibiótico.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 8,
+        "dosis_max_mg_kg": 8,
+        "dosis_max_absoluta_mg": 400,
+        "frecuencias_horas": [
+          24
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 100 mg/5 mL",
+            "mg": 100,
+            "ml": 5,
+            "es_gotas": false,
+            "gotas_por_ml": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "amikacina",
+      "principio_activo": "Amikacina",
+      "generic_en": "amikacin",
+      "categoria": "Antibiótico (Aminoglucósido)",
+      "patologias": [
+        "Pielonefritis aguda",
+        "ITU febril hospitalizada",
+        "Sepsis por gramnegativos"
+      ],
+      "indicaciones": "Aminoglucósido parenteral para bacilos gramnegativos en ITU febril hospitalizada o resistencia a cefalosporinas.",
+      "posologia_adulto": "15 mg/kg/día EV o IM en dosis única diaria (ajustar intervalo según VFG y niveles plasmáticos en uso > 48-72 h).",
+      "posologia_pediatrica_texto": "15 mg/kg/día EV en dosis única diaria (en < 1 mes ajustar según edad gestacional y función renal).",
+      "observaciones": "Nefrotóxica y ototóxica; vigilar creatinina y evitar asociar con furosemida o vancomicina sin monitoreo estrecho.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "flucloxacilina",
+      "principio_activo": "Flucloxacilina",
+      "generic_en": "flucloxacillin",
+      "categoria": "Antibiótico (Penicilina antiestafilocócica)",
+      "patologias": [
+        "Celulitis",
+        "Impétigo extenso",
+        "Infecciones de piel y partes blandas"
+      ],
+      "indicaciones": "Penicilina resistente a penicilinasas de elección contra Staphylococcus aureus meticilino-sensible (MSSA) y Streptococcus en piel.",
+      "posologia_adulto": "500 mg cada 6 a 8 horas VO (administrar con estómago vacío: 1 h antes o 2 h después de comidas) por 7 días.",
+      "posologia_pediatrica_texto": "50 mg/kg/día VO dividido cada 6-8 horas (máx. 2 g/día).",
+      "observaciones": "No cubre SAMR comunitario. Vigilar intolerancia digestiva y rara colestasis hepática en > 65 años o cursos > 14 días.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 50,
+        "dosis_max_mg_kg": 50,
+        "dosis_max_absoluta_mg": 2000,
+        "frecuencias_horas": [
+          8,
+          6
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Suspensión 250 mg/5 mL",
+            "mg": 250,
+            "ml": 5,
+            "es_gotas": false,
+            "gotas_por_ml": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "clindamicina",
+      "principio_activo": "Clindamicina",
+      "generic_en": "clindamycin",
+      "categoria": "Antibiótico (Lincosamida)",
+      "patologias": [
+        "Celulitis / Absceso SAMR",
+        "Alergia a penicilina",
+        "Infección odontogénica"
+      ],
+      "indicaciones": "Antibiótico con cobertura para cocos grampositivos (incluyendo SAMR comunitario susceptible) y anaerobios.",
+      "posologia_adulto": "300 a 450 mg cada 8 horas VO (o 600 mg EV c/8 h en infección severa hospitalizada) por 5-7 días.",
+      "posologia_pediatrica_texto": "20 a 30 mg/kg/día VO dividido cada 8 horas (severo EV: 30-40 mg/kg/día c/6-8 h).",
+      "observaciones": "Asociada a mayor riesgo de diarrea por Clostridioides difficile; tomar cápsulas con vaso lleno de agua y no acostarse inmediatamente (esofagitis).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "cotrimoxazol",
+      "principio_activo": "Cotrimoxazol (Trimetoprim / Sulfametoxazol)",
+      "generic_en": "sulfamethoxazole trimethoprim",
+      "categoria": "Antibiótico (Sulfonamida + Inhibidor folato)",
+      "patologias": [
+        "Absceso cutáneo (SAMR)",
+        "ITU (con sensibilidad confirmada)"
+      ],
+      "indicaciones": "Antibiótico oral útil en infecciones purulentas de piel por SAMR comunitario y profilaxis/tratamiento específico.",
+      "posologia_adulto": "Forte (800/160 mg): 1 comprimido cada 12 horas VO por 5-7 días.",
+      "posologia_pediatrica_texto": "8 a 12 mg/kg/día (calculado en base a Trimetoprim) dividido cada 12 horas VO.",
+      "observaciones": "Puede producir hiperkalemia severa al asociar con IECA, ARA-II o espironolactona, y potencia fuertemente a warfarina/acenocumarol. Mantener buena hidratación y suspender ante exantema.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "penicilina-benzatina",
+      "principio_activo": "Penicilina G Benzatina",
+      "generic_en": "penicillin g benzathine",
+      "categoria": "Antibiótico (Penicilina de depósito IM)",
+      "patologias": [
+        "Faringoamigdalitis estreptocócica",
+        "Sífilis"
+      ],
+      "indicaciones": "Tratamiento de elección en dosis única intramuscular para faringoamigdalitis por EBHGA cuando se prioriza adherencia.",
+      "posologia_adulto": "Faringitis estreptocócica (>= 27 kg): 1.200.000 UI IM profunda dosis única.",
+      "posologia_pediatrica_texto": "< 27 kg: 600.000 UI IM profunda dosis única; >= 27 kg: 1.200.000 UI IM dosis única.",
+      "observaciones": "Uso EXCLUSIVAMENTE intramuscular profundo (nunca EV). Observar al paciente 20-30 min tras administración por riesgo anafiláctico.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "metilprednisolona",
+      "principio_activo": "Metilprednisolona",
+      "generic_en": "methylprednisolone",
+      "categoria": "Corticoide sistémico (Urgencia EV)",
+      "patologias": [
+        "Crisis asmática severa",
+        "Exacerbación EPOC severa",
+        "Anafilaxia"
+      ],
+      "indicaciones": "Corticoide parenteral de uso hospitalario/urgencia en crisis asmática severa o intolerancia a vía oral.",
+      "posologia_adulto": "Crisis asmática severa: 40 a 80 mg EV cada 12-24 horas (o 1 mg/kg inicial).",
+      "posologia_pediatrica_texto": "1 a 2 mg/kg EV inicial (máx. 60 mg), luego 0,5-1 mg/kg c/6-12 h hasta traslape oral.",
+      "observaciones": "Efectividad equivalente a prednisona oral si el paciente tolera vía oral; preferir EV solo en compromiso grave o vómitos.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "sulfato-magnesio",
+      "principio_activo": "Sulfato de Magnesio EV",
+      "generic_en": "magnesium sulfate",
+      "categoria": "Urgencia Respiratoria / Obstétrica (Broncodilatador / Anticonvulsivante)",
+      "patologias": [
+        "Crisis asmática severa",
+        "Eclampsia / Preeclampsia severa"
+      ],
+      "indicaciones": "Coadyuvante broncodilatador EV en crisis asmática severa refractaria a SABA + Ipratropio + corticoide, y neuroprotección en eclampsia.",
+      "posologia_adulto": "Crisis asmática severa: 2 g EV diluidos en 50-100 mL SF 0,9% a pasar en 20 minutos dosis única.",
+      "posologia_pediatrica_texto": "Crisis asmática severa: 40 a 50 mg/kg EV (máx. 2 g) en infusión lenta en 20 minutos bajo monitorización.",
+      "observaciones": "Vigilar hipotensión, rubor facial, bradicardia y pérdida de reflejos osteotendíneos.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "piperacilina-tazobactam",
+      "principio_activo": "Piperacilina / Tazobactam",
+      "generic_en": "piperacillin tazobactam",
+      "categoria": "Antibiótico (Betalactámico antipseudomónico hospitalario)",
+      "patologias": [
+        "NAC grave UCI",
+        "Neumonía nosocomial",
+        "Sepsis"
+      ],
+      "indicaciones": "Penicilina de amplio espectro + inhibidor de betalactamasa para neumonía grave hospitalizada y sepsis con sospecha de Pseudomonas/anaerobios.",
+      "posologia_adulto": "4,5 g EV cada 6 horas en infusión de 30 min (ajustar por VFG si < 40 mL/min).",
+      "posologia_pediatrica_texto": "Manejo hospitalario: 100 mg/kg (componente piperacilina) EV c/6-8 h (máx. 4 g piperacilina/dosis).",
+      "observaciones": "Uso hospitalario. Aumenta el riesgo de nefrotoxicidad si se asocia de forma prolongada con vancomicina.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "vancomicina",
+      "principio_activo": "Vancomicina",
+      "generic_en": "vancomycin",
+      "categoria": "Antibiótico (Glucopéptido hospitalario)",
+      "patologias": [
+        "NAC grave (sospecha SAMR)",
+        "Sepsis grave / Celulitis hospitalizada"
+      ],
+      "indicaciones": "Cobertura parenteral de elección para Staphylococcus aureus meticilino-resistente (SAMR) en infección grave hospitalizada.",
+      "posologia_adulto": "15 a 20 mg/kg EV cada 8-12 horas en infusión >= 60-90 min (dosis de carga 25-30 mg/kg en sepsis grave; ajustar por niveles valle y función renal).",
+      "posologia_pediatrica_texto": "15 mg/kg/dosis EV cada 6 horas (infusión >= 60 min).",
+      "observaciones": "Infundir lento (>= 1 hora) para evitar síndrome de infusión de vancomicina (eritema/prurito por liberación de histamina). Nefrotóxica al asociar con piperacilina/tazobactam o aminoglucósidos.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "betametasona-topica",
+      "principio_activo": "Betametasona Valerato 0,05% - 0,1% (Crema Tópica)",
+      "generic_en": "betamethasone",
+      "categoria": "Dermatología (Corticoide tópico potencia media/alta)",
+      "patologias": [
+        "Dermatitis atópica",
+        "Eccema en tronco y extremidades",
+        "Psoriasis leve"
+      ],
+      "indicaciones": "Corticoide tópico de potencia media-alta para brotes inflamatorios agudos en tronco y extremidades.",
+      "posologia_adulto": "Aplicar capa fina cada 12-24 horas en placas de tronco o extremidades por 7 a 14 días.",
+      "posologia_pediatrica_texto": "Niños >= 2 años: capa fina cada 24 horas por máximo 5-7 días solo en tronco/extremidades; NO aplicar en cara, pliegues ni bajo pañal.",
+      "observaciones": "No usar en cara, genitales o pliegues por riesgo de atrofia cutánea, estrías y supresión suprarrenal en superficies extensas.",
+      "calc_pediatrica": null
     }
   ],
   "anamnesis": [
