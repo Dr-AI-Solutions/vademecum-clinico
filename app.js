@@ -3508,28 +3508,34 @@ function openDrugDetailModal(drugId, labelHint = '') {
   openModal('drugDetailModal');
 }
 
-function getProtocolSpecialties(protocols) {
-  const set = new Set();
-  for (const p of protocols) {
-    for (const part of String(p.especialidad || '').split('/')) {
-      const clean = part.trim();
-      if (clean) set.add(clean);
-    }
-  }
-  return ['ALL', ...set];
+const PROTOCOL_AREA_FILTERS = [
+  { key: 'ALL', label: 'Todos', pattern: null },
+  { key: 'Cardiovascular / PSCV', label: 'Cardiovascular / PSCV', pattern: /cardiovascular|pscv|hipertens|coronari|insuficiencia cardiaca|dislipidemia/i },
+  { key: 'Endocrino / Metabólico', label: 'Endocrino / Metabólico', pattern: /endocrin|metabolic|diabetes|hipotiroid|anemia|gota|hiperuricemia/i },
+  { key: 'Gastroenterología', label: 'Gastroenterología', pattern: /gastro|helicobacter|dispepsia|erge|sangrado gi|hemorragia digestiva|intestino irritable|gastroenteritis/i },
+  { key: 'Respiratorio', label: 'Respiratorio', pattern: /respiratorio|neumon|asma|epoc|laringitis|orl/i },
+  { key: 'Infectología / ITS', label: 'Infectología / ITS', pattern: /infecc|infectolog|its|itu|piel|helicobacter|gastroenteritis|neumon|orl/i },
+  { key: 'Nefrología / Urología', label: 'Nefrología / Urología', pattern: /nefro|urolog|renal|erc|itu/i },
+  { key: 'Neurología / Salud Mental', label: 'Neurología / Salud Mental', pattern: /neurolog|salud mental|acv|migran|cefalea|depres|ansios|lumbago/i },
+  { key: 'Pediatría', label: 'Pediatría', pattern: /pediatr|laringitis|crup/i },
+  { key: 'Urgencia APS', label: 'Urgencia APS', pattern: /urgencia|crisis asmatica|crisis hipertensiva|sca|iam|acv|anafilaxia|hipoglicemia|hemorragia digestiva|laringitis/i },
+  { key: 'Reumatología / Piel', label: 'Reumatología / Piel', pattern: /reumatolog|artrosis|gota|lumbago|dermatolog|piel|escabiosis/i }
+];
+
+function getProtocolSpecialties() {
+  return PROTOCOL_AREA_FILTERS;
 }
 
 function renderProtocolChips() {
   const bar = document.getElementById('protocolChipsBar');
   if (!bar) return;
-  const protocols = Array.isArray(window.PROTOCOLOS_CLINICOS) ? window.PROTOCOLOS_CLINICOS : [];
-  const specialties = getProtocolSpecialties(protocols);
+  const areas = getProtocolSpecialties();
 
-  bar.innerHTML = specialties.map((sp) => `
+  bar.innerHTML = areas.map((area) => `
     <button type="button"
-      class="chip-btn ${state.protocolSpecialty === sp ? 'active' : ''}"
-      data-proto-sp="${escapeHtml(sp)}">
-      ${sp === 'ALL' ? 'Todas' : escapeHtml(sp)}
+      class="chip-btn ${state.protocolSpecialty === area.key ? 'active' : ''}"
+      data-proto-sp="${escapeHtml(area.key)}">
+      ${escapeHtml(area.label)}
     </button>
   `).join('');
 
@@ -3551,11 +3557,12 @@ function renderProtocols() {
   const protocols = Array.isArray(window.PROTOCOLOS_CLINICOS) ? window.PROTOCOLOS_CLINICOS : [];
   const qNorm = normalizeText(state.protocolQuery);
   const tokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
+  const activeArea = PROTOCOL_AREA_FILTERS.find((a) => a.key === state.protocolSpecialty);
 
   const filtered = protocols.filter((p) => {
-    if (state.protocolSpecialty !== 'ALL') {
-      const spNorm = normalizeText(state.protocolSpecialty);
-      if (!normalizeText(p.especialidad).includes(spNorm)) return false;
+    if (activeArea && activeArea.pattern) {
+      const areaTarget = normalizeText(`${p.especialidad || ''} ${p.titulo || ''}`);
+      if (!activeArea.pattern.test(areaTarget)) return false;
     }
     if (tokens.length > 0) {
       const escText = (p.escalones || []).map((e) => `${e.nivel} ${e.primera_linea} ${e.alternativa_alergia} ${e.notas}`).join(' ');

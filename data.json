@@ -1755,6 +1755,432 @@
       "posologia_pediatrica_texto": "Niños >= 2 años: capa fina cada 24 horas por máximo 5-7 días solo en tronco/extremidades; NO aplicar en cara, pliegues ni bajo pañal.",
       "observaciones": "No usar en cara, genitales o pliegues por riesgo de atrofia cutánea, estrías y supresión suprarrenal en superficies extensas.",
       "calc_pediatrica": null
+    },
+    {
+      "id": "linagliptina",
+      "principio_activo": "Linagliptina",
+      "generic_en": "linagliptin",
+      "categoria": "Endocrino / Metabolismo (iDPP4)",
+      "patologias": [
+        "Diabetes mellitus tipo 2",
+        "ERC diabética"
+      ],
+      "indicaciones": "Inhibidor de DPP-4 de excreción biliar predominante; seguro sin ajuste de dosis en cualquier etapa de enfermedad renal crónica.",
+      "posologia_adulto": "5 mg cada 24 horas VO, con o sin alimentos (NO requiere ajuste por función renal ni hepática).",
+      "posologia_pediatrica_texto": "No indicado de rutina en menores de 18 años en APS.",
+      "observaciones": "Bajo riesgo de hipoglicemia y neutro sobre peso corporal. Suspender si sospecha de pancreatitis aguda.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "glimepirida",
+      "principio_activo": "Glimepirida",
+      "generic_en": "glimepiride",
+      "categoria": "Endocrino / Metabolismo (Sulfonilurea 2ª gen)",
+      "patologias": [
+        "Diabetes mellitus tipo 2"
+      ],
+      "indicaciones": "Sulfonilurea de 2ª generación de toma única diaria, preferible a glibenclamida cuando se requiere secretagogo de bajo costo en APS.",
+      "posologia_adulto": "Iniciar 1 a 2 mg cada 24 horas VO inmediatamente antes o con el desayuno; titular cada 1-2 semanas hasta 4 mg/día (máx. 6-8 mg/día).",
+      "posologia_pediatrica_texto": "No indicado en pediatría.",
+      "observaciones": "Menor riesgo de hipoglicemia severa que glibenclamida, aunque persiste riesgo en >= 65 años, ERC o ingesta irregular. Evitar si VFG < 30 mL/min.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "semaglutida",
+      "principio_activo": "Semaglutida",
+      "generic_en": "semaglutide",
+      "categoria": "Endocrino / Cardiovascular (arGLP-1)",
+      "patologias": [
+        "Diabetes mellitus tipo 2",
+        "Enfermedad cardiovascular ateroesclerótica",
+        "Obesidad"
+      ],
+      "indicaciones": "Agonista del receptor GLP-1 con reducción de eventos cardiovasculares mayores, HbA1c y peso corporal.",
+      "posologia_adulto": "Subcutánea semanal: iniciar 0,25 mg SC/semana x 4 semanas, luego 0,5 mg SC/semana (puede escalarse a 1 mg/semana si requiere mayor control). Oral: 3 -> 7 -> 14 mg/día en ayunas.",
+      "posologia_pediatrica_texto": "Manejo especialista (>= 12 años en obesidad seleccionada).",
+      "observaciones": "Efectos GI transitorios (náuseas, saciedad precoz). Contraindicado en antecedente personal/familiar de cáncer medular de tiroides o NEM-2; vigilar signos de pancreatitis.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "insulina-glargina",
+      "principio_activo": "Insulina Glargina (Análogo Basal)",
+      "generic_en": "insulin glargine",
+      "categoria": "Endocrino / Metabolismo (Insulina Basal Prolongada)",
+      "patologias": [
+        "Diabetes mellitus tipo 2",
+        "Diabetes mellitus tipo 1"
+      ],
+      "indicaciones": "Análogo basal de acción prolongada (~24 h sin pico marcado) con menor riesgo de hipoglicemia nocturna que insulina NPH.",
+      "posologia_adulto": "Inicio DM2: 10 UI o 0,1-0,2 UI/kg/día SC a la misma hora cada día (mañana o noche); titular +2 UI cada 3 días según glicemia de ayuno (meta 80-130 mg/dL).",
+      "posologia_pediatrica_texto": "Manejo especialista endocrinología infantil según requerimiento por kg/día.",
+      "observaciones": "Solución transparente (NO confundir con insulina cristalina ni mezclar en jeringa con otras insulinas). Reducir dosis si hipoglicemia nocturna o VFG deteriorada.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "rosuvastatina",
+      "principio_activo": "Rosuvastatina",
+      "generic_en": "rosuvastatin",
+      "categoria": "Cardiovascular / Lípidos (Estatina alta intensidad)",
+      "patologias": [
+        "Dislipidemia",
+        "Prevención secundaria CV",
+        "Alto RCV"
+      ],
+      "indicaciones": "Estatina de alta potencia y metabolismo hepático mínimo (menor interacción CYP3A4), alternativa a atorvastatina en alto/muy alto RCV.",
+      "posologia_adulto": "Intensidad moderada: 5-10 mg/día VO. Alta intensidad (prevención secundaria / LDL >= 190): 20 a 40 mg/día VO a cualquier hora.",
+      "posologia_pediatrica_texto": "Manejo especialista en hipercolesterolemia familiar (>= 8-10 años).",
+      "observaciones": "En VFG < 30 mL/min iniciar 5 mg/día y no exceder 10 mg/día. Menos interacciones con macrólidos/azoles que atorvastatina/simvastatina.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "ezetimiba",
+      "principio_activo": "Ezetimiba",
+      "generic_en": "ezetimibe",
+      "categoria": "Cardiovascular / Lípidos (Inhibidor absorción colesterol)",
+      "patologias": [
+        "Dislipidemia",
+        "Prevención secundaria CV",
+        "Hipercolesterolemia"
+      ],
+      "indicaciones": "Inhibidor selectivo de la absorción intestinal de colesterol (NPC1L1) asociado a estatina cuando no se alcanza meta de LDL.",
+      "posologia_adulto": "10 mg cada 24 horas VO, con o sin alimentos (idealmente combinado con Atorvastatina o Rosuvastatina).",
+      "posologia_pediatrica_texto": "Manejo especialista (>= 10 años en hipercolesterolemia familiar).",
+      "observaciones": "Excelente tolerancia; no requiere ajuste en insuficiencia renal. Evitar en insuficiencia hepática moderada/severa.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "esomeprazol",
+      "principio_activo": "Esomeprazol",
+      "generic_en": "esomeprazole",
+      "categoria": "Gastroenterología (IBP)",
+      "patologias": [
+        "ERGE",
+        "Esofagitis erosiva",
+        "Dispepsia",
+        "Erradicación H. pylori"
+      ],
+      "indicaciones": "Inhibidor de la bomba de protones con supresión ácida potente para ERGE refractario a omeprazol o esofagitis erosiva.",
+      "posologia_adulto": "ERGE / Esofagitis: 40 mg cada 24 horas VO (30 min antes del desayuno) por 4-8 semanas; mantención 20 mg/día.",
+      "posologia_pediatrica_texto": "1 a 11 años: 10 mg/día (< 20 kg) o 10-20 mg/día (>= 20 kg) VO; >= 12 años dosis adulto.",
+      "observaciones": "Inhibe CYP2C19: evitar asociar con Clopidogrel (preferir pantoprazol o famotidina).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "famotidina",
+      "principio_activo": "Famotidina",
+      "generic_en": "famotidine",
+      "categoria": "Gastroenterología (Antagonista H2)",
+      "patologias": [
+        "ERGE nocturno",
+        "Dispepsia",
+        "Gastroprotección sin interacción Clopidogrel"
+      ],
+      "indicaciones": "Bloqueador H2 útil como coadyuvante nocturno en ERGE o gastroprotección segura en usuarios de clopidogrel.",
+      "posologia_adulto": "Dispepsia / ERGE nocturno: 20 mg VO cada 12 horas o 20-40 mg en la noche.",
+      "posologia_pediatrica_texto": "0,5 a 1 mg/kg/día dividido c/12 h VO (máx. 40 mg/día).",
+      "observaciones": "Ajustar dosis al 50% o espaciar c/24-48 h si VFG < 50 mL/min. No interfiere con activación de clopidogrel.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "metronidazol",
+      "principio_activo": "Metronidazol",
+      "generic_en": "metronidazole",
+      "categoria": "Antibiótico / Antiparasitario (Nitroimidazol)",
+      "patologias": [
+        "Erradicación H. pylori",
+        "Vaginosis bacteriana",
+        "Tricomoniasis",
+        "Infección anaerobia"
+      ],
+      "indicaciones": "Nitroimidazol esencial en esquemas de erradicación de H. pylori, vaginosis bacteriana, tricomoniasis y anaerobios.",
+      "posologia_adulto": "H. pylori (concomitante/bismuto): 500 mg c/8-12 h VO x 14 días. Vaginosis bacteriana: 500 mg c/12 h VO x 7 días. Tricomoniasis: 2 g VO dosis única (o 500 mg c/12 h x 7 días; tratar pareja).",
+      "posologia_pediatrica_texto": "Anaerobios / Giardiasis: 15 a 30 mg/kg/día VO dividido c/8 h según indicación.",
+      "observaciones": "Evitar alcohol durante el tratamiento y hasta 48 h después (reacción tipo disulfiram), sabor metálico frecuente. Precaución: potencia fuertemente a Warfarina/Acenocumarol y puede elevar niveles de Litio.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "doxiciclina",
+      "principio_activo": "Doxiciclina",
+      "generic_en": "doxycycline",
+      "categoria": "Antibiótico (Tetraciclina)",
+      "patologias": [
+        "Uretritis / Cervicitis (Chlamydia)",
+        "Sífilis (alergia penicilina)",
+        "Erradicación H. pylori",
+        "Acné / Rosácea / Piel"
+      ],
+      "indicaciones": "Tetraciclina de elección en infección por Chlamydia, alternativa en sífilis en alérgicos a penicilina no embarazadas, piel (SAMR) y H. pylori.",
+      "posologia_adulto": "ITS (Chlamydia) / Piel: 100 mg cada 12 horas VO x 7 días. Sífilis precoz (alergia): 100 mg c/12 h x 14 días. H. pylori (cuádruple bismuto): 100 mg c/12 h x 14 días.",
+      "posologia_pediatrica_texto": ">= 8 años (o cursos cortos si estrictamente necesario): 2 a 4 mg/kg/día dividido c/12 h (máx. 200 mg/día).",
+      "observaciones": "Tomar con abundante agua en posición erguida y NO acostarse en 30 min (riesgo de úlcera esofágica). Contraindicada en embarazo. Separar 2-4 h de hierro, calcio y bismuto/antiácidos.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "tetraciclina",
+      "principio_activo": "Tetraciclina",
+      "generic_en": "tetracycline",
+      "categoria": "Antibiótico (Tetraciclina)",
+      "patologias": [
+        "Erradicación H. pylori (Terapia cuádruple con Bismuto)"
+      ],
+      "indicaciones": "Componente estándar de la terapia cuádruple clásica con bismuto para erradicación de Helicobacter pylori.",
+      "posologia_adulto": "H. pylori (cuádruple con bismuto): 500 mg cada 6 horas VO por 14 días.",
+      "posologia_pediatrica_texto": "Contraindicada en menores de 8 años y en embarazo/lactancia.",
+      "observaciones": "No tomar con leche, hierro o calcio (quelación); administrar con vaso lleno de agua y no recostarse por 30 min.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "bismuto-subsalicilato",
+      "principio_activo": "Subsalicilato de Bismuto",
+      "generic_en": "bismuth subsalicylate",
+      "categoria": "Gastroenterología (Citoprotector / Antimicrobiano H. pylori)",
+      "patologias": [
+        "Erradicación H. pylori",
+        "Dispepsia",
+        "Diarrea del viajero"
+      ],
+      "indicaciones": "Sal de bismuto esencial en terapia cuádruple de H. pylori por efecto sinérgico bactericida sin resistencia descrita.",
+      "posologia_adulto": "H. pylori (cuádruple): 524 mg (2 comprimidos masticables de 262 mg) cada 6 horas VO (o 2 veces al día según esquema) por 14 días.",
+      "posologia_pediatrica_texto": "Evitar en menores de 12-16 años con cuadros virales febriles por contenido de salicilato (riesgo síndrome de Reye).",
+      "observaciones": "Advertir al paciente que produce oscurecimiento benigno de las deposiciones (no confundir con melena) y lengua negra transitoria. Contraindicado en alergia a salicilatos.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "polietilenglicol",
+      "principio_activo": "Polietilenglicol 3350 (PEG)",
+      "generic_en": "polyethylene glycol 3350",
+      "categoria": "Gastroenterología (Laxante osmótico)",
+      "patologias": [
+        "Constipación crónica",
+        "SII con estreñimiento",
+        "Impactación fecal"
+      ],
+      "indicaciones": "Laxante osmótico de primera línea por alta eficacia, excelente tolerancia (no fermenta ni produce meteorismo excesivo) y seguridad prolongada.",
+      "posologia_adulto": "Constipación crónica: 17 g (1 sobre) disueltos en 240 mL de agua cada 24 horas VO (ajustar a 17-34 g/día según respuesta).",
+      "posologia_pediatrica_texto": "Constipación funcional pediátrica: 0,4 a 0,8 g/kg/día VO (desimpactación 1-1,5 g/kg/día por 3-6 días).",
+      "observaciones": "Seguro en embarazo, adulto mayor y uso prolongado. Mantener ingesta hídrica diaria adecuada.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "lactulosa",
+      "principio_activo": "Lactulosa",
+      "generic_en": "lactulose",
+      "categoria": "Gastroenterología (Laxante osmótico)",
+      "patologias": [
+        "Constipación crónica",
+        "Hemorroides / Fisura anal",
+        "Encefalopatía hepática"
+      ],
+      "indicaciones": "Disacárido sintético osmótico para ablandamiento de deposiciones en constipación, patología anorrectal y encefalopatía hepática.",
+      "posologia_adulto": "Constipación / Fisura anal: 15 a 30 mL/día VO (dosis única o c/12 h). Encefalopatía hepática: 30-45 mL c/6-8 h titulando para 2-3 deposiciones blandas/día.",
+      "posologia_pediatrica_texto": "Constipación infantil (> 1 mes): 1 a 3 mL/kg/día VO dividido en 1-2 tomas (máx. 60 mL/día).",
+      "observaciones": "Puede producir meteorismo o cólicos los primeros días (más que PEG). Segura en embarazo y DM2 controlada (absorción sistémica despreciable).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "psyllium",
+      "principio_activo": "Psyllium (Fibra Soluble)",
+      "generic_en": "psyllium",
+      "categoria": "Gastroenterología (Regulador tránsito / Fibra)",
+      "patologias": [
+        "Síndrome de intestino irritable",
+        "Constipación crónica",
+        "Hemorroides"
+      ],
+      "indicaciones": "Fibra formadora de masa soluble mejor tolerada en SII y constipación crónica que la fibra insoluble (salvado).",
+      "posologia_adulto": "3,5 a 7 g (1 sobre o cucharadita colmada) disueltos en un vaso lleno de agua 1 a 2 veces al día.",
+      "posologia_pediatrica_texto": "6-11 años: mitad de dosis adulto con abundante agua.",
+      "observaciones": "OBLIGATORIO ingerir con abundante agua y titular lento para evitar distensión o impactación. Separar 2 horas de otros medicamentos.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "trimebutino",
+      "principio_activo": "Trimebutino",
+      "generic_en": "trimebutine",
+      "categoria": "Gastroenterología (Antiespasmódico / Modulador motilidad)",
+      "patologias": [
+        "Síndrome de intestino irritable",
+        "Dolor abdominal cólico"
+      ],
+      "indicaciones": "Regulador de la motilidad gastrointestinal útil en dolor abdominal cólico del Síndrome de Intestino Irritable.",
+      "posologia_adulto": "100 a 200 mg cada 8 horas VO antes de las comidas (o 300 mg liberación prolongada c/12 h).",
+      "posologia_pediatrica_texto": "Manejo sintomático pediátrico (> 2 años): ~5 mg/kg/día dividido c/8 h según presentación.",
+      "observaciones": "Bien tolerado; reevaluar respuesta clínica a las 4 semanas y evitar uso crónico sin diagnóstico claro.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "butilescopolamina",
+      "principio_activo": "Butilescopolamina (Hioscina Butilbromuro)",
+      "generic_en": "scopolamine butylbromide",
+      "categoria": "Gastroenterología (Antiespasmódico anticolinérgico)",
+      "patologias": [
+        "Síndrome de intestino irritable",
+        "Cólico biliar",
+        "Cólico intestinal / renal"
+      ],
+      "indicaciones": "Antiespasmódico anticolinérgico de acción rápida para dolor abdominal espasmódico agudo o crisis de SII.",
+      "posologia_adulto": "10 a 20 mg cada 6-8 horas VO SOS (o 20 mg IM/EV lento en cólico agudo en urgencia).",
+      "posologia_pediatrica_texto": "6-12 años: 10 mg c/8 h VO SOS; evitar en < 6 años o lactantes.",
+      "observaciones": "Efectos anticolinérgicos (boca seca, taquicardia, visión borrosa, retención urinaria). Contraindicada en glaucoma ángulo estrecho, íleo paralítico, miastenia gravis e hipertrofia prostática obstructiva.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "loperamida",
+      "principio_activo": "Loperamida",
+      "generic_en": "loperamide",
+      "categoria": "Gastroenterología (Antidiarreico)",
+      "patologias": [
+        "Síndrome de intestino irritable con diarrea (SII-D)",
+        "Diarrea aguda acuosa no invasiva"
+      ],
+      "indicaciones": "Agonista opioide periférico para control sintomático de SII con predominio de diarrea o diarrea crónica funcional en adultos.",
+      "posologia_adulto": "SII-D: 2 mg VO SOS (dosis inicial 4 mg en diarrea aguda luego 2 mg tras cada deposición líquida; máx. 8-12 mg/día en adultos).",
+      "posologia_pediatrica_texto": "CONTRAINDICADA en lactantes y niños pequeños en gastroenteritis aguda (riesgo de íleo paralítico y depresión SNC).",
+      "observaciones": "NO usar ante diarrea febril o disentérica (sangre/mucus en deposiciones) ni sospecha de C. difficile (riesgo megacolon tóxico). Dosis supraterapéuticas causan arritmias/QT largo.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "colchicina",
+      "principio_activo": "Colchicina",
+      "generic_en": "colchicine",
+      "categoria": "Reumatología (Antigotoso / Antiinflamatorio)",
+      "patologias": [
+        "Gota aguda",
+        "Profilaxis de gota al iniciar Alopurinol",
+        "Pericarditis"
+      ],
+      "indicaciones": "Primera línea para crisis aguda de gota (especialmente en primeras 24 horas) y profilaxis de brotes durante titulación de alopurinol.",
+      "posologia_adulto": "Crisis aguda (día 1): 1 mg VO seguido de 0,5 mg a la hora (máx. 1,5 mg día 1); desde día 2: 0,5 mg cada 12 h hasta ceder crisis. Profilaxis con Alopurinol: 0,5 mg/día VO x 3-6 meses.",
+      "posologia_pediatrica_texto": "Uso especialista (Fiebre Mediterránea Familiar); no habitual en APS.",
+      "observaciones": "Estrecho margen terapéutico: reducir dosis si VFG 30-50 mL/min y evitar/reducir estrictamente si VFG < 30 mL/min o junto a Claritromicina/Azoles (riesgo toxicidad medular y neuromuscular). Suspender si aparece diarrea intensa.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "alopurinol",
+      "principio_activo": "Alopurinol",
+      "generic_en": "allopurinol",
+      "categoria": "Reumatología (Hipouricemiante - Inhibidor Xantina Oxidasa)",
+      "patologias": [
+        "Gota crónica / tofácea",
+        "Hiperuricemia con crisis recurrentes",
+        "Nefrolitiasis por ácido úrico"
+      ],
+      "indicaciones": "Tratamiento hipouricemiante de elección para prevenir recurrencias, tofos y daño articular en gota crónica.",
+      "posologia_adulto": "Iniciar 2-4 semanas POST-crisis con 100 mg/día VO (50 mg/día si VFG < 30 mL/min); titular de a 100 mg cada 2-4 semanas hasta lograr uricemia < 6,0 mg/dL (< 5,0 mg/dL si tofos; rango habitual 200-600 mg/día).",
+      "posologia_pediatrica_texto": "Uso hospitalario en prevención de síndrome de lisis tumoral.",
+      "observaciones": "NO iniciar durante crisis aguda ni suspender si ya lo tomaba crónicamente. Asociar profilaxis con Colchicina 0,5 mg/día los primeros 3-6 meses. Suspender de inmediato ante cualquier rash cutáneo (riesgo SJS/DRESS).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "celecoxib",
+      "principio_activo": "Celecoxib",
+      "generic_en": "celecoxib",
+      "categoria": "Reumatología / Dolor (AINE Inhibidor selectivo COX-2)",
+      "patologias": [
+        "Artrosis (Osteoartritis)",
+        "Lumbago inflamatorio",
+        "Artritis"
+      ],
+      "indicaciones": "AINE selectivo COX-2 con menor toxicidad gastroduodenal que AINEs tradicionales; útil en artrosis y dolor inflamatorio con riesgo GI.",
+      "posologia_adulto": "Artrosis: 200 mg cada 24 horas VO (o 100 mg c/12 h) por ciclos cortos evaluando beneficio/riesgo.",
+      "posologia_pediatrica_texto": "Uso especialista en artritis idiopática juvenil (>= 2 años).",
+      "observaciones": "Mantiene riesgo cardiovascular y renal de los AINEs: evitar en cardiopatía coronaria, insuficiencia cardíaca, ACV previo, ERC avanzada y alergia a sulfonamidas.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "diclofenaco-topico",
+      "principio_activo": "Diclofenaco Gel Tópico 1%",
+      "generic_en": "diclofenac",
+      "categoria": "Reumatología / Dolor (AINE Tópico)",
+      "patologias": [
+        "Artrosis de rodilla / mano",
+        "Dolor musculoesquelético localizado",
+        "Tendinopatía"
+      ],
+      "indicaciones": "Analgésico antiinflamatorio tópico de primera línea en artrosis superficial (rodillas/manos), especialmente en >= 75 años o alto riesgo GI/CV/renal.",
+      "posologia_adulto": "Aplicar 2 a 4 g de gel sobre la articulación afectada 3 a 4 veces al día frotando suavemente (máx. 16 g/día por articulación).",
+      "posologia_pediatrica_texto": "No recomendado de rutina en menores de 14 años.",
+      "observaciones": "Absorción sistémica muy baja frente a AINE oral. No aplicar sobre heridas abiertas ni bajo vendajes oclusivos; lavar manos tras aplicar.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "tramadol-paracetamol",
+      "principio_activo": "Tramadol / Paracetamol (37,5 / 325 mg)",
+      "generic_en": "tramadol acetaminophen",
+      "categoria": "Analgesia Mixta (Opioide débil + Paracetamol)",
+      "patologias": [
+        "Artrosis dolor refractario",
+        "Lumbago severo",
+        "Dolor osteoarticular moderado-severo"
+      ],
+      "indicaciones": "Combinación analgésica sinérgica reservada para dolor moderado a severo refractario a paracetamol/AINEs o con contraindicación a AINEs.",
+      "posologia_adulto": "1 comprimido (37,5/325 mg) cada 8 a 12 horas VO (en adulto mayor iniciar 1 comp/noche o c/12 h; máx. 6-8 comp/día, respetar tope paracetamol 3-4 g/día).",
+      "posologia_pediatrica_texto": "No recomendado en menores de 12-18 años.",
+      "observaciones": "Contabilizar paracetamol total si toma otras formulaciones. Riesgo de náuseas, mareos, somnolencia/caídas en ancianos, depresión respiratoria con BZD y síndrome serotoninérgico con ISRS/IRSN.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "clotrimazol",
+      "principio_activo": "Clotrimazol (Óvulos / Crema Vaginal)",
+      "generic_en": "clotrimazole",
+      "categoria": "Ginecología / Infectología (Antifúngico azol tópico)",
+      "patologias": [
+        "Vulvovaginitis candidiásica",
+        "Candidiasis cutánea"
+      ],
+      "indicaciones": "Antifúngico tópico imidazólico de primera línea para candidiasis vulvovaginal no complicada (seguro en embarazo).",
+      "posologia_adulto": "Óvulo 500 mg intravaginal dosis única nocturna, o 100 mg/noche por 6-7 noches (preferir esquema de 7 días en embarazo); crema 1-2% vulvar c/12 h si prurito externo.",
+      "posologia_pediatrica_texto": "Uso tópico cutáneo en dermatitis del pañal candidiásica c/12 h por 7-10 días.",
+      "observaciones": "Preferido frente a fluconazol oral durante el embarazo. Los óvulos/cremas pueden dañar preservativos y diafragmas de látex.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "fluconazol",
+      "principio_activo": "Fluconazol",
+      "generic_en": "fluconazole",
+      "categoria": "Infectología / Ginecología (Antifúngico triazol sistémico)",
+      "patologias": [
+        "Vulvovaginitis candidiásica",
+        "Candidiasis oral / esofágica",
+        "Micosis superficial"
+      ],
+      "indicaciones": "Antifúngico triazólico oral de alta biodisponibilidad para candidiasis vulvovaginal no complicada (no embarazadas) y candidiasis orofaríngea.",
+      "posologia_adulto": "Candidiasis vulvovaginal no complicada: 150 mg VO dosis única. Candidiasis orofaríngea: 100-200 mg/día VO x 7-14 días.",
+      "posologia_pediatrica_texto": "Candidiasis orofaríngea/invasiva: 6 mg/kg día 1, luego 3 mg/kg/día VO/EV.",
+      "observaciones": "EVITAR en embarazo (teratogénico). Potente inhibidor CYP2C9/CYP3A4/CYP2C19: eleva INR con Warfarina/Acenocumarol, prolonga QTc con macrólidos/ondansetrón/ciprofloxacino e interactúa con estatinas y clopidogrel.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "sulfato-ferroso",
+      "principio_activo": "Sulfato Ferroso (200 mg = 65 mg Fe elemental)",
+      "generic_en": "ferrous sulfate",
+      "categoria": "Hematología / Nutrición (Suplemento de Hierro)",
+      "patologias": [
+        "Anemia ferropriva",
+        "Ferropenia sin anemia",
+        "Embarazo / Suplementación"
+      ],
+      "indicaciones": "Primera línea oral en APS para tratamiento de anemia por déficit de hierro y reposición de depósitos de ferritina.",
+      "posologia_adulto": "200 mg (65 mg hierro elemental) 1 comprimido día por medio VO en ayunas con agua o jugo cítrico (mejora biodisponibilidad por menor hepcidina y reduce náuseas/constipación); mantener 3 a 6 meses tras normalizar Hb.",
+      "posologia_pediatrica_texto": "Anemia ferropriva pediátrica: 3 a 6 mg/kg/día de hierro elemental (gotas/jarabe según presentación) lejos de lácteos.",
+      "observaciones": "Separar al menos 2-4 horas de Levotiroxina, Tetraciclinas/Doxiciclina, Fluoroquinolonas, calcio, té/café y lácteos (quelación). Oscurece las deposiciones (advertir al paciente).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "hierro-sacarato",
+      "principio_activo": "Hierro Sacarato EV (Complejo Sacarosa Férrica)",
+      "generic_en": "iron sucrose",
+      "categoria": "Hematología (Hierro Parenteral)",
+      "patologias": [
+        "Anemia ferropriva refractaria / intolerancia oral",
+        "Anemia en ERC",
+        "Malabsorción"
+      ],
+      "indicaciones": "Hierro endovenoso para reposición rápida en intolerancia severa a hierro oral, enfermedad inflamatoria/malabsorción o ERC.",
+      "posologia_adulto": "100 a 200 mg EV diluidos en 100 mL SF 0,9% a pasar en 30-60 min, 1 a 3 veces/semana hasta completar déficit total calculado (habitualmente 1000 mg acumulados).",
+      "posologia_pediatrica_texto": "Manejo especialista hospitalario: 1-3 mg/kg/dosis EV según déficit.",
+      "observaciones": "Administrar bajo supervisión con equipo de emergencia disponible por raro riesgo de reacción de hipersensibilidad o hipotensión; evitar extravasación (tatuaje cutáneo).",
+      "calc_pediatrica": null
     }
   ],
   "anamnesis": [

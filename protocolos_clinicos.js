@@ -456,156 +456,182 @@
     },
     {
       id: 'hta-cronica-pscv',
-      titulo: 'Hipertensión Arterial (HTA) — Escalamiento Crónico PSCV',
-      especialidad: 'Cardiovascular / Crónicos APS',
-      criterios_estratificacion: 'Confirmación diagnóstica con perfil de PA/MAPA. Evaluar Riesgo Cardiovascular (RCV), función renal (VFG/RAC), DM2 y daño de órgano blanco. Meta PA general < 140/90 mmHg (< 130/80 mmHg en alto RCV, DM2 o ERC proteinúrica si es bien tolerada).',
+      titulo: 'Hipertensión Arterial — Protocolo HEARTS (OPS / MINSAL Chile)',
+      especialidad: 'Cardiovascular / PSCV',
+      criterios_estratificacion: 'Confirmación diagnóstica con perfil de PA (>= 140/90 mmHg) o MAPA/AMPA. Meta general < 140/90 mmHg; meta < 130/80 mmHg en RCV alto, DM2, ERC o prevención secundaria.',
       escalones: [
         {
-          nivel: 'Escalón 1: Monoterapia Inicial (RCV Bajo-Moderado / HTA Etapa 1)',
-          primera_linea: 'Losartán 50 mg/día VO (titular hasta 100 mg/día o c/12 h) o Enalapril 10 mg c/12 h VO (titular hasta 20 mg c/12 h). En >= 65 años o raza negra preferir Amlodipino 5 mg/día VO.',
-          alternativa_alergia: 'Si tos por IECA (Enalapril), cambiar a ARA-II (Losartán). Si edema maleolar por Amlodipino, asociar o preferir IECA/ARA-II o Tiazida.',
+          nivel: 'Escalón 1: Inicio HEARTS (Combinada dosis bajas o Monoterapia según PA/RCV)',
+          primera_linea: 'Terapia combinada a dosis bajas desde el diagnóstico si PA >= 150/95 o RCV alto (monoterapia si PA 140-149/90-94 y RCV bajo): Losartán 50 mg + Amlodipino 5 mg (o Enalapril 10 mg + Amlodipino 5 mg, o Losartán 50 mg + Hidroclorotiazida 12,5 mg). Control cada 4 semanas.',
+          alternativa_alergia: 'Si tos por IECA (Enalapril), cambiar a ARA-II (Losartán). Si edema maleolar por Amlodipino, asociar IECA/ARA-II o preferir Hidroclorotiazida.',
           farmacos_ids: [
             { id: 'losartan', label: 'Losartán' },
-            { id: 'enalapril', label: 'Enalapril' },
-            { id: 'amlodipino', label: 'Amlodipino' }
-          ],
-          notas: 'Siempre asociar medidas no farmacológicas (restricción de sodio < 5 g/día sal, baja de peso, actividad física). Nunca combinar IECA + ARA-II.'
-        },
-        {
-          nivel: 'Escalón 2: Terapia Dual (PA sobre meta o HTA Etapa 2 al diagnóstico)',
-          primera_linea: 'IECA o ARA-II (Enalapril o Losartán) + Calcioantagonista (Amlodipino 5-10 mg/día) o Diurético Tiazídico (Hidroclorotiazida 12,5-25 mg/día en la mañana).',
-          alternativa_alergia: 'Amlodipino + Hidroclorotiazida si contraindicación a IECA/ARA-II (ej. hiperkalemia o estenosis bilateral arteria renal).',
-          farmacos_ids: [
-            { id: 'losartan', label: 'Losartán' },
-            { id: 'enalapril', label: 'Enalapril' },
             { id: 'amlodipino', label: 'Amlodipino' },
+            { id: 'enalapril', label: 'Enalapril' },
             { id: 'hidroclorotiazida', label: 'Hidroclorotiazida' }
           ],
-          notas: 'Controlar electrolitos plasmáticos y creatinina a las 2-4 semanas tras iniciar IECA/ARA-II o tiazida.'
+          notas: 'La combinación fija/dual inicial alcanza meta más rápido con menor incidencia de efectos adversos. Nunca combinar IECA + ARA-II.'
         },
         {
-          nivel: 'Escalón 3: Terapia Triple (Dosis plenas toleradas)',
-          primera_linea: 'IECA/ARA-II + Amlodipino (hasta 10 mg/día) + Hidroclorotiazida (25 mg/día) a dosis máximas toleradas, verificando estrictamente adherencia y técnica de toma de PA.',
-          alternativa_alergia: 'Si VFG < 30 mL/min reemplazar tiazida por diurético de asa (Furosemida) según volemia.',
+          nivel: 'Escalón 2: Titulación a Dosis Plena Dual (Semana 4 si no alcanza meta)',
+          primera_linea: 'Losartán 100 mg/día + Amlodipino 10 mg/día (o Enalapril 20 mg c/12 h + Amlodipino 10 mg/día). Verificar adherencia terapéutica y técnica estandarizada de toma de PA.',
+          alternativa_alergia: 'Amlodipino 10 mg + Hidroclorotiazida 25 mg si contraindicación a IECA/ARA-II (hiperkalemia o estenosis bilateral de arteria renal).',
+          farmacos_ids: [
+            { id: 'losartan', label: 'Losartán 100 mg' },
+            { id: 'enalapril', label: 'Enalapril 20 mg' },
+            { id: 'amlodipino', label: 'Amlodipino 10 mg' }
+          ],
+          notas: 'Evaluar consumo oculto de sodio, AINEs o alcohol si persiste sobre la meta en semana 4.'
+        },
+        {
+          nivel: 'Escalón 3: Terapia Triple Estándar HEARTS (Semana 8)',
+          primera_linea: 'IECA o ARA-II + Calcioantagonista + Diurético Tiazídico: Losartán 100 mg/día + Amlodipino 10 mg/día + Hidroclorotiazida 25 mg/día VO. Controlar electrolitos plasmáticos (ELP) y creatinina a las 2-4 semanas.',
+          alternativa_alergia: 'Si VFG < 30 mL/min reemplazar Hidroclorotiazida por diurético de asa (Furosemida) según estado de volemia.',
           farmacos_ids: [
             { id: 'losartan', label: 'Losartán' },
-            { id: 'enalapril', label: 'Enalapril' },
             { id: 'amlodipino', label: 'Amlodipino' },
-            { id: 'hidroclorotiazida', label: 'Hidroclorotiazida' }
+            { id: 'hidroclorotiazida', label: 'Hidroclorotiazida' },
+            { id: 'furosemida', label: 'Furosemida (si VFG < 30)' }
           ],
-          notas: 'Antes de escalar a 4º fármaco descartar seudoresistencia (mala adherencia, efecto bata blanca, uso crónico de AINEs, SAOS o exceso de sodio).'
+          notas: 'Antes de catalogar HTA resistente, descartar seudoresistencia (efecto bata blanca, manguito inadecuado, mala adherencia, SAOS).'
         },
         {
-          nivel: 'Escalón 4: HTA Resistente (No controlada pese a 3 fármacos)',
-          primera_linea: 'Agregar Espironolactona 25 a 50 mg/día VO (si K+ < 4,5 mEq/L y VFG >= 30 mL/min) y derivar a nivel secundario/Cardiología o Medicina Interna para estudio de HTA secundaria si persiste descompensada.',
-          alternativa_alergia: 'Si intolerancia a espironolactona o hiperkalemia: considerar Betabloqueador (Bisoprolol/Carvedilol) o ajuste especializado.',
+          nivel: 'Escalón 4: HTA Resistente (Semana 12)',
+          primera_linea: 'Descartar pseudoresistencia y causas secundarias; agregar Espironolactona 25 a 50 mg/día VO (si VFG >= 30 mL/min y K+ < 4,5 mEq/L) o Betabloqueador (Carvedilol / Bisoprolol), y derivar a nivel secundario.',
+          alternativa_alergia: 'Si ginecomastia o intolerancia a Espironolactona / K+ límite: preferir Bisoprolol 5-10 mg/día o Carvedilol.',
           farmacos_ids: [
             { id: 'espironolactona', label: 'Espironolactona' },
-            { id: 'bisoprolol', label: 'Bisoprolol' },
-            { id: 'carvedilol', label: 'Carvedilol' }
+            { id: 'carvedilol', label: 'Carvedilol' },
+            { id: 'bisoprolol', label: 'Bisoprolol' }
           ],
-          notas: 'Monitorizar estrictamente K+ y creatinina por riesgo de hiperkalemia al combinar IECA/ARA-II + Espironolactona.'
+          notas: 'Monitorizar estrictamente potasio sérico y creatinina al combinar IECA/ARA-II + Espironolactona.'
         }
       ],
-      signos_alarma: 'PA >= 180/110-120 mmHg con síntomas de daño agudo de órgano blanco, deterioro rápido de VFG > 30% tras iniciar IECA/ARA-II o sospecha de HTA secundaria (hipokalemia espontánea, soplo abdominal, inicio < 30 años).'
+      signos_alarma: 'PA >= 180/110-120 mmHg con daño agudo de órgano blanco, deterioro rápido de VFG > 30% tras iniciar IECA/ARA-II o sospecha de HTA secundaria (hipokalemia espontánea, soplo abdominal, inicio < 30 años).'
     },
     {
       id: 'dm2-pscv',
-      titulo: 'Diabetes Mellitus Tipo 2 (DM2) — Escalamiento PSCV',
-      especialidad: 'Endocrino / Crónicos APS',
-      criterios_estratificacion: 'Evaluar HbA1c, VFG (CKD-EPI), razón albúmina/creatinina (RAC), presencia de enfermedad cardiovascular ateroesclerótica o insuficiencia cardíaca y fragilidad. Meta general HbA1c < 7,0% (< 7,5-8,0% en adulto mayor frágil o expectativa de vida limitada).',
+      titulo: 'Diabetes Mellitus Tipo 2 — Algoritmo ADA 2026 (Cardio-Reno-Metabólico)',
+      especialidad: 'Endocrino / Metabólico / PSCV',
+      criterios_estratificacion: 'HbA1c diagnóstica >= 6,5% o glicemia ayuno >= 126 mg/dL x2. Metas: HbA1c < 7,0% (adulto general), < 6,5% (joven sin riesgo de hipoglicemia), < 7,5-8,0% (adulto mayor frágil o multimórbido). Evaluar VFG, RAC, IC y ECV desde el diagnóstico.',
       escalones: [
         {
-          nivel: 'Escalón 1: Inicio / Monoterapia',
-          primera_linea: 'Metformina 500 a 850 mg VO con las comidas; titular progresivamente según tolerancia GI hasta 1700-2000 mg/día. Ajustar dosis máxima a 1000 mg/día si VFG 30-44 mL/min; SUSPENDER si VFG < 30 mL/min.',
-          alternativa_alergia: 'Si intolerancia digestiva severa a Metformina de liberación estándar (y sin disponibilidad XR): iniciar dosis bajas o pasar a iSGLT2 / iDPP4 según VFG y comorbilidades.',
+          nivel: 'Escalón 1: Base Universal + Estilo de Vida',
+          primera_linea: 'Metformina (iniciar 500-850 mg con la cena, titular semanalmente hasta 1700-2000 mg/día; usar liberación prolongada XR si intolerancia GI; reducir a máx. 1000 mg/día si VFG 30-44 mL/min; SUSPENDER si VFG < 30 mL/min).',
+          alternativa_alergia: 'Si intolerancia GI persistente pese a Metformina XR o VFG < 30 mL/min: iniciar directamente según fenotipo cardio-renal con iSGLT2 o iDPP-4 (Linagliptina).',
           farmacos_ids: [
             { id: 'metformina', label: 'Metformina' }
           ],
-          notas: 'Reforzar consejería nutricional, actividad física y control de peso en cada consulta PSCV.'
+          notas: 'Monitorizar vitamina B12 en uso prolongado (> 4 años) de Metformina o neuropatía/anemia macrocítica.'
         },
         {
-          nivel: 'Escalón 2: Biterapia según Fenotipo Clínico',
-          primera_linea: 'Metformina + iSGLT2 (Empagliflozina 10-25 mg/día o Dapagliflozina 10 mg/día) prioritario si enfermedad renal diabética (RAC >= 30 o VFG < 60), IC o ECV establecida. Alternativa si riesgo de hipoglicemia/adulto mayor: + iDPP4 (Sitagliptina).',
-          alternativa_alergia: 'Si no hay disponibilidad de iSGLT2/iDPP4: Sulfonilurea (Glibenclamida 2,5-10 mg/día o Glimepirida) evitando su uso en >= 65 años o ERC por alto riesgo de hipoglicemia.',
+          nivel: 'Escalón 2A: Fenotipo ERC / Albuminuria (RAC >= 30 mg/g) o Insuficiencia Cardíaca',
+          primera_linea: 'Independiente de HbA1c basal o uso de metformina, asociar iSGLT2: Empagliflozina 10-25 mg/día VO o Dapagliflozina 10 mg/día VO por protección renal y reducción comprobada de hospitalización/mortalidad cardiovascular.',
+          alternativa_alergia: 'Si VFG < 20 mL/min para iniciar iSGLT2 o intolerancia (candidiasis genital recurrente / cetoacidosis previa): considerar Linagliptina 5 mg/día o arGLP-1.',
           farmacos_ids: [
-            { id: 'metformina', label: 'Metformina' },
             { id: 'empagliflozina', label: 'Empagliflozina' },
-            { id: 'dapagliflozina', label: 'Dapagliflozina' },
+            { id: 'dapagliflozina', label: 'Dapagliflozina' }
+          ],
+          notas: 'Suspender temporalmente iSGLT2 ante ayuno prolongado, deshidratación, cirugía mayor o infección severa (riesgo de CAD euglicémica).'
+        },
+        {
+          nivel: 'Escalón 2B: Fenotipo Enfermedad CV Aterosclerótica, Alto RCV u Obesidad',
+          primera_linea: 'Asociar arGLP-1 (Semaglutida semanal/oral según disponibilidad) o iSGLT2 (Empagliflozina / Dapagliflozina) por beneficio demostrado en eventos cardiovasculares mayores y control de peso.',
+          alternativa_alergia: 'Si arGLP-1 no disponible en canasta local o intolerancia digestiva: priorizar iSGLT2 + optimización metabólica y estatinas.',
+          farmacos_ids: [
+            { id: 'semaglutida', label: 'Semaglutida' },
+            { id: 'empagliflozina', label: 'Empagliflozina' },
+            { id: 'dapagliflozina', label: 'Dapagliflozina' }
+          ],
+          notas: 'Combinar iSGLT2 + arGLP-1 ofrece protección aditiva en enfermedad CV establecida con obesidad.'
+        },
+        {
+          nivel: 'Escalón 2C: Sin Comorbilidad Cardio-Renal (Control Glicémico / Canasta APS)',
+          primera_linea: 'Asociar iDPP-4 (Sitagliptina 100 mg/día o Linagliptina 5 mg/día — segura sin ajuste en ERC) o Sulfonilurea de 2ª generación (Glimepirida 1-4 mg/día o Glibenclamida 5-10 mg/día).',
+          alternativa_alergia: 'EVITAR Glibenclamida en >= 65 años o VFG < 60 mL/min por altísimo riesgo de hipoglicemia severa prolongada; preferir iDPP-4.',
+          farmacos_ids: [
             { id: 'sitagliptina', label: 'Sitagliptina' },
+            { id: 'linagliptina', label: 'Linagliptina' },
+            { id: 'glimepirida', label: 'Glimepirida' },
             { id: 'glibenclamida', label: 'Glibenclamida' }
           ],
-          notas: 'Los iSGLT2 otorgan protección cardiorrenal independiente de la HbA1c. Suspender iSGLT2 temporalmente en ayuno prolongado o infección grave.'
+          notas: 'Educar síntomas de hipoglicemia y suspender/reducir sulfonilurea si se inicia insulina.'
         },
         {
-          nivel: 'Escalón 3: Insulinización Basal en APS',
-          primera_linea: 'Agregar Insulina NPH nocturna (0,1 a 0,2 UI/kg/día o 10 UI SC a las 22:00 h) manteniendo Metformina/iSGLT2; titular 2 UI cada 3 días según glicemia de ayuno (meta 80-130 mg/dL). Si requiere > 0,5 UI/kg/día dividir 2/3 AM y 1/3 PM.',
-          alternativa_alergia: 'Evaluar suspensión o reducción de sulfonilureas al iniciar insulina para prevenir hipoglicemias nocturnas.',
+          nivel: 'Escalón 3: Insulinización Basal en APS (HbA1c > 8,5-9% pese a terapia dual/triple)',
+          primera_linea: 'Mantener Metformina + iSGLT2; iniciar Insulina NPH 10 UI o 0,1-0,2 UI/kg SC a las 22:00 h (o Insulina Glargina si alto riesgo de hipoglicemia nocturna). Titular +2 UI cada 3 días hasta lograr glicemia de ayuno 80-130 mg/dL (reducir 4 UI si glicemia < 70 mg/dL).',
+          alternativa_alergia: 'Si hipoglicemias nocturnas repetidas con NPH pese a ajuste, preferir Insulina Glargina o pasar NPH nocturna más tarde con colación proteica.',
           farmacos_ids: [
             { id: 'insulina-nph', label: 'Insulina NPH' },
+            { id: 'insulina-glargina', label: 'Insulina Glargina' },
             { id: 'metformina', label: 'Metformina' }
           ],
-          notas: 'Capacitar al paciente y familia en técnica de inyección, rotación de sitios, automonitoreo capilar y regla 15x15 ante hipoglicemia.'
+          notas: 'Capacitar en técnica de inyección, rotación de sitios abdominales y regla 15x15 ante hipoglicemia.'
         },
         {
-          nivel: 'Escalón 4: Descompensación Severa / Derivación',
-          primera_linea: 'HbA1c > 9-10% sintomática (poliuria, polidipsia, baja de peso) o falla a insulina basal: esquema basal-bolus (Insulina NPH + Insulina Cristalina preprandial) con control estrecho o derivación a Endocrinología/Diabetología. Derivar de inmediato a Urgencia si sospecha CAD o EHH.',
-          alternativa_alergia: 'Hospitalización inmediata ante cetonemia/cetonuria positiva, acidosis o deshidratación severa.',
+          nivel: 'Escalón 4: Intensificación Basal-Plus / Basal-Bolus y Derivación',
+          primera_linea: 'Si HbA1c sigue fuera de meta con NPH > 0,5 UI/kg/día: dividir NPH (2/3 AM - 1/3 PM) o agregar Insulina Cristalina / Rápida 4 UI preprandial antes de la comida principal. Derivar a Policlínico Diabetes/Endocrinología si descompensación persistente o VFG < 30 mL/min.',
+          alternativa_alergia: 'Derivación inmediata a Urgencia ante sospecha clínica/bioquímica de CAD o Estado Hiperosmolar.',
           farmacos_ids: [
             { id: 'insulina-nph', label: 'Insulina NPH' },
-            { id: 'insulina-cristalina', label: 'Insulina Cristalina' }
+            { id: 'insulina-cristalina', label: 'Insulina Cristalina' },
+            { id: 'insulina-glargina', label: 'Insulina Glargina' }
           ],
-          notas: 'Todo paciente con glicemia >= 250-300 mg/dL sintomático y compromiso del estado general requiere descartar Cetoacidosis Diabética o Estado Hiperosmolar.'
+          notas: 'Suspender sulfonilureas al intensificar con esquema basal-bolus.'
         }
       ],
       signos_alarma: 'Respiración de Kussmaul, aliento cetónico, dolor abdominal/vómitos, compromiso de conciencia o deshidratación severa (CAD/EHH), hipoglicemia recurrente o pie diabético infectado/isquémico (derivación urgente).'
     },
     {
       id: 'dislipidemia-pscv',
-      titulo: 'Dislipidemia y Riesgo Cardiovascular (PSCV)',
-      especialidad: 'Cardiovascular / Crónicos APS',
-      criterios_estratificacion: 'Estratificar Riesgo Cardiovascular global (tablas Framingham chileno / criterios PSCV MINSAL): Moderado, Alto (DM2, ERC etapa 3b-4, LDL >= 190 mg/dL, RCV >= 10%) y Muy Alto (Prevención secundaria: IAM, ACV/AIT, enfermedad arterial periférica o DM2 con daño de órgano blanco).',
+      titulo: 'Dislipidemia y Prevención Cardiovascular (PSCV / ACC-AHA)',
+      especialidad: 'Cardiovascular / PSCV / Metabólico',
+      criterios_estratificacion: 'Estratificar Riesgo Cardiovascular (PSCV MINSAL / ACC-AHA): Moderado, Alto (DM2, ERC etapa 3b-4, HTA + factores de riesgo o LDL >= 190 mg/dL) y Muy Alto (Prevención secundaria: IAM, ACV/AIT, enfermedad arterial periférica).',
       escalones: [
         {
           nivel: 'Escalón 1: RCV Moderado / Prevención Primaria',
-          primera_linea: 'Atorvastatina 10 a 20 mg/día VO en la noche (meta LDL < 100 mg/dL) junto a cambios terapéuticos del estilo de vida (dieta cardioprotectora, ejercicio aeróbico, cese tabáquico).',
-          alternativa_alergia: 'Si mialgias leves: reducir dosis o intentar esquema en días alternos antes de suspender estatina.',
+          primera_linea: 'Atorvastatina 10 a 20 mg/día VO nocturna (meta LDL < 100 mg/dL) junto a dieta cardioprotectora, ejercicio regular y cese tabáquico.',
+          alternativa_alergia: 'Si mialgias leves sin alza de CK: cambiar a Rosuvastatina 5-10 mg o esquema en días alternos antes de suspender estatina.',
           farmacos_ids: [
-            { id: 'atorvastatina', label: 'Atorvastatina' }
+            { id: 'atorvastatina', label: 'Atorvastatina' },
+            { id: 'rosuvastatina', label: 'Rosuvastatina' }
           ],
-          notas: 'Controlar perfil lipídico a las 8-12 semanas tras inicio o ajuste de dosis.'
+          notas: 'Controlar perfil lipídico a las 6-8 semanas de iniciado o ajustado el tratamiento.'
         },
         {
-          nivel: 'Escalón 2: RCV Alto (DM2, ERC 3b-4 o LDL >= 190 mg/dL)',
-          primera_linea: 'Atorvastatina 40 mg/día VO en la noche (alta intensidad moderada-alta; meta LDL < 70 mg/dL o reducción >= 50% respecto al basal).',
-          alternativa_alergia: 'Derivar/evaluar Rosuvastatina o Ezetimiba si intolerancia real a Atorvastatina o falla en alcanzar meta.',
+          nivel: 'Escalón 2: RCV Alto (DM2, ERC 3b-4, HTA + FR o LDL >= 190 mg/dL)',
+          primera_linea: 'Atorvastatina 40 mg/día VO (meta LDL < 70 mg/dL y reducción >= 50% respecto al basal).',
+          alternativa_alergia: 'Rosuvastatina 10-20 mg/día si intolerancia o interacciones CYP3A4 relevantes con atorvastatina.',
           farmacos_ids: [
-            { id: 'atorvastatina', label: 'Atorvastatina' }
+            { id: 'atorvastatina', label: 'Atorvastatina 40 mg' },
+            { id: 'rosuvastatina', label: 'Rosuvastatina' }
           ],
-          notas: 'En ERC o DM2 de alto riesgo no esperar hipercolesterolemia extrema para indicar estatina de intensidad moderada-alta.'
+          notas: 'En DM2 de larga data o ERC etapa 3b-4 iniciar estatina independiente del valor basal de LDL.'
         },
         {
           nivel: 'Escalón 3: RCV Muy Alto / Prevención Secundaria (IAM, ACV, EAP)',
-          primera_linea: 'Atorvastatina 80 mg/día VO (alta intensidad; meta LDL < 55 mg/dL y reducción >= 50%).',
-          alternativa_alergia: 'Si dosis máxima tolerada no alcanza LDL < 55 mg/dL, derivar para asociación con Ezetimiba.',
+          primera_linea: 'Atorvastatina 80 mg/día VO (o Rosuvastatina 20-40 mg/día) para meta LDL < 55 mg/dL. Si no alcanza meta a las 6-8 semanas, agregar Ezetimiba 10 mg/día VO.',
+          alternativa_alergia: 'Si intolerancia a dosis altas de estatina, combinar dosis máxima tolerada + Ezetimiba 10 mg/día.',
           farmacos_ids: [
-            { id: 'atorvastatina', label: 'Atorvastatina' }
+            { id: 'atorvastatina', label: 'Atorvastatina 80 mg' },
+            { id: 'rosuvastatina', label: 'Rosuvastatina 20-40 mg' },
+            { id: 'ezetimiba', label: 'Ezetimiba 10 mg' }
           ],
-          notas: 'Vigilar interacciones de Atorvastatina con Claritromicina, Eritromicina, Fluconazol y Gemfibrozilo por riesgo de miopatía/rabdomiólisis.'
+          notas: 'Vigilar interacciones de Atorvastatina con Claritromicina, Eritromicina, Fluconazol y Gemfibrozilo.'
         },
         {
-          nivel: 'Escalón 4: Hipertrigliceridemia Severa (> 500 mg/dL)',
-          primera_linea: 'Gemfibrozilo 600 mg c/12 h VO (30 min antes de desayuno y cena) o Fenofibrato 160-200 mg/día para prevenir pancreatitis aguda, junto a dieta estricta sin alcohol ni azúcares simples.',
-          alternativa_alergia: 'Si requiere fibrato + estatina simultáneamente por dislipidemia mixta de alto riesgo, PREFERIR Fenofibrato y EVITAR Gemfibrozilo por alto riesgo de rabdomiólisis.',
+          nivel: 'Escalón 4: Hipertrigliceridemia',
+          primera_linea: 'TG 150-499 mg/dL: optimizar dieta sin alcohol/azúcares simples, control glicémico y estatina según RCV. TG >= 500 mg/dL (riesgo de pancreatitis aguda): Fenofibrato 160-200 mg/día o Gemfibrozilo 600 mg c/12 h VO.',
+          alternativa_alergia: 'NUNCA combinar Gemfibrozilo con estatina por alto riesgo de rabdomiólisis; si se requiere fibrato + estatina por especialista, usar Fenofibrato.',
           farmacos_ids: [
-            { id: 'gemfibrozilo', label: 'Gemfibrozilo' },
             { id: 'fenofibrato', label: 'Fenofibrato' },
+            { id: 'gemfibrozilo', label: 'Gemfibrozilo' },
             { id: 'atorvastatina', label: 'Atorvastatina' }
           ],
-          notas: 'Triglicéridos > 880-1000 mg/dL conllevan riesgo inminente de pancreatitis aguda; descartar DM2 descompensada e hipotiroidismo como causas secundarias.'
+          notas: 'Descartar DM2 descompensada, hipotiroidismo y uso de estrógenos/corticoides ante hipertrigliceridemia severa.'
         }
       ],
-      signos_alarma: 'Dolor abdominal en faja con vómitos en hipertrigliceridemia severa (pancreatitis aguda), dolor muscular intenso/debilidad proximal con orina oscura tipo Coca-Cola (rabdomiólisis: medir CK y suspender estatina/fibrato).'
+      signos_alarma: 'Dolor abdominal en faja con vómitos en hipertrigliceridemia severa (pancreatitis aguda), dolor muscular intenso/debilidad proximal con coluria (rabdomiólisis -> medir CK y suspender).'
     },
     {
       id: 'insuficiencia-cardiaca-pscv',
@@ -651,39 +677,48 @@
     },
     {
       id: 'hipotiroidismo-pscv',
-      titulo: 'Hipotiroidismo Primario (APS)',
-      especialidad: 'Endocrino / Crónicos APS',
-      criterios_estratificacion: 'TSH elevada con T4 libre disminuida (clínico) o TSH >= 10 mUI/L / embarazo / síntomas marcados en subclínico. Diferenciar adulto joven sano vs. adulto mayor > 65 años / cardiopatía coronaria vs. gestante.',
+      titulo: 'Hipotiroidismo Primario y Subclínico (APS)',
+      especialidad: 'Endocrino / Metabólico / PSCV',
+      criterios_estratificacion: 'Diferenciar Hipotiroidismo Clínico (TSH elevada + T4L baja) vs. Subclínico (TSH elevada + T4L normal). Evaluar edad (< 65 vs. >= 65 años), cardiopatía isquémica/arritmias y embarazo/deseo gestacional.',
       escalones: [
         {
-          nivel: 'Escalón 1: Adulto Joven Sin Cardiopatía',
-          primera_linea: 'Levotiroxina 1,6 mcg/kg/día VO dosis plena en ayunas (30-60 minutos antes del desayuno solo con agua). Controlar TSH a las 6-8 semanas y ajustar 12,5-25 mcg hasta meta TSH en rango normal.',
-          alternativa_alergia: 'Si mala adherencia en ayunas matinal, puede tomarse al acostarse al menos 3-4 horas después de la última comida.',
+          nivel: 'Escalón 1: Hipotiroidismo Clínico (Adulto < 65 años sin cardiopatía)',
+          primera_linea: 'Levotiroxina 1,6 mcg/kg/día VO dosis plena en ayunas (30-60 min antes del desayuno solo con agua; separar 4 horas de hierro, calcio, antiácidos e IBP). Control TSH en 6-8 semanas (meta TSH 0,5-2,5 mUI/L; en adulto mayor 3,0-5,0 mUI/L).',
+          alternativa_alergia: 'Si mala adherencia en ayunas matinal, puede indicarse al acostarse 3-4 horas tras la cena.',
           farmacos_ids: [
             { id: 'levotiroxina', label: 'Levotiroxina' }
           ],
-          notas: 'Separar al menos 4 horas de suplementos de hierro, carbonato de calcio, sucralfato e IBP para evitar malabsorción.'
+          notas: 'Confirmar adecuada absorción y adherencia antes de escalar sobre 2 mcg/kg/día.'
         },
         {
-          nivel: 'Escalón 2: Adulto Mayor (> 65 años) o Cardiopatía Isquémica',
-          primera_linea: 'Iniciar dosis bajas: Levotiroxina 12,5 a 25 mcg/día VO ("start low, go slow") y titular de 12,5 a 25 mcg cada 4-6 semanas según tolerancia cardiovascular y TSH.',
-          alternativa_alergia: 'Meta de TSH más laxa en muy ancianos (> 80 años: aceptar hasta ~4-6 mUI/L si asintomático).',
+          nivel: 'Escalón 2: Adulto Mayor >= 65 años o Cardiopatía Isquémica / Arritmias',
+          primera_linea: 'Esquema "Start low, go slow": iniciar Levotiroxina 12,5 a 25 mcg/día VO y titular de a 12,5-25 mcg cada 4-6 semanas vigilando aparición de angina, disnea o palpitaciones.',
+          alternativa_alergia: 'En pacientes muy añosos (> 80 años) aceptar meta más conservadora (TSH 3,0-6,0 mUI/L) evitando sobretratamiento.',
           farmacos_ids: [
             { id: 'levotiroxina', label: 'Levotiroxina' }
           ],
-          notas: 'Titulación rápida en cardiópatas puede desencadenar angina, infarto o fibrilación auricular.'
+          notas: 'La reposición brusca en coronarios puede desencadenar angina o arritmias ventriculares/FA.'
         },
         {
-          nivel: 'Escalón 3: Embarazo (Manejo Oportuno y Derivación ARO)',
-          primera_linea: 'Aumentar de inmediato la dosis habitual de Levotiroxina en ~25-30% (ej. tomar 2 comprimidos adicionales de su dosis semanal repartidos en la semana) apenas se confirme embarazo y derivar a Alto Riesgo Obstétrico.',
-          alternativa_alergia: 'Si hipotiroidismo diagnosticado en el embarazo, iniciar según TSH y controlar cada 4 semanas en primer trimestre.',
+          nivel: 'Escalón 3: Hipotiroidismo Subclínico (TSH elevada + T4L normal)',
+          primera_linea: 'Repetir TSH + T4L + Anti-TPO en 2-3 meses para confirmar persistencia. Tratar con Levotiroxina si TSH >= 10 mUI/L, o si TSH 4,5-9,9 mUI/L en embarazo/deseo gestacional, síntomas claros de hipotiroidismo o Anti-TPO (+) con alto RCV.',
+          alternativa_alergia: 'En TSH 4,5-9,9 mUI/L asintomática en adulto mayor > 65-70 años: conducta expectante con control anual.',
           farmacos_ids: [
             { id: 'levotiroxina', label: 'Levotiroxina' }
           ],
-          notas: 'Metas estrictas en embarazo (TSH < 2,5 mUI/L en 1er trimestre). Recordar separar de fierro y calcio prenatal por 4 horas.'
+          notas: 'Hasta un 30-50% de las elevaciones leves transitorias de TSH se normalizan espontáneamente al repetir el examen.'
+        },
+        {
+          nivel: 'Escalón 4: Hipotiroidismo en Embarazo (Derivación ARO)',
+          primera_linea: 'Aumentar dosis semanal habitual en ~25-30% (ej. tomar 2 dosis extra por semana repartidas) apenas se confirme embarazo y derivar a Alto Riesgo Obstétrico (meta TSH < 2,5 mUI/L en 1er trimestre).',
+          alternativa_alergia: 'Si diagnóstico de novo en gestación, iniciar inmediatamente según TSH y recontrolar cada 4 semanas.',
+          farmacos_ids: [
+            { id: 'levotiroxina', label: 'Levotiroxina' }
+          ],
+          notas: 'Separar Levotiroxina al menos 4 horas del sulfato ferroso y carbonato de calcio prenatales.'
         }
       ],
-      signos_alarma: 'Compromiso de conciencia, hipotermia, hipoventilación, hiponatremia o bradicardia severa (sospecha de coma mixedematoso -> Urgencia UCI); dolor torácico anginoso o taquiarritmias tras ajuste de dosis.'
+      signos_alarma: 'Compromiso de conciencia, hipotermia, hipoventilación, hiponatremia o bradicardia severa (coma mixedematoso -> Urgencia UCI); dolor torácico o palpitaciones tras alza de dosis.'
     },
     {
       id: 'sca-iam-aps',
@@ -1055,6 +1090,375 @@
         }
       ],
       signos_alarma: 'Erupción generalizada con fiebre y vesículas umbilicadas dolorosas (eccema herpético -> Urgencia), eritrodermia (> 90% superficie corporal), impetiginización extensa o escabiosis costrosa (noruega) en inmunosuprimidos.'
+    },
+    {
+      id: 'erc-nefroproteccion-aps',
+      titulo: 'Enfermedad Renal Crónica (ERC) — Nefroprotección en APS',
+      especialidad: 'Nefrología / Cardiovascular / PSCV',
+      criterios_estratificacion: 'Clasificación KDIGO según VFG (G1-G5 por CKD-EPI) y Albuminuria (A1 < 30, A2 30-300, A3 > 300 mg/g). Confirmar cronicidad >= 3 meses. Tamizaje anual obligatorio en todo paciente con HTA, DM2 o enfermedad cardiovascular.',
+      escalones: [
+        {
+          nivel: 'Escalón 1: Tamizaje, Clasificación KDIGO y Control de Factores',
+          primera_linea: 'Calcular VFG (CKD-EPI) y medir relación Albuminuria/Creatininuria (RAC) anual en todo paciente con HTA o DM2. Control estricto de PA (< 130/80 mmHg si albuminuria), HbA1c y estatinas según RCV.',
+          alternativa_alergia: 'Solicitar ecografía renal y sedimento de orina completo ante sospecha de causa obstructiva o glomerular.',
+          farmacos_ids: [
+            { id: 'atorvastatina', label: 'Atorvastatina' }
+          ],
+          notas: 'Educar restricción de sodio, cese tabáquico e inmunización (influenza, neumococo y VHB si progresión).'
+        },
+        {
+          nivel: 'Escalón 2: Bloqueo SRAA + iSGLT2 (Pilares de Nefroprotección)',
+          primera_linea: 'Iniciar Enalapril o Losartán a dosis máxima tolerada si RAC >= 30 mg/g (o HTA) + Empagliflozina o Dapagliflozina 10 mg/día VO (si VFG >= 20 mL/min). Tolerar caída inicial funcional de VFG hasta 20-25% y alza de K+ hasta 5,4 mEq/L.',
+          alternativa_alergia: 'Si no tolera iSGLT2 o VFG < 20 mL/min, mantener máximo bloqueo SRAA tolerado controlando ELP y creatinina a las 2-4 semanas.',
+          farmacos_ids: [
+            { id: 'enalapril', label: 'Enalapril' },
+            { id: 'losartan', label: 'Losartán' },
+            { id: 'empagliflozina', label: 'Empagliflozina' },
+            { id: 'dapagliflozina', label: 'Dapagliflozina' }
+          ],
+          notas: 'La combinación IECA/ARA-II + iSGLT2 frena significativamente la progresión a diálisis y reduce eventos cardiovasculares.'
+        },
+        {
+          nivel: 'Escalón 3: Ajuste de Fármacos Nefrotóxicos y Derivación a Nefrología',
+          primera_linea: 'SUSPENDER AINEs de forma estricta (preferir Paracetamol), ajustar Metformina (máx. 1000 mg/día si VFG 30-44; suspender si < 30), antibióticos y estatinas según VFG. Derivar a Nefrología si VFG < 30 mL/min (Etapa 4), RAC >= 300 mg/g persistente, caída de VFG > 5 mL/min/año o hematuria glomerular.',
+          alternativa_alergia: 'En DM2 con VFG < 30 mL/min preferir Linagliptina 5 mg/día o Insulina con titulación cuidadosa.',
+          farmacos_ids: [
+            { id: 'metformina', label: 'Metformina (ajustar)' },
+            { id: 'linagliptina', label: 'Linagliptina' },
+            { id: 'paracetamol', label: 'Paracetamol (analgesia segura)' }
+          ],
+          notas: 'Vigilar anemia normocítica o alteraciones calcio/fósforo desde ERC etapa 3b-4.'
+        }
+      ],
+      signos_alarma: 'Alza aguda de creatinina > 30% o hiperkalemia >= 5,5-6,0 mEq/L, síndrome nefrótico/nefrítico agudo, hematuria macroscópica, oligoanuria o sobrecarga hídrica refractaria (derivación urgente).'
+    },
+    {
+      id: 'h-pylori-ulcera-aps',
+      titulo: 'Erradicación de Helicobacter pylori y Úlcera Péptica (Consenso Chileno / Maastricht VI)',
+      especialidad: 'Gastroenterología / Infectología',
+      criterios_estratificacion: 'Indicado en úlcera péptica activa o previa, dispepsia investigada con test (+) (ureasa rápida, antígeno en deposiciones o test aire espirado), gastritis atrófica/metaplasia, antecedente familiar de cáncer gástrico o inicio de uso crónico de AINEs/AAS. En Chile se prefiere terapia cuádruple de 14 días por alta resistencia a claritromicina.',
+      escalones: [
+        {
+          nivel: 'Escalón 1: Primera Línea — Terapia Cuádruple Sin Bismuto (Concomitante 14 días)',
+          primera_linea: 'Omeprazol 20 a 40 mg c/12 h VO + Amoxicilina 1 g c/12 h VO + Claritromicina 500 mg c/12 h VO + Metronidazol 500 mg c/12 h VO por 14 días completos.',
+          alternativa_alergia: 'Si alergia a Penicilina o exposición previa a macrólidos/metronidazol, pasar directo a Escalón 2 (Terapia Cuádruple con Bismuto).',
+          farmacos_ids: [
+            { id: 'omeprazol', label: 'Omeprazol' },
+            { id: 'amoxicilina', label: 'Amoxicilina' },
+            { id: 'claritromicina', label: 'Claritromicina' },
+            { id: 'metronidazol', label: 'Metronidazol' }
+          ],
+          notas: 'Evitar alcohol durante y hasta 48 h después de Metronidazol. Reforzar cumplimiento estricto de los 14 días para evitar resistencia.'
+        },
+        {
+          nivel: 'Escalón 2: Primera Línea Alternativa / Alergia a Penicilina (Cuádruple con Bismuto 14 días)',
+          primera_linea: 'Omeprazol 20 a 40 mg c/12 h VO + Subsalicilato de Bismuto 524 mg (2 comp) c/6-12 h VO + Tetraciclina 500 mg c/6 h VO (o Doxiciclina 100 mg c/12 h) + Metronidazol 500 mg c/8 h VO por 14 días.',
+          alternativa_alergia: 'Esomeprazol 40 mg c/12 h en reemplazo de Omeprazol si metabolizador rápido o falla ácida.',
+          farmacos_ids: [
+            { id: 'omeprazol', label: 'Omeprazol' },
+            { id: 'bismuto-subsalicilato', label: 'Subsalicilato de Bismuto' },
+            { id: 'tetraciclina', label: 'Tetraciclina' },
+            { id: 'doxiciclina', label: 'Doxiciclina' },
+            { id: 'metronidazol', label: 'Metronidazol' }
+          ],
+          notas: 'Advertir al paciente que el bismuto oscurece las deposiciones (heces negras benignas, no confundir con melena). Contraindicadas tetraciclinas en embarazo.'
+        },
+        {
+          nivel: 'Escalón 3: Segunda Línea / Rescate (Tras falla a primera línea)',
+          primera_linea: 'Omeprazol 40 mg c/12 h VO + Amoxicilina 1 g c/12 h VO + Levofloxacino 500 mg/día VO (o 250 mg c/12 h) por 14 días (evitar quinolonas si uso reciente). Confirmación de erradicación: Antígeno de H. pylori en deposiciones >= 4 semanas post-antibióticos y >= 2 semanas sin IBP.',
+          alternativa_alergia: 'Si falla a segunda línea o alergia a penicilina + quinolona, derivar a Gastroenterología para terapia de rescate guiada/rifabutina.',
+          farmacos_ids: [
+            { id: 'omeprazol', label: 'Omeprazol 40 mg' },
+            { id: 'amoxicilina', label: 'Amoxicilina' },
+            { id: 'levofloxacino', label: 'Levofloxacino' }
+          ],
+          notas: 'Suspender IBP al menos 14 días antes de tomar antígeno en deposiciones o test de aire espirado para evitar falsos negativos.'
+        }
+      ],
+      signos_alarma: 'Hematemesis, melena, anemia ferropénica inexplicable, disfagia progresiva, baja de peso involuntaria o vómitos persistentes -> Endoscopía Digestiva Alta (EDA) / Urgencia inmediata.'
+    },
+    {
+      id: 'dispepsia-erge-aps',
+      titulo: 'Dispepsia y Enfermedad por Reflujo Gastroesofágico (ERGE) en APS',
+      especialidad: 'Gastroenterología / APS',
+      criterios_estratificacion: 'Descartar siempre Banderas Rojas antes de prueba terapéutica: edad >= 40 años con epigastralgia > 15 días (criterio GES Cáncer Gástrico para EDA), disfagia, baja de peso, anemia ferropénica, vómitos persistentes, masa epigástrica o HDA.',
+      escalones: [
+        {
+          nivel: 'Escalón 1: Medidas Higiénico-Dietéticas + Prueba Terapéutica IBP',
+          primera_linea: 'Elevar cabecera de la cama, evitar cenas tardías (< 2-3 h antes de dormir), tabaco, alcohol, café, grasas, menta y AINEs. Omeprazol 20 mg/día VO (30 minutos antes del desayuno) por 4 a 8 semanas.',
+          alternativa_alergia: 'Si toma Clopidogrel simultáneamente, evitar Omeprazol/Esomeprazol y preferir Famotidina 20 mg c/12 h o Pantoprazol.',
+          farmacos_ids: [
+            { id: 'omeprazol', label: 'Omeprazol' },
+            { id: 'famotidina', label: 'Famotidina' }
+          ],
+          notas: 'La toma estricta 30 minutos antes del desayuno optimiza el bloqueo de bombas de protones activadas.'
+        },
+        {
+          nivel: 'Escalón 2: Respuesta Parcial o Síntomas Nocturnos',
+          primera_linea: 'Escalar a Omeprazol 20 mg c/12 h VO (30 min antes de desayuno y cena) o cambiar a Esomeprazol 40 mg/día por 8 semanas; evaluar añadir Famotidina 20-40 mg en la noche o alginato postprandial.',
+          alternativa_alergia: 'Investigar infección por H. pylori si predomina dispepsia epigástrica o evaluar traslape con SII.',
+          farmacos_ids: [
+            { id: 'omeprazol', label: 'Omeprazol 20 mg c/12h' },
+            { id: 'esomeprazol', label: 'Esomeprazol 40 mg' },
+            { id: 'famotidina', label: 'Famotidina nocturna' }
+          ],
+          notas: 'Confirmar adherencia y horario correcto del IBP antes de declarar refractariedad.'
+        },
+        {
+          nivel: 'Escalón 3: Desescalamiento e Indicaciones de Endoscopía Digestiva Alta (EDA)',
+          primera_linea: 'Tras 8 semanas asintomático (sin esofagitis severa ni Barrett), reducir a dosis mínima eficaz o uso a demanda para evitar uso crónico innecesario de IBP. Solicitar EDA preferente (GES >= 40 años con epigastralgia > 15 días) o inmediata ante banderas rojas.',
+          alternativa_alergia: 'En pacientes con esofagitis severa Los Ángeles C/D o esófago de Barrett mantener IBP crónico supervisado.',
+          farmacos_ids: [
+            { id: 'omeprazol', label: 'Omeprazol (desescalar)' }
+          ],
+          notas: 'El uso crónico injustificado de IBP se asocia a hipomagnesemia, déficit de B12, fracturas e infecciones entéricas.'
+        }
+      ],
+      signos_alarma: 'Disfagia progresiva u odinofagia, baja de peso involuntaria, anemia ferropénica, vómitos recurrentes, masa abdominal, hematemesis/melena o antecedente familiar de cáncer gástrico -> Solicitar EDA urgente/GES.'
+    },
+    {
+      id: 'sangrado-gi-oculto-aps',
+      titulo: 'Sangrado Gastrointestinal No Urgente / Crónico Oculto en APS',
+      especialidad: 'Gastroenterología / APS',
+      criterios_estratificacion: 'Evaluación ambulatoria de anemia ferropénica o hematoquezia leve/intermitente SIN compromiso hemodinámico. Siempre descartar primero HDA/HDB aguda inestable (activar protocolo de urgencia). En >= 45-50 años o anemia ferropénica inexplicable priorizar estudio endoscópico bidireccional.',
+      escalones: [
+        {
+          nivel: 'Paso 1: Descartar Inestabilidad Hemodinámica o Sangrado Agudo',
+          primera_linea: 'Verificar PA, FC, ortostatismo, ausencia de melena activa o rectorragia abundante. Si existe taquicardia, hipotensión o sangrado activo cuantioso, activar protocolo HDA/Urgencia y derivar en ambulancia.',
+          alternativa_alergia: 'Registrar hábito intestinal previo, baja de peso y antecedentes familiares de cáncer colorrectal o gástrico.',
+          farmacos_ids: [],
+          notas: 'Nunca diferir evaluación de urgencia si hay repercusión hemodinámica o Hb muy baja sintomática.'
+        },
+        {
+          nivel: 'Paso 2: Estudio Etiológico Ambulatorio en APS',
+          primera_linea: 'Solicitar Hemograma completo + ferritina/cinética de fierro, perfil hepático, coagulación, función renal y Test de Sangre Oculta en Deposiciones (TSOD inmunológico) si no hay sangrado visible. Revisar y suspender AINEs/AAS innecesarios.',
+          alternativa_alergia: 'Si requiere antiagregación imprescindible (ej. stent reciente), no suspender AAS sin coordinación cardiológica y asociar gastroprotección.',
+          farmacos_ids: [
+            { id: 'omeprazol', label: 'Omeprazol (si riesgo GI)' }
+          ],
+          notas: 'Realizar siempre examen físico abdominal y tacto rectal/anoscopía básica si hematoquezia roja rutilante.'
+        },
+        {
+          nivel: 'Paso 3: Manejo de Causa Anorrectal Benigna Leve (Hemorroides / Fisura Anal)',
+          primera_linea: 'Baños de asiento tibios, fibra dietética (Psyllium) + abundante agua, Lactulosa 15-30 mL/día o Polietilenglicol 17 g/día para evitar pujo y traumatismo fecal, junto a crema/supositorios antihemorroidales por ciclo corto (5-7 días).',
+          alternativa_alergia: 'Analgesia segura con Paracetamol evitando AINEs si hubo sangrado reciente.',
+          farmacos_ids: [
+            { id: 'polietilenglicol', label: 'Polietilenglicol' },
+            { id: 'lactulosa', label: 'Lactulosa' },
+            { id: 'psyllium', label: 'Psyllium' }
+          ],
+          notas: 'La presencia de hemorroides NO excluye patología proximal en >= 45-50 años o si hay anemia/cambio de hábito intestinal.'
+        },
+        {
+          nivel: 'Paso 4: Derivación a Gastroenterología / Coloproctología — Estudio Bidireccional',
+          primera_linea: 'Todo hombre o mujer postmenopáusica con anemia ferropénica inexplicable, TSOD (+) o hematoquezia persistente en >= 45-50 años requiere EDA + Colonoscopía para descartar neoplasia colorrectal o gástrica. Iniciar Sulfato Ferroso 200 mg (65 mg hierro elemental) día por medio en ayunas con vitamina C mientras completa estudio.',
+          alternativa_alergia: 'Si intolerancia digestiva al sulfato ferroso oral o falta de respuesta, considerar hierro parenteral en nivel secundario.',
+          farmacos_ids: [
+            { id: 'sulfato-ferroso', label: 'Sulfato Ferroso' },
+            { id: 'hierro-sacarato', label: 'Hierro Sacarato EV' }
+          ],
+          notas: 'El sulfato ferroso oscurece las deposiciones (gris-verdoso/negruzco); advertirlo al paciente para no confundir con melena.'
+        }
+      ],
+      signos_alarma: 'Melena franca, rectorragia abundante, síncope/lipotimia, ortostatismo, angina anémica o masa abdominal/rectal palpable -> Derivación urgente.'
+    },
+    {
+      id: 'sii-constipacion-aps',
+      titulo: 'Síndrome de Intestino Irritable (SII) y Constipación Crónica Funcional',
+      especialidad: 'Gastroenterología / APS',
+      criterios_estratificacion: 'Criterios de Roma IV para SII (dolor abdominal recurrente >= 1 día/semana en últimos 3 meses asociado a defecación o cambio de frecuencia/forma). Clasificar subtipo (SII-E estreñimiento, SII-D diarrea, SII-M mixto). Descartar banderas rojas (> 50 años inicio reciente, sangrado, anemia, baja de peso, diarrea nocturna).',
+      escalones: [
+        {
+          nivel: 'Escalón 1: Medidas Generales, Dieta y Fibra Soluble',
+          primera_linea: 'Educación sobre curso funcional benigno, hidratación adecuada, actividad física regular, dieta baja en FODMAPs supervisada en SII y fibra soluble (Psyllium 3,5-7 g/día con abundante agua).',
+          alternativa_alergia: 'Evitar fibra insoluble (salvado de trigo) en SII porque empeora el meteorismo y dolor abdominal.',
+          farmacos_ids: [
+            { id: 'psyllium', label: 'Psyllium' }
+          ],
+          notas: 'En diarrea crónica o SII-D descartar primero enfermedad celíaca, intolerancia a lactosa e infecciones.'
+        },
+        {
+          nivel: 'Escalón 2: Manejo Sintomático según Subtipo',
+          primera_linea: '• Dolor/Espasmo: Trimebutino 100-200 mg c/8 h o Butilescopolamina 10-20 mg c/8 h SOS.\n• Constipación crónica / SII-E: Polietilenglicol 17 g/día o Lactulosa 15-30 mL/día (evitar laxantes estimulantes crónicos).\n• SII con diarrea (SII-D): Loperamida 2 mg SOS (máx. 8-12 mg/día tras descartar infección/celiaquía).',
+          alternativa_alergia: 'Pargeverina como antiespasmódico alternativo si contraindicación relativa o disponibilidad local.',
+          farmacos_ids: [
+            { id: 'trimebutino', label: 'Trimebutino' },
+            { id: 'butilescopolamina', label: 'Butilescopolamina' },
+            { id: 'pargeverina', label: 'Pargeverina' },
+            { id: 'polietilenglicol', label: 'Polietilenglicol' },
+            { id: 'lactulosa', label: 'Lactulosa' },
+            { id: 'loperamida', label: 'Loperamida' }
+          ],
+          notas: 'Loperamida contraindicada si diarrea febril o con sangre. Usar antiespasmódicos por ciclos acotados en crisis de dolor.'
+        },
+        {
+          nivel: 'Escalón 3: SII Refractario — Neuromodulación Intestinal',
+          primera_linea: 'En dolor abdominal crónico refractario o SII-D persistente: Amitriptilina 10 a 25 mg en la noche VO por 8-12 semanas (modula hipersensibilidad visceral a dosis bajas).',
+          alternativa_alergia: 'En SII-E refractario o adulto mayor donde tricíclicos empeoran estreñimiento/caídas, evaluar ISRS (Sertralina/Fluoxetina) o derivación a Gastroenterología.',
+          farmacos_ids: [
+            { id: 'amitriptilina', label: 'Amitriptilina' },
+            { id: 'sertralina', label: 'Sertralina' }
+          ],
+          notas: 'Explicar claramente al paciente que Amitriptilina en dosis bajas se usa como modulador del dolor visceral y no solo como antidepresivo.'
+        }
+      ],
+      signos_alarma: 'Inicio > 50 años, rectorragia/melena, anemia ferropénica, baja de peso involuntaria, diarrea nocturna o fiebre, antecedente familiar de cáncer colorrectal o enfermedad inflamatoria intestinal.'
+    },
+    {
+      id: 'gota-hiperuricemia-aps',
+      titulo: 'Gota Aguda e Hiperuricemia Crónica (APS)',
+      especialidad: 'Reumatología / Dolor / Metabólico',
+      criterios_estratificacion: 'Monoartritis aguda intensa (clásica 1ª metatarsofalángica / podagra, tobillo o rodilla). Descartar artritis séptica ante duda diagnóstica o fiebre elevada. Diferenciar manejo de la crisis aguda vs. terapia hipouricemiante crónica.',
+      escalones: [
+        {
+          nivel: 'Escalón 1: Crisis Aguda de Gota (Iniciar en primeras 24 h)',
+          primera_linea: 'Elegir según comorbilidad: Colchicina 1 mg carga seguido de 0,5 mg a la hora en día 1, luego 0,5 mg c/12 h hasta ceder crisis (ajustar si ERC); O AINE dosis plena (Naproxeno 500 mg c/12 h / Ibuprofeno 600 mg c/8 h); O Prednisona 30-40 mg/día VO por 5 días (de elección si ERC, HDA previa o anticoagulación).',
+          alternativa_alergia: 'NO iniciar ni suspender Alopurinol durante la crisis aguda (las fluctuaciones bruscas de uricemia prolongan o empeoran el brote).',
+          farmacos_ids: [
+            { id: 'colchicina', label: 'Colchicina' },
+            { id: 'naproxeno', label: 'Naproxeno' },
+            { id: 'ibuprofeno', label: 'Ibuprofeno' },
+            { id: 'prednisona', label: 'Prednisona' }
+          ],
+          notas: 'Vigilar toxicidad de Colchicina si ERC avanzada o uso concomitante de Claritromicina/Fluconazol.'
+        },
+        {
+          nivel: 'Escalón 2: Terapia Hipouricemiante Crónica (Indicaciones Específicas)',
+          primera_linea: 'Indicada si >= 2 crisis/año, presencia de tofos, urolitiasis o ERC etapa >= 3. Iniciar 2 a 4 semanas después de resuelta la crisis: Alopurinol 100 mg/día VO (50 mg/día si VFG < 30 mL/min), titulando de 100 mg cada 2-4 semanas hasta lograr uricemia < 6,0 mg/dL (< 5,0 mg/dL si gota tofácea).',
+          alternativa_alergia: 'Si hipersensibilidad cutánea a Alopurinol (suspender de inmediato por riesgo de SJS/DRESS), derivar a Reumatología para Febuxostat.',
+          farmacos_ids: [
+            { id: 'alopurinol', label: 'Alopurinol' }
+          ],
+          notas: 'No tratar hiperuricemia asintomática sin crisis ni daño orgánico. Evaluar cambio de Hidroclorotiazida por Losartán (efecto uricosúrico leve) si es hipertenso.'
+        },
+        {
+          nivel: 'Escalón 3: Profilaxis de Brotes al Iniciar Alopurinol',
+          primera_linea: 'Asociar Colchicina 0,5 mg/día VO (o AINE a dosis bajas si función renal normal) durante los primeros 3 a 6 meses de titulación del alopurinol para evitar crisis por movilización de cristales.',
+          alternativa_alergia: 'En ERC etapa 3b-4 donde colchicina y AINEs están restringidos, usar dosis bajas de Prednisona (5 mg/día) por tiempo acotado si ocurren brotes frecuentes.',
+          farmacos_ids: [
+            { id: 'colchicina', label: 'Colchicina 0,5 mg/día' },
+            { id: 'alopurinol', label: 'Alopurinol' }
+          ],
+          notas: 'Educar reducción de alcohol (especialmente cerveza), fructosa/bebidas azucaradas, vísceras y mariscos.'
+        }
+      ],
+      signos_alarma: 'Sospecha de artritis séptica (fiebre alta, compromiso general, articulación caliente con limitación extrema en paciente diabético/inmunosuprimido -> artrocentesis urgente) o exantema/fiebre tras iniciar Alopurinol (DRESS/SJS).'
+    },
+    {
+      id: 'artrosis-aps',
+      titulo: 'Artrosis (Osteoartritis de Rodilla y Cadera — GES / APS)',
+      especialidad: 'Reumatología / Dolor / APS',
+      criterios_estratificacion: 'Dolor articular mecánico que empeora con carga y mejora en reposo, rigidez matinal < 30 minutos y limitación funcional progresiva. Confirmación radiológica según guía GES en >= 55 años con artrosis leve-moderada de cadera/rodilla.',
+      escalones: [
+        {
+          nivel: 'Escalón 1: Base No Farmacológica + Terapia Tópica',
+          primera_linea: 'Baja de peso (>= 5-10% del peso corporal si sobrepeso/obesidad), fortalecimiento de cuádriceps/kinesioterapia motora y Diclofenaco gel tópico 1% aplicado 3-4 veces/día en rodillas o manos (primera elección farmacológica en >= 75 años o comorbilidad GI/CV/renal).',
+          alternativa_alergia: 'Órtesis de descarga/bastón en mano contralateral y calor local superficial.',
+          farmacos_ids: [
+            { id: 'diclofenaco-topico', label: 'Diclofenaco Gel Tópico' }
+          ],
+          notas: 'La kinesioterapia y baja de peso modifican la funcionalidad más que cualquier analgésico aislado.'
+        },
+        {
+          nivel: 'Escalón 2: Analgesia Oral Escalonada',
+          primera_linea: 'Paracetamol 1 g c/8 h VO (máx. 3 g/día en adulto mayor). Si dolor inflamatorio persistente: Celecoxib 200 mg/día o Naproxeno 500 mg c/12 h VO + Omeprazol 20 mg/día por ciclos cortos evaluando riesgo GI, renal y cardiovascular.',
+          alternativa_alergia: 'Evitar AINEs orales en ERC, insuficiencia cardíaca, HDA previa o anticoagulación; mantener analgesia tópica + paracetamol.',
+          farmacos_ids: [
+            { id: 'paracetamol', label: 'Paracetamol' },
+            { id: 'celecoxib', label: 'Celecoxib' },
+            { id: 'naproxeno', label: 'Naproxeno' },
+            { id: 'omeprazol', label: 'Omeprazol' }
+          ],
+          notas: 'Reevaluar periódicamente necesidad de AINE oral y suspender apenas ceda el brote doloroso.'
+        },
+        {
+          nivel: 'Escalón 3: Dolor Refractario / Criterios GES Endoprótesis',
+          primera_linea: 'Tramadol 37,5 mg / Paracetamol 325 mg (1 comprimido c/8-12 h VO por tiempo acotado vigilando caídas/mareos) y derivación a Traumatología para evaluación quirúrgica (endoprótesis total de cadera/rodilla GES si limitación severa y daño radiológico avanzado).',
+          alternativa_alergia: 'Evaluar infiltración articular con corticoide por médico capacitado en derrame sinovial doloroso refractario de rodilla.',
+          farmacos_ids: [
+            { id: 'tramadol-paracetamol', label: 'Tramadol / Paracetamol' },
+            { id: 'tramadol', label: 'Tramadol' }
+          ],
+          notas: 'No exceder dosis máxima diaria total de Paracetamol al combinar medicamentos.'
+        }
+      ],
+      signos_alarma: 'Monoartritis aguda febril con calor intenso y bloqueo articular (descartar artritis séptica -> Urgencia), déficit neurológico asociado en cadera/columna o trauma con incapacidad de carga.'
+    },
+    {
+      id: 'its-sindromico-aps',
+      titulo: 'Infecciones de Transmisión Sexual (ITS) — Manejo Sindrómico APS (Norma MINSAL)',
+      especialidad: 'Infectología / ITS / APS',
+      criterios_estratificacion: 'Abordaje sindrómico en box APS/UNACESS según Norma MINSAL: descargar uretral/cervicitis, úlcera genital/sífilis y flujo vaginal. Solicitar SIEMPRE en todo caso: serología VIH, VDRL/RPR y HBsAg (VHB), consejería y manejo/estudio obligatorio de parejas sexuales.',
+      escalones: [
+        {
+          nivel: 'Escalón 1: Uretritis / Cervicitis (Cobertura Dual Gonococo + Chlamydia)',
+          primera_linea: 'Ceftriaxona 500 mg IM dosis única + Azitromicina 1 g VO dosis única (o Doxiciclina 100 mg c/12 h VO por 7 días; evitar doxiciclina en embarazo).',
+          alternativa_alergia: 'Si alergia anafiláctica severa a cefalosporinas: Gentamicina 240 mg IM + Azitromicina 2 g VO (coordinar con UNACESS). Tratar siempre a pareja(s) de últimos 60 días y abstinencia x 7 días.',
+          farmacos_ids: [
+            { id: 'ceftriaxona', label: 'Ceftriaxona 500 mg IM' },
+            { id: 'azitromicina', label: 'Azitromicina 1 g' },
+            { id: 'doxiciclina', label: 'Doxiciclina 100 mg' }
+          ],
+          notas: 'Si hay dolor pélvico/fiebre/sensibilidad anexial en mujer, escalar a manejo de Enfermedad Inflamatoria Pélvica (EIP).'
+        },
+        {
+          nivel: 'Escalón 2: Sífilis Primaria, Secundaria o Latente Precoz (< 1 año)',
+          primera_linea: 'Penicilina Benzatina 2.400.000 UI IM dosis única (administrada como 1.200.000 UI en cada glúteo). En sífilis latente tardía (> 1 año o duración desconocida): 2.400.000 UI IM semanal por 3 semanas.',
+          alternativa_alergia: 'Si alergia a penicilina en NO embarazada: Doxiciclina 100 mg c/12 h VO por 14 días (28 días si latente tardía). En EMBARAZADA alérgica a penicilina: DERIVAR URGENTE para desensibilización (único esquema válido que previene sífilis congénita).',
+          farmacos_ids: [
+            { id: 'penicilina-benzatina', label: 'Penicilina Benzatina' },
+            { id: 'doxiciclina', label: 'Doxiciclina' }
+          ],
+          notas: 'Advertir reacción de Jarisch-Herxheimer (fiebre/mialgias en primeras 24 h, manejar con Paracetamol). Notificación ENO obligatoria y seguimiento VDRL/RPR.'
+        },
+        {
+          nivel: 'Escalón 3: Flujo Vaginal (Candidiasis vs. Vaginosis Bacteriana / Tricomoniasis)',
+          primera_linea: '• Vulvovaginitis Candidiásica: Clotrimazol 500 mg óvulo intravaginal dosis única (o 100 mg/noche x 6-7 días en embarazo) o Fluconazol 150 mg VO dosis única (evitar en embarazo).\n• Vaginosis Bacteriana / Tricomoniasis: Metronidazol 500 mg c/12 h VO por 7 días (o 2 g VO dosis única en tricomoniasis; tratar pareja en tricomoniasis, gonorrea, chlamydia y sífilis).',
+          alternativa_alergia: 'En vaginosis bacteriana durante el embarazo o intolerancia a metronidazol oral: Clindamicina óvulos/crema o esquema oral según indicación obstétrica.',
+          farmacos_ids: [
+            { id: 'clotrimazol', label: 'Clotrimazol' },
+            { id: 'fluconazol', label: 'Fluconazol' },
+            { id: 'metronidazol', label: 'Metronidazol' }
+          ],
+          notas: 'En toda consulta de ITS realizar consejería de uso de preservativo, tamizaje VIH/VDRL/VHB y citación de contactos.'
+        }
+      ],
+      signos_alarma: 'Dolor pélvico intenso, fiebre, signos peritoneales o masa anexial (EIP / absceso tuboovárico), sospecha de sífilis en gestante (manejo inmediato), neurosífilis/sífilis ocular (alteración visual/neurológica) o dolor escrotal agudo.'
+    },
+    {
+      id: 'anemia-ferropriva-aps',
+      titulo: 'Anemia Ferropriva del Adulto y Embarazada en APS',
+      especialidad: 'Endocrino / Metabólico / APS',
+      criterios_estratificacion: 'Diagnóstico OMS: Hb < 13 g/dL (hombre), < 12 g/dL (mujer no embarazada), < 11 g/dL (embarazada) + Ferritina < 30 ng/mL (< 100 ng/mL si inflamación crónica). SIEMPRE buscar la causa de pérdida (hemorragia digestiva o ginecológica/hipermenorrea, celiaquía).',
+      escalones: [
+        {
+          nivel: 'Escalón 1: Estudio Etiológico Inicial y Evaluación de Severidad',
+          primera_linea: 'Confirmar microcitosis/hipocromía (VCM/CHCM bajos), ferritina baja y reticulocitos. En hombres, mujeres postmenopáusicas y >= 45 años iniciar estudio digestivo bidireccional (ver Sangrado GI oculto); en edad fértil evaluar metrorragia/hipermenorrea.',
+          alternativa_alergia: 'Si Hb < 7-8 g/dL sintomática (disnea de reposo, angina, lipotimia): derivar a Urgencia para evaluación transfusional.',
+          farmacos_ids: [],
+          notas: 'No suplir hierro crónicamente sin investigar el origen de la ferropenia en adultos.'
+        },
+        {
+          nivel: 'Escalón 2: Reposición Oral Optimizada (Primera Línea APS)',
+          primera_linea: 'Sulfato Ferroso 200 mg (65 mg de hierro elemental) 1 comprimido DÍA POR MEDIO VO en ayunas con agua o jugo cítrico (vitamina C). El esquema día por medio reduce hepcidina, maximiza absorción fraccional y disminuye intolerancia GI. Mantener por 3 a 6 meses tras normalizar Hb para reponer depósitos de ferritina.',
+          alternativa_alergia: 'Separar al menos 2-4 horas de Levotiroxina, Tetraciclinas, Fluoroquinolonas, calcio, café, té y lácteos.',
+          farmacos_ids: [
+            { id: 'sulfato-ferroso', label: 'Sulfato Ferroso' }
+          ],
+          notas: 'Controlar hemograma/reticulocitos a las 3-4 semanas (esperar alza de Hb >= 1-2 g/dL en 4 semanas).'
+        },
+        {
+          nivel: 'Escalón 3: Intolerancia Oral o Falta de Respuesta (Hierro Parenteral)',
+          primera_linea: 'Cambiar a hierro polimaltosado/bisglicinato si intolerancia leve; si intolerancia severa, falta de respuesta tras adherencia confirmada, enfermedad inflamatoria intestinal, cirugía bariátrica/celiaquía, ERC o sangrado activo no controlado: derivar para hierro endovenoso (Hierro Sacarato / Carboximaltosa férrica).',
+          alternativa_alergia: 'En segundo/tercer trimestre de embarazo con anemia moderada refractaria a hierro oral, coordinar hierro EV con Obstetricia.',
+          farmacos_ids: [
+            { id: 'hierro-sacarato', label: 'Hierro Sacarato EV' },
+            { id: 'sulfato-ferroso', label: 'Sulfato Ferroso' }
+          ],
+          notas: 'Si falla el hierro oral, descartar mala adherencia, pérdida oculta activa, infección por H. pylori, enfermedad celíaca o talasemia menor.'
+        }
+      ],
+      signos_alarma: 'Hb < 7 g/dL o síntomas de hipoxia tisular/cardiovascular (angina, disnea de reposo, síncope), melena o hematoquezia activa, embarazo avanzado con anemia severa.'
     }
   ];
 
