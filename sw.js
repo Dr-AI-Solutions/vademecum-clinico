@@ -2,8 +2,8 @@
    Service Worker — Vademécum Clínico (GitHub Pages Offline-First)
    ========================================================================== */
 
-const CACHE_STATIC = 'vademecum-static-v10';
-const CACHE_DATA = 'vademecum-data-v10';
+const CACHE_STATIC = 'vademecum-static-v12';
+const CACHE_DATA = 'vademecum-data-v12';
 
 const STATIC_ASSETS = [
   './',
