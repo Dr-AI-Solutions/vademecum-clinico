@@ -147,7 +147,7 @@ const DEFAULT_ANAMNESIS_TEMPLATES = [
     id: 'control-adolescente-clap',
     titulo: 'Control Salud Integral Adolescente (10 a 19 años / Ficha CLAP)',
     categoria: 'Pediatría',
-    texto: 'CONTROL SALUD INTEGRAL ADOLESCENTE (10 A 19 AÑOS — FICHA CLAP)\nEdad: [ ] años | Escolaridad / Curso: [ ] | Acompañante inicial: [MADRE / PADRE / SOLO]\nEspacio de entrevista a solas y confidencialidad explicada: [SÍ (se aclaran límites legales de confidencialidad)]\n\nAntropometría y Signos Vitales:\n- Peso: [ ] kg | Talla: [ ] cm | IMC: [ ] (IMC/E: [Normal / Sobrepeso / Obesidad / Bajo peso]) | CC: [ ] cm\n- PA: [ ]/[ ] mmHg (Percentil PA para edad/talla: [< p90 Normal / >= p90 Elevada]) | FC: [ ] lpm\n\nTamizaje Psicosocial HEEADSSS:\n- H (Hogar y familia): [Convive con __; relación familiar funcional / conflictos / violencia]\n- E (Educación / trabajo / pares): [Asiste regular, buen rendimiento / repitencia / bullying]\n- E (Alimentación / imagen corporal): [4 comidas / actividad física __ h/sem / niega conductas restrictivas o purgativas]\n- A (Actividades, pantallas y RRSS): [Deportes / recreación / pantallas __ h/día / uso saludable de RRSS]\n- D (Drogas, alcohol, tabaco y vapeo): [NIEGA / DETALLAR sustancia y frecuencia]\n- S (Sexualidad, identidad, anticoncepción e ITS): [Sin inicio de actividad sexual / Activo con MAC: __ / consejería doble protección]\n- S (Suicidio, depresión, ánimo y sueño): [Ánimo estable, sueño __ h, sin ideación suicida ni autolesiones (PHQ-2 negativo)]\n- S (Seguridad, violencia y ciberacoso): [Niega violencia física/psicológica/pololeo, niega ciberacoso, uso de cinturón/casco]\n\nExamen Físico y Desarrollo Puberal:\n- Desarrollo puberal (Tanner): Mama/Genital [Tanner __] | Vello púbico [Tanner __] | Menarquia: [Edad __ años / aún no / N/A]\n- Piel y Tiroides: [Sin acantosis nigricans / acné leve; tiroides no palpable sin bocio]\n- Cardiopulmonar y Abdomen: [RR2TSS sin soplos, MP (+), abdomen blando indoloro]\n- Columna (Test de Adams): [Columna alineada, sin giba costal ni asimetría escapular]\n- Agudeza visual (Snellen) y salud bucal: [Normal / Derivado a oftalmología-odontología]\n\nInmunizaciones y Plan Preventivo:\n- Vacunas PNI: VPH (4° básico dosis única / 5° rezago) [Al día] | dTpa (1°/8° básico) [Al día]\n- Consejería en proyecto de vida, prevención de embarazo/ITS, salud mental, sueño (8-10 h) y actividad física.\n- Exámenes / Derivaciones: [No requiere / Perfil lipídico-glicemia si obesidad / Consejería salud sexual / Psicología].\n- Próximo control integral: en [1 AÑO / __ MESES].'
+    texto: 'CONTROL SALUD INTEGRAL ADOLESCENTE (10 A 19 AÑOS — FICHA CLAP)\nEdad: [ ] años | Escolaridad / Curso: [ ] | Acompañante inicial: [MADRE / PADRE / SOLO]\nEspacio de entrevista a solas y confidencialidad explicada: [SÍ (se aclaran límites legales de confidencialidad)]\n\nAntropometría y Signos Vitales:\n- Peso: [ ] kg | Talla: [ ] cm | IMC: [ ] (IMC/E: [Normal / Sobrepeso / Obesidad]) | CC: [ ] cm\n- PA: [ ]/[ ] mmHg (Percentil PA para edad/talla: [< p90 Normal / >= p90 Elevada]) | FC: [ ] lpm\n\nTamizaje Psicosocial HEADSSS:\n- H (Hogar y familia): [Convive con __; relación familiar funcional / conflictos / violencia]\n- E (Educación / rendimiento / pares): [Asiste regular, buen rendimiento / repitencia / bullying]\n- A (Alimentación, actividad física e imagen corporal): [4 comidas / actividad física __ h/sem / niega conductas restrictivas o purgativas]\n- D (Drogas, alcohol y tabaco / vapeo): [NIEGA / DETALLAR frecuencia]\n- S (Sexualidad, identidad, anticoncepción e ITS): [Sin inicio de actividad sexual / Activo con uso de MAC: __ / consejería doble protección]\n- S (Suicidio, ánimo, sueño y uso de pantallas/RRSS): [Ánimo estable, sin ideación suicida ni autolesiones; pantallas __ h/día]\n\nExamen Físico y Desarrollo Puberal:\n- Desarrollo puberal (Escala de Tanner): Mama/Genital [Tanner __] | Vello púbico [Tanner __] | Menarquia: [Edad __ años / aún no]\n- Piel / Tiroides: [Sin acantosis nigricans / acné leve; tiroides no palpable sin bocio]\n- Cardiopulmonar y Abdomen: [RR2TSS sin soplos, MP (+), abdomen blando indoloro]\n- Columna (Test de Adams): [Columna alineada, sin giba costal ni asimetría escapular]\n- Agudeza visual (Snellen) y salud bucal: [Normal / Derivado]\n\nInmunizaciones y Plan Preventivo:\n- Vacunas PNI: VPH (4°/5° básico) [Al día] | dTpa (1°/8° básico) [Al día]\n- Consejería en proyecto de vida, prevención de embarazo/ITS, salud mental, sueño (8-10 h) y actividad física.\n- Exámenes / Derivaciones: [No requiere / Perfil lipídico-glicemia si obesidad / Consejería salud sexual / Psicología].\n- Próximo control integral: en [1 AÑO / __ MESES].'
   },
   {
     id: 'control-prenatal-aps',
@@ -3050,6 +3050,73 @@ function openTemplateModal(templateId = null) {
   openModal('templateModal');
 }
 
+function extractQuickFillContext(text, start, end) {
+  // Respetar estrictamente los saltos de línea (\n)
+  const lineStart = text.lastIndexOf('\n', start - 1) + 1;
+  const lineBefore = text.slice(lineStart, start);
+
+  // Separar por delimitadores principales dentro de la misma línea (|, ;, ->, —, guión con espacios)
+  const parts = lineBefore.split(/\s*(?:\||;|->|—)\s*|\s+-\s+/);
+  let clause = parts.length > 0 ? parts[parts.length - 1] : lineBefore;
+
+  // Si hubo otro [...] previo en el mismo segmento, extraer solo la subetiqueta correspondiente
+  if (clause.includes(']')) {
+    const lastClose = clause.lastIndexOf(']');
+    let tail = clause.slice(lastClose + 1);
+    if (tail.includes('(')) {
+      const parenTail = tail.slice(tail.lastIndexOf('(') + 1);
+      if (parenTail.trim()) tail = parenTail;
+    }
+    let tailClean = tail.replace(/^[\s)\],+·]+/, '');
+    if (tailClean.includes(',')) {
+      const commaParts = tailClean.split(/\s*,\s*/);
+      tailClean = (commaParts[commaParts.length - 1] || '').trim();
+    }
+    if (tailClean.includes(':')) {
+      clause = tailClean;
+    } else if (tailClean === '/' || tailClean === '-' || tailClean === '') {
+      const firstOpen = clause.indexOf('[');
+      const prefixRaw = firstOpen >= 0 ? clause.slice(0, firstOpen) : clause;
+      const prefixClean = prefixRaw.replace(/^[\-•*\s]+/, '').trim();
+      clause = tailClean ? `${prefixClean} ${tailClean}`.trim() : prefixClean;
+    } else if (/^[A-ZÁÉÍÓÚÑ]+$/.test(tailClean)) {
+      const firstOpen = clause.indexOf('[');
+      const prefixPart = firstOpen >= 0 ? clause.slice(0, firstOpen).trim() : '';
+      clause = prefixPart.endsWith('G') ? `Fórmula Obstétrica (${tailClean}):` : tailClean;
+    } else {
+      clause = tailClean;
+    }
+  }
+
+  // Limpiar viñetas (- , • , * , numeración) y espacios múltiples al inicio
+  let before = clause
+    .replace(/^[\s\-•*]+/, '')
+    .replace(/^\d+[.)]\s+/, '')
+    .replace(/^[,()\s]+/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // Sufijo/unidad corta en la misma línea sin cruzar \n ni otros delimitadores
+  const nextNewline = text.indexOf('\n', end);
+  const lineEnd = nextNewline === -1 ? text.length : nextNewline;
+  const lineAfter = text.slice(end, lineEnd);
+  const stopIdx = lineAfter.search(/\[|\||;|->|—|\(/);
+  let after = (stopIdx >= 0 ? lineAfter.slice(0, stopIdx) : lineAfter)
+    .replace(/\s+/g, ' ')
+    .replace(/[)\s]+$/, '')
+    .trim();
+
+  if (after === '.') {
+    after = '';
+  } else if (after.length > 22) {
+    const cut = after.slice(0, 22);
+    const lastSpace = cut.lastIndexOf(' ');
+    after = lastSpace > 0 ? cut.slice(0, lastSpace).replace(/[.,;:]+$/, '') : '';
+  }
+
+  return { before, after };
+}
+
 function openQuickFillModal(templateId) {
   const tpl = state.data.anamnesis.find((t) => t.id === templateId);
   if (!tpl) return;
@@ -3063,8 +3130,7 @@ function openQuickFillModal(templateId) {
   while ((match = regex.exec(text)) !== null) {
     const start = match.index;
     const end = start + match[0].length;
-    const before = text.slice(Math.max(0, start - 26), start).replace(/\n/g, ' ');
-    const after = text.slice(end, Math.min(text.length, end + 26)).replace(/\n/g, ' ');
+    const { before, after } = extractQuickFillContext(text, start, end);
     tokens.push({
       index: idx++,
       start,
@@ -3099,12 +3165,12 @@ function openQuickFillModal(templateId) {
 
   fieldsList.innerHTML = tokens.map((tok) => `
     <div class="quickfill-item">
-      <div class="quickfill-context">
-        <span>${escapeHtml(tok.before)}</span>
+      <label class="quickfill-context" for="quickfillInput-${tok.index}">
+        ${tok.before ? `<span>${escapeHtml(tok.before)}</span>` : ''}
         <strong>${escapeHtml(tok.raw)}</strong>
-        <span>${escapeHtml(tok.after)}</span>
-      </div>
-      <input type="text" class="quickfill-input" data-tok-idx="${tok.index}"
+        ${tok.after ? `<span>${escapeHtml(tok.after)}</span>` : ''}
+      </label>
+      <input type="text" id="quickfillInput-${tok.index}" class="quickfill-input" data-tok-idx="${tok.index}"
         placeholder="${escapeHtml(tok.inner || 'Valor...')}">
     </div>
   `).join('');
