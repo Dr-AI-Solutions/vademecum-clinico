@@ -2058,6 +2058,7 @@ input[type="search"]::-webkit-search-results-decoration {
   flex-direction: column;
   gap: 8px;
   min-height: 0;
+  min-width: 0;
 }
 
 .quickfill-col-header {
@@ -2084,11 +2085,19 @@ input[type="search"]::-webkit-search-results-decoration {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
 }
 
 .quickfill-context {
-  font-size: 0.78rem;
-  color: var(--text-muted);
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
   line-height: 1.35;
 }
 

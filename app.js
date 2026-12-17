@@ -3050,71 +3050,39 @@ function openTemplateModal(templateId = null) {
   openModal('templateModal');
 }
 
-function extractQuickFillContext(text, start, end) {
-  // Respetar estrictamente los saltos de línea (\n)
-  const lineStart = text.lastIndexOf('\n', start - 1) + 1;
-  const lineBefore = text.slice(lineStart, start);
+function extractQuickFillLabel(texto, matchIndex, inner) {
+  const lineStart = texto.lastIndexOf('\n', matchIndex - 1) + 1;
 
-  // Separar por delimitadores principales dentro de la misma línea (|, ;, ->, —, guión con espacios)
-  const parts = lineBefore.split(/\s*(?:\||;|->|—)\s*|\s+-\s+/);
-  let clause = parts.length > 0 ? parts[parts.length - 1] : lineBefore;
+  // Solo el texto de ESA misma línea antes del corchete actual
+  let beforeInLine = texto.slice(lineStart, matchIndex);
 
-  // Si hubo otro [...] previo en el mismo segmento, extraer solo la subetiqueta correspondiente
-  if (clause.includes(']')) {
-    const lastClose = clause.lastIndexOf(']');
-    let tail = clause.slice(lastClose + 1);
-    if (tail.includes('(')) {
-      const parenTail = tail.slice(tail.lastIndexOf('(') + 1);
-      if (parenTail.trim()) tail = parenTail;
-    }
-    let tailClean = tail.replace(/^[\s)\],+·]+/, '');
-    if (tailClean.includes(',')) {
-      const commaParts = tailClean.split(/\s*,\s*/);
-      tailClean = (commaParts[commaParts.length - 1] || '').trim();
-    }
-    if (tailClean.includes(':')) {
-      clause = tailClean;
-    } else if (tailClean === '/' || tailClean === '-' || tailClean === '') {
-      const firstOpen = clause.indexOf('[');
-      const prefixRaw = firstOpen >= 0 ? clause.slice(0, firstOpen) : clause;
-      const prefixClean = prefixRaw.replace(/^[\-•*\s]+/, '').trim();
-      clause = tailClean ? `${prefixClean} ${tailClean}`.trim() : prefixClean;
-    } else if (/^[A-ZÁÉÍÓÚÑ]+$/.test(tailClean)) {
-      const firstOpen = clause.indexOf('[');
-      const prefixPart = firstOpen >= 0 ? clause.slice(0, firstOpen).trim() : '';
-      clause = prefixPart.endsWith('G') ? `Fórmula Obstétrica (${tailClean}):` : tailClean;
+  // Si hay varios campos en la misma línea separados por "|" o ";", quedarse solo con el último segmento
+  if (beforeInLine.includes('|')) {
+    beforeInLine = beforeInLine.split('|').pop();
+  } else if (beforeInLine.includes(';')) {
+    beforeInLine = beforeInLine.split(';').pop();
+  }
+
+  // Si contiene otro [...] previo en la misma línea, eliminar corchetes previos o cortar desde el último "(" / "]"
+  if (beforeInLine.includes('[')) {
+    const afterPrev = beforeInLine.slice(beforeInLine.lastIndexOf(']') + 1);
+    if (afterPrev.includes('(')) {
+      beforeInLine = afterPrev.slice(afterPrev.lastIndexOf('(') + 1);
+    } else if (afterPrev.replace(/[\s/().,-]+/g, '').length > 0) {
+      beforeInLine = afterPrev;
     } else {
-      clause = tailClean;
+      beforeInLine = beforeInLine.replace(/\[[^\]]*\]/g, ' ');
     }
   }
 
-  // Limpiar viñetas (- , • , * , numeración) y espacios múltiples al inicio
-  let before = clause
-    .replace(/^[\s\-•*]+/, '')
-    .replace(/^\d+[.)]\s+/, '')
-    .replace(/^[,()\s]+/, '')
+  // Limpiar guiones de lista, viñetas y espacios extras al inicio/final (SIN cortar palabras con .slice())
+  const label = beforeInLine
+    .replace(/^\s*[-•*]\s*/, '')
+    .replace(/^\s*[:.,()]\s*/, '')
     .replace(/\s+/g, ' ')
     .trim();
 
-  // Sufijo/unidad corta en la misma línea sin cruzar \n ni otros delimitadores
-  const nextNewline = text.indexOf('\n', end);
-  const lineEnd = nextNewline === -1 ? text.length : nextNewline;
-  const lineAfter = text.slice(end, lineEnd);
-  const stopIdx = lineAfter.search(/\[|\||;|->|—|\(/);
-  let after = (stopIdx >= 0 ? lineAfter.slice(0, stopIdx) : lineAfter)
-    .replace(/\s+/g, ' ')
-    .replace(/[)\s]+$/, '')
-    .trim();
-
-  if (after === '.') {
-    after = '';
-  } else if (after.length > 22) {
-    const cut = after.slice(0, 22);
-    const lastSpace = cut.lastIndexOf(' ');
-    after = lastSpace > 0 ? cut.slice(0, lastSpace).replace(/[.,;:]+$/, '') : '';
-  }
-
-  return { before, after };
+  return label || inner || 'Campo';
 }
 
 function openQuickFillModal(templateId) {
@@ -3130,15 +3098,15 @@ function openQuickFillModal(templateId) {
   while ((match = regex.exec(text)) !== null) {
     const start = match.index;
     const end = start + match[0].length;
-    const { before, after } = extractQuickFillContext(text, start, end);
+    const inner = match[1].trim();
+    const label = extractQuickFillLabel(text, start, inner);
     tokens.push({
       index: idx++,
       start,
       end,
       raw: match[0],
-      inner: match[1].trim(),
-      before,
-      after,
+      inner,
+      label,
       value: ''
     });
   }
@@ -3165,11 +3133,7 @@ function openQuickFillModal(templateId) {
 
   fieldsList.innerHTML = tokens.map((tok) => `
     <div class="quickfill-item">
-      <label class="quickfill-context" for="quickfillInput-${tok.index}">
-        ${tok.before ? `<span>${escapeHtml(tok.before)}</span>` : ''}
-        <strong>${escapeHtml(tok.raw)}</strong>
-        ${tok.after ? `<span>${escapeHtml(tok.after)}</span>` : ''}
-      </label>
+      <label class="quickfill-context" for="quickfillInput-${tok.index}">${escapeHtml(tok.label)}</label>
       <input type="text" id="quickfillInput-${tok.index}" class="quickfill-input" data-tok-idx="${tok.index}"
         placeholder="${escapeHtml(tok.inner || 'Valor...')}">
     </div>
