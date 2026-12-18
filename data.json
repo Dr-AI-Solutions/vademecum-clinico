@@ -226,17 +226,18 @@
       "id": "desloratadina",
       "principio_activo": "Desloratadina",
       "generic_en": "desloratadine",
-      "categoria": "Antihistamínico H1 (2ª gen)",
+      "categoria": "Antihistamínico H1 (2ª gen — No sedante)",
       "patologias": [
         "Rinitis alérgica",
         "Urticaria",
-        "Cuadro respiratorio alto",
-        "Prurito"
+        "Prurito",
+        "Dermatitis atópica",
+        "Reacción alérgica"
       ],
-      "indicaciones": "Alivio sintomático de rinitis alérgica y urticaria sin sedación significativa.",
-      "posologia_adulto": "5 mg cada 24 horas VO (en cuadros agudos puede usarse cada 12-24 h según criterio clínico).",
-      "posologia_pediatrica_texto": "1-5 años: 1,25 mg (2,5 mL) c/24 h | 6-11 años: 2,5 mg (5 mL) c/24 h | ≥ 12 años: 5 mg c/24 h.",
-      "observaciones": "No produce somnolencia relevante en dosis habituales.",
+      "indicaciones": "Metabolito activo de loratadina para alivio de rinitis alérgica y urticaria sin sedación significativa.",
+      "posologia_adulto": "Adulto y >= 12 años: 5 mg cada 24 horas VO (en urticaria crónica refractaria puede escalarse bajo supervisión médica).",
+      "posologia_pediatrica_texto": "6-11 meses: 1 mg (2 mL jarabe 0,5 mg/mL) c/24 h | 1-5 años: 1,25 mg (2,5 mL) c/24 h | 6-11 años: 2,5 mg (5 mL) c/24 h | >= 12 años: 5 mg c/24 h.",
+      "observaciones": "Uso preferencial: Rinitis alérgica con congestión nasal leve y urticaria; mínimo efecto sedante y apta desde los 6 meses en solución oral.",
       "calc_pediatrica": null
     },
     {
@@ -796,18 +797,37 @@
       "id": "clorfenamina",
       "principio_activo": "Clorfenamina Maleato",
       "generic_en": "chlorpheniramine",
-      "categoria": "Antihistamínico H1 (1ª gen - Urgencia)",
+      "categoria": "Antihistamínico H1 (1ª gen — Sedante / Urgencia)",
       "patologias": [
-        "Urticaria aguda",
         "Reacción alérgica",
-        "Anafilaxia (coadyuvante)",
-        "Prurito agudo"
+        "Urticaria",
+        "Prurito",
+        "Dermatitis atópica",
+        "Rinitis alérgica"
       ],
-      "indicaciones": "Antihistamínico parenteral u oral para reacciones alérgicas agudas en polichoque.",
-      "posologia_adulto": "Urgencia: 10 mg EV lento o IM dosis única. Ambulatorio: 4 mg cada 6-8 horas VO por 3-5 días.",
-      "posologia_pediatrica_texto": "0,35 mg/kg/día dividido cada 6-8 horas VO/IM/EV (o 0,1 mg/kg/dosis).",
-      "observaciones": "Produce sedación marcada y efecto anticolinérgico. En anafilaxia es segunda línea después de adrenalina.",
-      "calc_pediatrica": null
+      "indicaciones": "Antihistamínico H1 sedante parenteral u oral para reacciones alérgicas agudas en urgencia.",
+      "posologia_adulto": "Ambulatorio: 4 mg cada 6-8 horas VO (máx. 24 mg/día). Urgencia: 10 mg EV lento o IM dosis única (coadyuvante; NUNCA reemplaza a adrenalina en anafilaxia).",
+      "posologia_pediatrica_texto": "0,35 mg/kg/día dividido cada 6-8 horas VO/IM/EV (jarabe 2 mg/5 mL; máx. 12 mg/día en niños).",
+      "observaciones": "Uso preferencial: Reacciones alérgicas agudas en box/urgencia y prurito nocturno ocasional (evitar en adulto mayor por efecto anticolinérgico, caídas, retención urinaria y delirium).",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 0.35,
+        "dosis_max_mg_kg": 0.35,
+        "dosis_max_absoluta_mg": 24,
+        "frecuencias_horas": [
+          6,
+          8
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Jarabe 2 mg/5 mL",
+            "mg": 2,
+            "ml": 5,
+            "es_gotas": false,
+            "gotas_por_ml": 20
+          }
+        ]
+      }
     },
     {
       "id": "ketoprofeno",
@@ -1460,17 +1480,38 @@
       "id": "hidroxicina",
       "principio_activo": "Hidroxicina",
       "generic_en": "hydroxyzine",
-      "categoria": "Dermatología / Alergia (Antihistamínico sedante)",
+      "categoria": "Antihistamínico H1 (1ª gen — Sedante nocturno)",
       "patologias": [
         "Dermatitis atópica",
-        "Prurito nocturno",
-        "Urticaria"
+        "Prurito",
+        "Urticaria",
+        "Reacción alérgica",
+        "Rinitis alérgica"
       ],
-      "indicaciones": "Antihistamínico H1 de primera generación útil a corto plazo para prurito nocturno intenso que interrumpe el sueño.",
-      "posologia_adulto": "25 mg cada 8-24 horas VO (preferir dosis única nocturna de 25 mg para minimizar somnolencia diurna).",
-      "posologia_pediatrica_texto": "1 a 2 mg/kg/día dividido cada 6-8 horas VO o dosis nocturna 0,5-1 mg/kg (máx. 25-50 mg/día).",
-      "observaciones": "Precaución por riesgo de prolongación de QT a dosis altas (máx. 100 mg/día en adultos, evitar en adulto mayor o junto a fármacos que prolonguen QT).",
-      "calc_pediatrica": null
+      "indicaciones": "Antihistamínico H1 sedante de primera generación con potente efecto antipruriginoso y ansiolítico leve.",
+      "posologia_adulto": "25 mg cada 6-8 horas VO (uso habitual 25 a 50 mg en dosis única nocturna; máx. 100 mg/día).",
+      "posologia_pediatrica_texto": "1 a 2 mg/kg/día dividido cada 6-8 horas VO (jarabe 10 mg/5 mL) o dosis única nocturna 0,5-1 mg/kg.",
+      "observaciones": "Uso preferencial: Prurito nocturno severo en dermatitis atópica o urticaria aguda que interrumpe el sueño (advertir sedación; precaución con QT prolongado, evitar en adulto mayor o junto a macrólidos/ondansetrón/azoles).",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 1,
+        "dosis_max_mg_kg": 2,
+        "dosis_max_absoluta_mg": 100,
+        "frecuencias_horas": [
+          8,
+          6,
+          24
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Jarabe 10 mg/5 mL",
+            "mg": 10,
+            "ml": 5,
+            "es_gotas": false,
+            "gotas_por_ml": 20
+          }
+        ]
+      }
     },
     {
       "id": "hidrocortisona-topica",
@@ -2181,6 +2222,152 @@
       "posologia_pediatrica_texto": "Manejo especialista hospitalario: 1-3 mg/kg/dosis EV según déficit.",
       "observaciones": "Administrar bajo supervisión con equipo de emergencia disponible por raro riesgo de reacción de hipersensibilidad o hipotensión; evitar extravasación (tatuaje cutáneo).",
       "calc_pediatrica": null
+    },
+    {
+      "id": "loratadina",
+      "principio_activo": "Loratadina",
+      "generic_en": "loratadine",
+      "categoria": "Antihistamínico H1 (2ª gen — No sedante)",
+      "patologias": [
+        "Rinitis alérgica",
+        "Urticaria",
+        "Prurito",
+        "Dermatitis atópica",
+        "Reacción alérgica"
+      ],
+      "indicaciones": "Antihistamínico H1 de segunda generación no sedante de primera línea en canasta APS.",
+      "posologia_adulto": "Adulto y >= 30 kg: 10 mg cada 24 horas VO.",
+      "posologia_pediatrica_texto": "2-5 años o < 30 kg: 5 mg (5 mL de jarabe 5 mg/5 mL) cada 24 horas VO; >= 30 kg: 10 mg cada 24 horas VO.",
+      "observaciones": "Uso preferencial: Rinitis alérgica estacional/perenne y urticaria leve en niños y adultos; bajo costo y amplia disponibilidad en canasta APS. Inicio de acción en 1-3 h, efecto 24 h.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "cetirizina",
+      "principio_activo": "Cetirizina",
+      "generic_en": "cetirizine",
+      "categoria": "Antihistamínico H1 (2ª gen — Alta potencia)",
+      "patologias": [
+        "Urticaria",
+        "Prurito",
+        "Rinitis alérgica",
+        "Dermatitis atópica",
+        "Reacción alérgica"
+      ],
+      "indicaciones": "Antihistamínico H1 de segunda generación de acción rápida y alta potencia antipruriginosa.",
+      "posologia_adulto": "Adulto y >= 12 años: 10 mg cada 24 horas VO (preferir en la noche si produce leve somnolencia; ajustar a 5 mg/día si VFG < 50 mL/min).",
+      "posologia_pediatrica_texto": "6-11 años: 5 a 10 mg/día VO | 2-5 años: 2,5 mg c/12 h o 5 mg/día | 6-23 meses: 2,5 mg/día (gotas 10 mg/mL = 20 gotas -> 5 gotas; jarabe 5 mg/5 mL).",
+      "observaciones": "Uso preferencial: Urticaria aguda/crónica y prurito alérgico intenso (inicio rápido y mayor potencia antiinflamatoria/antipruriginosa que loratadina). Puede causar somnolencia leve en ~10% de pacientes.",
+      "calc_pediatrica": {
+        "tipo": "por_dia",
+        "dosis_min_mg_kg": 0.25,
+        "dosis_max_mg_kg": 0.25,
+        "dosis_max_absoluta_mg": 10,
+        "frecuencias_horas": [
+          24,
+          12
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Gotas 10 mg/mL (1 mL = 20 gotas)",
+            "mg": 10,
+            "ml": 1,
+            "es_gotas": true,
+            "gotas_por_ml": 20
+          },
+          {
+            "nombre": "Jarabe 5 mg/5 mL",
+            "mg": 5,
+            "ml": 5,
+            "es_gotas": false,
+            "gotas_por_ml": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "levocetirizina",
+      "principio_activo": "Levocetirizina",
+      "generic_en": "levocetirizine",
+      "categoria": "Antihistamínico H1 (2ª gen — Enantiómero activo)",
+      "patologias": [
+        "Rinitis alérgica",
+        "Urticaria",
+        "Prurito",
+        "Dermatitis atópica",
+        "Reacción alérgica"
+      ],
+      "indicaciones": "Enantiómero R activo de cetirizina con alta afinidad H1 y menor tasa de sedación.",
+      "posologia_adulto": "Adulto y >= 12 años: 5 mg cada 24 horas VO (administrar preferentemente en la noche). Ajustar en ERC (5 mg c/48 h si VFG 30-49; c/72 h si VFG 10-29; contraindicada si VFG < 10 mL/min).",
+      "posologia_pediatrica_texto": "6-11 años: 2,5 mg/día VO | 2-5 años: 1,25 mg c/12 h VO | 6-23 meses: 1,25 mg/día VO.",
+      "observaciones": "Uso preferencial: Rinitis alérgica persistente y urticaria crónica refractaria a loratadina/desloratadina; menor sedación que cetirizina. Ajustar obligatoriamente en enfermedad renal crónica.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "fexofenadina",
+      "principio_activo": "Fexofenadina",
+      "generic_en": "fexofenadine",
+      "categoria": "Antihistamínico H1 (2ª gen — Cero sedación)",
+      "patologias": [
+        "Rinitis alérgica",
+        "Urticaria",
+        "Prurito",
+        "Dermatitis atópica",
+        "Reacción alérgica"
+      ],
+      "indicaciones": "Antihistamínico H1 de segunda generación que no atraviesa la barrera hematoencefálica.",
+      "posologia_adulto": "Adulto y >= 12 años: 120 mg/día VO (rinitis alérgica) o 180 mg/día VO (urticaria crónica/aguda). Tomar con agua (evitar jugos de frutas cítricas/manzana que reducen su absorción).",
+      "posologia_pediatrica_texto": "6-11 años: 30 mg cada 12 horas VO | 2-5 años: 30 mg cada 12 horas VO (suspensión oral 30 mg/5 mL).",
+      "observaciones": "Uso preferencial: Pacientes que requieren cero sedación (conductores, operadores de maquinaria, estudiantes) o urticaria crónica. No tomar con jugo de naranja/pomelo/manzana ni antiácidos con Al/Mg.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "bilastina",
+      "principio_activo": "Bilastina",
+      "generic_en": "bilastine",
+      "categoria": "Antihistamínico H1 (2ª gen — Última línea)",
+      "patologias": [
+        "Urticaria",
+        "Rinitis alérgica",
+        "Prurito",
+        "Dermatitis atópica",
+        "Reacción alérgica"
+      ],
+      "indicaciones": "Antihistamínico H1 altamente selectivo, sin metabolismo hepático y mínima penetración al SNC.",
+      "posologia_adulto": "Adulto y >= 12 años: 20 mg cada 24 horas VO en ayunas (1 hora antes o 2 horas después de comidas o jugos de frutas).",
+      "posologia_pediatrica_texto": "6-11 años (>= 20 kg): 10 mg cada 24 horas VO (comprimido bucodispersable o solución 2,5 mg/mL = 4 mL).",
+      "observaciones": "Uso preferencial: Urticaria crónica espontánea y rinitis alérgica en pacientes con intolerancia o somnolencia a otros antihistamínicos. Los alimentos y jugos reducen su absorción en ~30%.",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "mometasona-nasal",
+      "principio_activo": "Mometasona Furoato (Spray Nasal)",
+      "generic_en": "mometasone",
+      "categoria": "ORL / Respiratorio (Corticoide intranasal)",
+      "patologias": [
+        "Rinitis alérgica",
+        "Rinosinusitis crónica",
+        "Pólipos nasales"
+      ],
+      "indicaciones": "Corticoide intranasal de primera línea para rinitis alérgica persistente moderada-severa con congestión nasal.",
+      "posologia_adulto": "Adulto y >= 12 años: 2 puff (100 mcg) en cada fosa nasal cada 24 horas (200 mcg/día total); mantención 1 puff por fosa/día.",
+      "posologia_pediatrica_texto": "2-11 años: 1 puff (50 mcg) en cada fosa nasal cada 24 horas (100 mcg/día total).",
+      "observaciones": "Uso preferencial: Congestión nasal y síntomas persistentes de rinitis alérgica que no responden completamente a antihistamínicos orales. Apuntar boquilla hacia pared lateral externa nasal (evitar tabique).",
+      "calc_pediatrica": null
+    },
+    {
+      "id": "fluticasona-nasal",
+      "principio_activo": "Fluticasona Propionato / Furoato (Spray Nasal)",
+      "generic_en": "fluticasone",
+      "categoria": "ORL / Respiratorio (Corticoide intranasal)",
+      "patologias": [
+        "Rinitis alérgica",
+        "Rinosinusitis"
+      ],
+      "indicaciones": "Corticoide tópico intranasal de baja biodisponibilidad sistémica para control de rinitis alérgica moderada-severa.",
+      "posologia_adulto": "Propionato 50 mcg/puff: 2 puff en cada fosa nasal cada 24 h (máx. 2 puff c/12 h). Mantención: 1 puff/fosa al día.",
+      "posologia_pediatrica_texto": "4-11 años: 1 puff (50 mcg) en cada fosa nasal cada 24 horas.",
+      "observaciones": "Uso preferencial: Rinitis alérgica persistente con predominio de obstrucción nasal y rinorrea; efecto máximo se alcanza tras 1-2 semanas de uso continuo.",
+      "calc_pediatrica": null
     }
   ],
   "anamnesis": [
@@ -2290,7 +2477,8 @@
       "id": "control-adolescente-clap",
       "titulo": "Control Salud Integral Adolescente (10 a 19 años / Ficha CLAP)",
       "categoria": "Pediatría",
-      "texto": "CONTROL SALUD INTEGRAL ADOLESCENTE (10 A 19 AÑOS — FICHA CLAP)\nEdad: [ ] años | Escolaridad / Curso: [ ] | Acompañante inicial: [MADRE / PADRE / SOLO]\nEspacio de entrevista a solas y confidencialidad explicada: [SÍ (se aclaran límites legales de confidencialidad)]\n\nAntropometría y Signos Vitales:\n- Peso: [ ] kg | Talla: [ ] cm | IMC: [ ] (IMC/E: [Normal / Sobrepeso / Obesidad / Bajo peso]) | CC: [ ] cm\n- PA: [ ]/[ ] mmHg (Percentil PA para edad/talla: [< p90 Normal / >= p90 Elevada]) | FC: [ ] lpm\n\nTamizaje Psicosocial HEEADSSS:\n- H (Hogar y familia): [Convive con __; relación familiar funcional / conflictos / violencia]\n- E (Educación / trabajo / pares): [Asiste regular, buen rendimiento / repitencia / bullying]\n- E (Alimentación / imagen corporal): [4 comidas / actividad física __ h/sem / niega conductas restrictivas o purgativas]\n- A (Actividades, pantallas y RRSS): [Deportes / recreación / pantallas __ h/día / uso saludable de RRSS]\n- D (Drogas, alcohol, tabaco y vapeo): [NIEGA / DETALLAR sustancia y frecuencia]\n- S (Sexualidad, identidad, anticoncepción e ITS): [Sin inicio de actividad sexual / Activo con MAC: __ / consejería doble protección]\n- S (Suicidio, depresión, ánimo y sueño): [Ánimo estable, sueño __ h, sin ideación suicida ni autolesiones (PHQ-2 negativo)]\n- S (Seguridad, violencia y ciberacoso): [Niega violencia física/psicológica/pololeo, niega ciberacoso, uso de cinturón/casco]\n\nExamen Físico y Desarrollo Puberal:\n- Desarrollo puberal (Tanner): Mama/Genital [Tanner __] | Vello púbico [Tanner __] | Menarquia: [Edad __ años / aún no / N/A]\n- Piel y Tiroides: [Sin acantosis nigricans / acné leve; tiroides no palpable sin bocio]\n- Cardiopulmonar y Abdomen: [RR2TSS sin soplos, MP (+), abdomen blando indoloro]\n- Columna (Test de Adams): [Columna alineada, sin giba costal ni asimetría escapular]\n- Agudeza visual (Snellen) y salud bucal: [Normal / Derivado a oftalmología-odontología]\n\nInmunizaciones y Plan Preventivo:\n- Vacunas PNI: VPH (4° básico dosis única / 5° rezago) [Al día] | dTpa (1°/8° básico) [Al día]\n- Consejería en proyecto de vida, prevención de embarazo/ITS, salud mental, sueño (8-10 h) y actividad física.\n- Exámenes / Derivaciones: [No requiere / Perfil lipídico-glicemia si obesidad / Consejería salud sexual / Psicología].\n- Próximo control integral: en [1 AÑO / __ MESES]."    },
+      "texto": "CONTROL SALUD INTEGRAL ADOLESCENTE (10 A 19 AÑOS — FICHA CLAP)\nEdad: [ ] años | Escolaridad / Curso: [ ] | Acompañante inicial: [MADRE / PADRE / SOLO]\nEspacio de entrevista a solas y confidencialidad explicada: [SÍ (se aclaran límites legales de confidencialidad)]\n\nAntropometría y Signos Vitales:\n- Peso: [ ] kg | Talla: [ ] cm | IMC: [ ] (IMC/E: [Normal / Sobrepeso / Obesidad]) | CC: [ ] cm\n- PA: [ ]/[ ] mmHg (Percentil PA para edad/talla: [< p90 Normal / >= p90 Elevada]) | FC: [ ] lpm\n\nTamizaje Psicosocial HEADSSS:\n- H (Hogar y familia): [Convive con __; relación familiar funcional / conflictos / violencia]\n- E (Educación / rendimiento / pares): [Asiste regular, buen rendimiento / repitencia / bullying]\n- A (Alimentación, actividad física e imagen corporal): [4 comidas / actividad física __ h/sem / niega conductas restrictivas o purgativas]\n- D (Drogas, alcohol y tabaco / vapeo): [NIEGA / DETALLAR frecuencia]\n- S (Sexualidad, identidad, anticoncepción e ITS): [Sin inicio de actividad sexual / Activo con uso de MAC: __ / consejería doble protección]\n- S (Suicidio, ánimo, sueño y uso de pantallas/RRSS): [Ánimo estable, sin ideación suicida ni autolesiones; pantallas __ h/día]\n\nExamen Físico y Desarrollo Puberal:\n- Desarrollo puberal (Escala de Tanner): Mama/Genital [Tanner __] | Vello púbico [Tanner __] | Menarquia: [Edad __ años / aún no]\n- Piel / Tiroides: [Sin acantosis nigricans / acné leve; tiroides no palpable sin bocio]\n- Cardiopulmonar y Abdomen: [RR2TSS sin soplos, MP (+), abdomen blando indoloro]\n- Columna (Test de Adams): [Columna alineada, sin giba costal ni asimetría escapular]\n- Agudeza visual (Snellen) y salud bucal: [Normal / Derivado]\n\nInmunizaciones y Plan Preventivo:\n- Vacunas PNI: VPH (4°/5° básico) [Al día] | dTpa (1°/8° básico) [Al día]\n- Consejería en proyecto de vida, prevención de embarazo/ITS, salud mental, sueño (8-10 h) y actividad física.\n- Exámenes / Derivaciones: [No requiere / Perfil lipídico-glicemia si obesidad / Consejería salud sexual / Psicología].\n- Próximo control integral: en [1 AÑO / __ MESES]."
+    },
     {
       "id": "control-prenatal-aps",
       "titulo": "Control Prenatal — Ingreso / Seguimiento Embarazo APS",
@@ -2314,6 +2502,18 @@
       "titulo": "Certificado Médico / Constancia de Atención",
       "categoria": "Documentos / Certificados",
       "texto": "CERTIFICADO MÉDICO / CONSTANCIA DE ATENCIÓN\n\nQuien suscribe, Médico Cirujano, certifica que el/la paciente:\n- Nombre completo: [NOMBRE COMPLETO DEL PACIENTE]\n- RUN / Documento de identidad: [RUN]\n- Fecha y hora de atención: [FECHA] a las [HORA] horas\n\nFue atendido(a) en [CESFAM / SAPU / CONSULTA MÉDICA] por cuadro clínico compatible con [DIAGNÓSTICO CLÍNICO / CUADRO AGUDO (omitir diagnóstico específico si paciente solicita resguardo de confidencialidad)].\n\nPor tal motivo, se indica:\n- [Reposo domiciliario / Ausencia laboral o escolar / Eximición de educación física] por [N°] días, a contar desde el [FECHA INICIO] hasta el [FECHA TÉRMINO] inclusive.\n\nSe extiende el presente certificado a petición del/la interesado(a) para ser presentado ante [EMPLEADOR / ESTABLECIMIENTO EDUCACIONAL / TRÁMITE ADMINISTRATIVO / FINES QUE ESTIME CONVENIENTES].\n\nFirma y Timbre Médico: [NOMBRE MÉDICO / RUN / REGISTRO SUPERINTENDENCIA DE SALUD]"
+    },
+    {
+      "id": "consulta-dermatologia-adulto",
+      "titulo": "Consulta Dermatológica — Adulto (Lesiones, Placas, Erupciones)",
+      "categoria": "Dermatología",
+      "texto": "CONSULTA DERMATOLÓGICA — ADULTO\nMC: [Lesiones cutáneas / Prurito / Erupción] de [tiempo] de evolución en [localización]\n\nAntecedentes:\n- Mórbidos / Atopia (asma, rinitis, dermatitis atópica): [(-)]\n- Fármacos habituales y nuevos (últimas 6 semanas): [(-)]\n- Alergias (RAM / contacto): [(-)]\n- Exposiciones (productos nuevos, sol, mascotas, laboral, viajes): [(-)]\n\nAnamnesis Próxima:\nInicio [agudo / subagudo / crónico], evolución [estable / progresiva / en brotes / migratoria].\nSíntomas asociados: [Prurito leve-moderado-intenso / Ardor / Dolor / Descamación / Exudación / Fiebre (-)].\nTratamientos previos aplicados: [Ninguno / Cremas-corticoides-antihistamínicos].\n\nExamen Físico Dermatológico:\n- Lesión elemental primaria: [Mácula / Pápula / Placa / Habón / Vesícula / Ampolla / Pústula / Nódulo]\n- Lesión secundaria: [Escama / Costra / Erosión / Úlcera / Excoriación / Liquenificación / Cicatriz]\n- Color y bordes: [Eritematoso / Violáceo / Hiper-hipopigmentado / Perlado]; bordes [netos / difusos / anulares]\n- Distribución y localización: [Localizada / Generalizada | Simétrica / Asimétrica | Flexural / Extensora / Fotoexpuesta / Dermatomal]\n- Signos asociados: Nikolsky [(-)], mucosas [respetadas], fanéreos/uñas [normales], adenopatías [(-)].\n\nHipótesis Diagnóstica:\n- [Dermatitis de contacto / Urticaria aguda / Dermatitis atópica / Psoriasis / Tiña / Herpes zóster / Celulitis / Reacción medicamentosa]\n\nPlan e Indicaciones:\n- Medidas generales: [Baños cortos tibios, syndet, emoliente sin perfume, fotoprotección SPF 50+, evitar rascado].\n- Tratamiento tópico: [Corticoide tópico potencia ___ / Antifúngico / Emoliente / Antibiótico tópico].\n- Tratamiento sistémico: [Antihistamínico H1 2ª gen. (Cetirizina / Loratadina / Fexofenadina / Levocetirizina) / Antiviral / Antibiótico].\n- Signos de alarma (urgencia): fiebre alta, compromiso de mucosas (ojos/boca/genitales), ampollas extensas, dolor desproporcionado, disnea o edema facial/labial.\n- Control / Derivación: [Control en ___ días / Telemedicina Dermatología con foto clínica]."
+    },
+    {
+      "id": "consulta-dermatologia-pediatrica",
+      "titulo": "Consulta Dermatológica Pediátrica (Exantemas, Pápulas, Vesículas)",
+      "categoria": "Pediatría",
+      "texto": "CONSULTA DERMATOLÓGICA PEDIÁTRICA — EXANTEMAS Y ERUPCIONES\nEdad: [ ] años [ ] meses | Peso: [ ] kg | Acompañante: [Madre / Padre]\n\nAntecedentes:\n- Atopia personal/familiar (dermatitis, asma, rinitis): [(-)]\n- Vacunas PNI al día: [Sí (SRP, Varicela)] | Alergias: [(-)]\n- Fármacos recientes (últimas 2-4 semanas, ej. antibióticos): [(-)]\n- Contactos epidemiológicos (jardín/colegio, cuadros febriles o vesiculares): [(-)]\n\nAnamnesis Próxima:\nInicio hace [ ] días/horas en [cara / tronco / extremidades / pliegues], con progresión [céfalo-caudal / centrífuga / sin progresión].\nPródromo / Síntomas asociados: [Fiebre ___ °C / Coriza / Conjuntivitis / Odinofagia / Diarrea / Prurito intenso / Rechazo alimentario].\n\nExamen Físico General y Dermatológico:\n- TEP: Apariencia [normal], Trabajo respiratorio [normal], Circulación [normal]. Hidratación [adecuada].\n- Lesión elemental: [Mácula / Pápula / Placa / Habón / Vesícula / Pústula / Costra / Petequia-púrpura]\n- Morfología y patrón: [Morbiliforme / Escarlatiniforme / Polimorfo (vesículas-costras) / Anular / Placas flexulares / Microvesículas palmo-plantares]\n- Prueba de vitropresión (vaso/lupa): [Blanquea / No blanquea (descartar púrpura/petequias)]\n- Mucosas y ORL: [Enantema (-) / Úlceras orales (-) / Faringe normal / Lengua en frambuesa (-)]\n- Palpación: Temperatura local [normal], adenopatías [(-)], signo de Nikolsky [(-)].\n\nHipótesis Diagnóstica:\n- [Exantema viral inespecífico / Varicela / Mano-Pie-Boca / Escarlatina / Urticaria aguda / Brote Dermatitis Atópica / Prúrigo insecto / Impétigo / Escabiosis]\n\nPlan e Indicaciones (calculadas por peso):\n- Medidas generales: [Hidratación, baños tibios cortos, uñas cortas, ropa de algodón, emoliente diario sin perfume].\n- Manejo sintomático: [Paracetamol 10-15 mg/kg/dosis si fiebre; Antihistamínico 2ª gen. (Loratadina / Cetirizina / Desloratadina) según peso si prurito; tópico específico si corresponde].\n- Aislamiento escolar/jardín: [No requiere / Hasta costra seca en varicela / 24 h post-antibiótico en escarlatina o impétigo].\n- Signos de alarma (acudir de inmediato a Urgencia): lesiones que NO blanquean a la presión (petequias/púrpura), fiebre persistente > 38,5 °C o decaimiento marcado, compromiso de labios/ojos/genitales, ampollas extensas, secreción purulenta o dificultad respiratoria."
     }
   ],
   "interacciones_cache": {}

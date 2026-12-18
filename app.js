@@ -172,6 +172,18 @@ const DEFAULT_ANAMNESIS_TEMPLATES = [
     titulo: 'Certificado Médico / Constancia de Atención',
     categoria: 'Documentos / Certificados',
     texto: 'CERTIFICADO MÉDICO / CONSTANCIA DE ATENCIÓN\n\nQuien suscribe, Médico Cirujano, certifica que el/la paciente:\n- Nombre completo: [NOMBRE COMPLETO DEL PACIENTE]\n- RUN / Documento de identidad: [RUN]\n- Fecha y hora de atención: [FECHA] a las [HORA] horas\n\nFue atendido(a) en [CESFAM / SAPU / CONSULTA MÉDICA] por cuadro clínico compatible con [DIAGNÓSTICO CLÍNICO / CUADRO AGUDO (omitir diagnóstico específico si paciente solicita resguardo de confidencialidad)].\n\nPor tal motivo, se indica:\n- [Reposo domiciliario / Ausencia laboral o escolar / Eximición de educación física] por [N°] días, a contar desde el [FECHA INICIO] hasta el [FECHA TÉRMINO] inclusive.\n\nSe extiende el presente certificado a petición del/la interesado(a) para ser presentado ante [EMPLEADOR / ESTABLECIMIENTO EDUCACIONAL / TRÁMITE ADMINISTRATIVO / FINES QUE ESTIME CONVENIENTES].\n\nFirma y Timbre Médico: [NOMBRE MÉDICO / RUN / REGISTRO SUPERINTENDENCIA DE SALUD]'
+  },
+  {
+    id: 'consulta-dermatologia-adulto',
+    titulo: 'Consulta Dermatológica — Adulto (Lesiones, Placas, Erupciones)',
+    categoria: 'Dermatología',
+    texto: 'CONSULTA DERMATOLÓGICA — ADULTO\nMC: [Lesiones cutáneas / Prurito / Erupción] de [tiempo] de evolución en [localización]\n\nAntecedentes:\n- Mórbidos / Atopia (asma, rinitis, dermatitis atópica): [(-)]\n- Fármacos habituales y nuevos (últimas 6 semanas): [(-)]\n- Alergias (RAM / contacto): [(-)]\n- Exposiciones (productos nuevos, sol, mascotas, laboral, viajes): [(-)]\n\nAnamnesis Próxima:\nInicio [agudo / subagudo / crónico], evolución [estable / progresiva / en brotes / migratoria].\nSíntomas asociados: [Prurito leve-moderado-intenso / Ardor / Dolor / Descamación / Exudación / Fiebre (-)].\nTratamientos previos aplicados: [Ninguno / Cremas-corticoides-antihistamínicos].\n\nExamen Físico Dermatológico:\n- Lesión elemental primaria: [Mácula / Pápula / Placa / Habón / Vesícula / Ampolla / Pústula / Nódulo]\n- Lesión secundaria: [Escama / Costra / Erosión / Úlcera / Excoriación / Liquenificación / Cicatriz]\n- Color y bordes: [Eritematoso / Violáceo / Hiper-hipopigmentado / Perlado]; bordes [netos / difusos / anulares]\n- Distribución y localización: [Localizada / Generalizada | Simétrica / Asimétrica | Flexural / Extensora / Fotoexpuesta / Dermatomal]\n- Signos asociados: Nikolsky [(-)], mucosas [respetadas], fanéreos/uñas [normales], adenopatías [(-)].\n\nHipótesis Diagnóstica:\n- [Dermatitis de contacto / Urticaria aguda / Dermatitis atópica / Psoriasis / Tiña / Herpes zóster / Celulitis / Reacción medicamentosa]\n\nPlan e Indicaciones:\n- Medidas generales: [Baños cortos tibios, syndet, emoliente sin perfume, fotoprotección SPF 50+, evitar rascado].\n- Tratamiento tópico: [Corticoide tópico potencia ___ / Antifúngico / Emoliente / Antibiótico tópico].\n- Tratamiento sistémico: [Antihistamínico H1 2ª gen. (Cetirizina / Loratadina / Fexofenadina / Levocetirizina) / Antiviral / Antibiótico].\n- Signos de alarma (urgencia): fiebre alta, compromiso de mucosas (ojos/boca/genitales), ampollas extensas, dolor desproporcionado, disnea o edema facial/labial.\n- Control / Derivación: [Control en ___ días / Telemedicina Dermatología con foto clínica].'
+  },
+  {
+    id: 'consulta-dermatologia-pediatrica',
+    titulo: 'Consulta Dermatológica Pediátrica (Exantemas, Pápulas, Vesículas)',
+    categoria: 'Pediatría',
+    texto: 'CONSULTA DERMATOLÓGICA PEDIÁTRICA — EXANTEMAS Y ERUPCIONES\nEdad: [ ] años [ ] meses | Peso: [ ] kg | Acompañante: [Madre / Padre]\n\nAntecedentes:\n- Atopia personal/familiar (dermatitis, asma, rinitis): [(-)]\n- Vacunas PNI al día: [Sí (SRP, Varicela)] | Alergias: [(-)]\n- Fármacos recientes (últimas 2-4 semanas, ej. antibióticos): [(-)]\n- Contactos epidemiológicos (jardín/colegio, cuadros febriles o vesiculares): [(-)]\n\nAnamnesis Próxima:\nInicio hace [ ] días/horas en [cara / tronco / extremidades / pliegues], con progresión [céfalo-caudal / centrífuga / sin progresión].\nPródromo / Síntomas asociados: [Fiebre ___ °C / Coriza / Conjuntivitis / Odinofagia / Diarrea / Prurito intenso / Rechazo alimentario].\n\nExamen Físico General y Dermatológico:\n- TEP: Apariencia [normal], Trabajo respiratorio [normal], Circulación [normal]. Hidratación [adecuada].\n- Lesión elemental: [Mácula / Pápula / Placa / Habón / Vesícula / Pústula / Costra / Petequia-púrpura]\n- Morfología y patrón: [Morbiliforme / Escarlatiniforme / Polimorfo (vesículas-costras) / Anular / Placas flexulares / Microvesículas palmo-plantares]\n- Prueba de vitropresión (vaso/lupa): [Blanquea / No blanquea (descartar púrpura/petequias)]\n- Mucosas y ORL: [Enantema (-) / Úlceras orales (-) / Faringe normal / Lengua en frambuesa (-)]\n- Palpación: Temperatura local [normal], adenopatías [(-)], signo de Nikolsky [(-)].\n\nHipótesis Diagnóstica:\n- [Exantema viral inespecífico / Varicela / Mano-Pie-Boca / Escarlatina / Urticaria aguda / Brote Dermatitis Atópica / Prúrigo insecto / Impétigo / Escabiosis]\n\nPlan e Indicaciones (calculadas por peso):\n- Medidas generales: [Hidratación, baños tibios cortos, uñas cortas, ropa de algodón, emoliente diario sin perfume].\n- Manejo sintomático: [Paracetamol 10-15 mg/kg/dosis si fiebre; Antihistamínico 2ª gen. (Loratadina / Cetirizina / Desloratadina) según peso si prurito; tópico específico si corresponde].\n- Aislamiento escolar/jardín: [No requiere / Hasta costra seca en varicela / 24 h post-antibiótico en escarlatina o impétigo].\n- Signos de alarma (acudir de inmediato a Urgencia): lesiones que NO blanquean a la presión (petequias/púrpura), fiebre persistente > 38,5 °C o decaimiento marcado, compromiso de labios/ojos/genitales, ampollas extensas, secreción purulenta o dificultad respiratoria.'
   }
 ];
 
@@ -2845,6 +2857,7 @@ function highlightBracketsHtml(text) {
 const FEATURED_TEMPLATE_CHIPS = [
   'Urgencia Adulto',
   'Pediatría',
+  'Dermatología',
   'Controles APS',
   'Salud Mental',
   'Ginecología y Obstetricia',
@@ -2877,6 +2890,11 @@ function templateMatchesCategory(tpl, cat) {
       normalizeText(tpl.titulo).includes('pediatric') ||
       normalizeText(tpl.titulo).includes('nino sano') ||
       normalizeText(tpl.titulo).includes('adolescente');
+  }
+  if (cat === 'Dermatología') {
+    return tpl.categoria === 'Dermatología' ||
+      tpl.categoria === 'Dermatología / Infeccioso' ||
+      normalizeText(tpl.titulo).includes('dermatolog');
   }
   return false;
 }

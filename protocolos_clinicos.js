@@ -1458,6 +1458,64 @@
         }
       ],
       signos_alarma: 'Hb < 7 g/dL o síntomas de hipoxia tisular/cardiovascular (angina, disnea de reposo, síncope), melena o hematoquezia activa, embarazo avanzado con anemia severa.'
+    },
+    {
+      id: 'urticaria-rinitis-antihistaminicos',
+      titulo: 'Urticaria, Rinitis Alérgica y Elección de Antihistamínico',
+      especialidad: 'Dermatología / Alergia',
+      criterios_estratificacion: 'Diferenciar Urticaria aguda (< 6 semanas) vs. Urticaria crónica (> 6 semanas) y Rinitis alérgica intermitente/leve vs. persistente moderada-severa. Descartar siempre signos de Anafilaxia (compromiso respiratorio, edema laríngeo/disfonía, hipotensión o vómitos). Seleccionar antihistamínico H1 de 2ª generación como primera línea según perfil de sedación y edad.',
+      escalones: [
+        {
+          nivel: 'Escalón 1: Rinitis Alérgica Leve / Urticaria Aguda Leve (Primera Línea No Sedante)',
+          primera_linea: 'Antihistamínico H1 de 2ª generación a dosis estándar diaria: Loratadina 10 mg/día VO (canasta APS), Desloratadina 5 mg/día VO (apta desde 6 meses en solución) o Fexofenadina 120 mg/día (rinitis) - 180 mg/día (urticaria) si requiere cero sedación (conductores, estudiantes, operadores).',
+          alternativa_alergia: 'Bilastina 20 mg/día VO en ayunas (1 h antes o 2 h después de comidas/jugos) si intolerancia o somnolencia previa.',
+          farmacos_ids: [
+            { id: 'loratadina', label: 'Loratadina' },
+            { id: 'desloratadina', label: 'Desloratadina' },
+            { id: 'fexofenadina', label: 'Fexofenadina' },
+            { id: 'bilastina', label: 'Bilastina' }
+          ],
+          notas: 'En niños menores de 30 kg o < 12 años ajustar dosis por edad/peso según ficha pediátrica (ej. Loratadina 5 mg/día en 2-5 años o < 30 kg).'
+        },
+        {
+          nivel: 'Escalón 2: Prurito Marcado / Urticaria Persistente o Rinitis Moderada',
+          primera_linea: 'Preferir Cetirizina 10 mg/día VO o Levocetirizina 5 mg/día VO en la noche (mayor potencia antipruriginosa y rapidez de acción; en urticaria crónica refractaria, considerar escalar dosis de H1 2ª gen. hasta 2-4 veces la dosis estándar diaria bajo supervisión médica). En rinitis persistente, asociar corticoide intranasal (Mometasona o Fluticasona nasal).',
+          alternativa_alergia: 'Si ERC moderada-severa ajustar dosis de Cetirizina y Levocetirizina; si persiste somnolencia preferir Fexofenadina o Bilastina.',
+          farmacos_ids: [
+            { id: 'cetirizina', label: 'Cetirizina' },
+            { id: 'levocetirizina', label: 'Levocetirizina' },
+            { id: 'mometasona-nasal', label: 'Mometasona Nasal' },
+            { id: 'fluticasona-nasal', label: 'Fluticasona Nasal' }
+          ],
+          notas: 'El corticoide intranasal es el tratamiento más eficaz para obstrucción nasal en rinitis alérgica persistente (efecto pleno en 1-2 semanas).'
+        },
+        {
+          nivel: 'Escalón 3: Prurito Nocturno Severo / Brote de Dermatitis Atópica',
+          primera_linea: 'Asociar antihistamínico sedante de 1ª generación SOLO de noche si el prurito impide el sueño: Hidroxicina 25 mg/noche VO (pediatría 0,5-1 mg/kg nocturno) o Clorfenamina 4 mg/noche en adulto sin riesgo anticolinérgico + emolientes espesos sin perfume y corticoide tópico según zona (Hidrocortisona 1% en cara/pliegues; Betametasona 0,05% / Mometasona 0,1% en tronco/extremidades).',
+          alternativa_alergia: 'EVITAR antihistamínicos de 1ª generación (Clorfenamina, Hidroxicina) en adulto mayor por alto riesgo de caídas, retención urinaria, boca seca y delirium; evitar Hidroxicina si QT prolongado.',
+          farmacos_ids: [
+            { id: 'hidroxicina', label: 'Hidroxicina' },
+            { id: 'clorfenamina', label: 'Clorfenamina' },
+            { id: 'hidrocortisona-topica', label: 'Hidrocortisona 1% Tópica' },
+            { id: 'mometasona-topica', label: 'Mometasona 0,1% Tópica' }
+          ],
+          notas: 'En dermatitis atópica el pilar del control inflamatorio es el corticoide tópico + emoliente; los antihistamínicos no reemplazan el manejo tópico.'
+        },
+        {
+          nivel: 'Escalón 4: Urticaria Aguda Extensa / Angioedema Sin Anafilaxia (Urgencia)',
+          primera_linea: 'Antihistamínico H1 de 2ª generación + ciclo corto de Prednisona 30 a 50 mg/día VO por 3 a 5 días (pediatría: 1 mg/kg/día máx. 40 mg/día por 3 días). Si requiere vía parenteral inicial en box sin compromiso sistémico: Clorfenamina 10 mg EV/IM + Hidrocortisona EV.',
+          alternativa_alergia: 'En angioedema aislado sin respuesta a antihistamínico/corticoide o sospecha de angioedema por IECA (Enalapril): suspender IECA de inmediato y observar vía aérea.',
+          farmacos_ids: [
+            { id: 'prednisona', label: 'Prednisona' },
+            { id: 'cetirizina', label: 'Cetirizina' },
+            { id: 'clorfenamina', label: 'Clorfenamina EV/IM' },
+            { id: 'hidrocortisona', label: 'Hidrocortisona EV' },
+            { id: 'adrenalina', label: 'Adrenalina (si anafilaxia)' }
+          ],
+          notas: 'Los antihistamínicos y corticoides NUNCA reemplazan la adrenalina si existe sospecha de compromiso sistémico o respiratorio.'
+        }
+      ],
+      signos_alarma: 'Si compromiso respiratorio (disnea, sibilancias, estridor), disfonía/sensación de cierre faríngeo, edema lingual, hipotensión/síncope o vómitos persistentes -> ACTIVAR PROTOCOLO DE ANAFILAXIA (Adrenalina 1:1000 IM inmediata).'
     }
   ];
 
